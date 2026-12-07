@@ -1,0 +1,46 @@
+# Common format: grain received from members at the cooperative's plants (one row per truck).
+# Limits with `fuente: supuesto del escenario` are not taken from a norm.
+schema_version: 1
+entidad: recepciones
+descripcion: "Ingreso de granos de los asociados a las plantas de acopio, una fila por camión (carta de porte con su CTG)."
+columnas:
+  - {nombre: numero, tipo: texto, obligatoria: false, descripcion: "Número interno de la recepción en el sistema de la cooperativa (no todas lo informan)."}
+  - nombre: fecha
+    tipo: fecha
+    obligatoria: true
+    descripcion: "Fecha de la recepción."
+    reglas:
+      - {regla: dentro_del_periodo, tolerancia_dias: 5, fuente: "supuesto del escenario: margen para operaciones registradas en los días de cierre"}
+  - {nombre: ctg, tipo: ctg, obligatoria: true, descripcion: "Código de Trazabilidad de Granos de la carta de porte (largo en config/reference/ctg.yaml)."}
+  - {nombre: asociado_id, tipo: texto, obligatoria: true, descripcion: "Código del asociado en el padrón de la cooperativa."}
+  - {nombre: planta, tipo: texto, obligatoria: true, descripcion: "Planta de acopio que recibió el grano."}
+  - {nombre: grano, tipo: grano, obligatoria: true, descripcion: "Grano, según config/reference/granos.yaml."}
+  - {nombre: campania, tipo: campania, obligatoria: true, descripcion: "Campaña comercial, como 2025/26."}
+  - nombre: kg_brutos
+    tipo: entero
+    obligatoria: true
+    descripcion: "Peso bruto del camión cargado, en kilos."
+    reglas: [{regla: mayor_que, valor: 0, codigo: kg_negativo}]
+  - nombre: kg_tara
+    tipo: entero
+    obligatoria: true
+    descripcion: "Peso del camión vacío, en kilos."
+    reglas: [{regla: mayor_que, valor: 0, codigo: kg_negativo}]
+  - nombre: humedad
+    tipo: decimal
+    obligatoria: true
+    descripcion: "Humedad de la muestra, en %."
+    reglas:
+      - {regla: entre, min: 5, max: 40, codigo: humedad_fuera_de_rango, fuente: "supuesto del escenario: rango físicamente posible para grano recibido en acopio"}
+  - nombre: merma_kg
+    tipo: entero
+    obligatoria: true
+    descripcion: "Merma por humedad y manipuleo aplicada, en kilos."
+    reglas: [{regla: mayor_o_igual, valor: 0, codigo: kg_negativo}]
+  - nombre: kg_netos
+    tipo: entero
+    obligatoria: true
+    descripcion: "Kilos que se acreditan al asociado: bruto - tara - merma."
+    reglas: [{regla: mayor_que, valor: 0, codigo: kg_negativo}]
+consistencia:
+  - {chequeo: neto_igual_bruto_menos_tara_y_merma, descripcion: "Los kilos netos son el bruto menos la tara y la merma."}

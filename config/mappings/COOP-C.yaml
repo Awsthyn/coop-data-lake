@@ -1,0 +1,90 @@
+# Ingestion contract of COOP-C "Santa Clara Demo" (modern ERP, nested JSON with an envelope).
+# Written by hand, without the mapping assistant.
+# The period comes from the envelope; the product catalog has no period and is not part of
+# the common format (grain and input codes are translated here with map_values).
+# Invoices carry a list of items: `expandir: items` gives one row per item.
+schema_version: 1
+cooperativa: COOP-C
+nombre: "Cooperativa Agropecuaria Santa Clara Demo"
+version: 1
+estado: aprobado
+aprobado_por: "autor del proyecto (contrato escrito a mano)"
+aprobado_el: 2026-12-07
+archivos:
+  - {patron: '^asociados\.json$', entidad: asociados, arreglo: asociados, periodo_json: periodo.desde}
+  - {patron: '^recepciones\.json$', entidad: recepciones, arreglo: recepciones, periodo_json: periodo.desde}
+  - {patron: '^liquidaciones\.json$', entidad: liquidaciones, arreglo: liquidaciones, periodo_json: periodo.desde}
+  - {patron: '^despachos\.json$', entidad: despachos, arreglo: despachos, periodo_json: periodo.desde}
+  - {patron: '^ventas_insumos\.json$', entidad: ventas_insumos, arreglo: ventas, periodo_json: periodo.desde}
+  - {patron: '^stock\.json$', entidad: stock_declarado, arreglo: stock, periodo_json: periodo.desde}
+  - {patron: '^catalogo_productos\.json$', entidad: catalogo_productos, arreglo: productos}
+
+entidades:
+  asociados:
+    columnas:
+      asociado_id: {json_path: id}
+      cuit: {json_path: cuit}
+      nombre: {json_path: razon_social}
+      localidad: {json_path: domicilio.localidad}
+      provincia: {json_path: domicilio.provincia}
+      fecha_alta: {json_path: fecha_alta, transformaciones: [&iso {op: parse_date, formatos: ["%Y-%m-%d"]}]}
+      fecha_baja: {json_path: fecha_baja, transformaciones: [*iso]}
+
+  recepciones:
+    columnas:
+      numero: {json_path: id}
+      fecha: {json_path: fecha, transformaciones: [*iso]}
+      ctg: {json_path: ctg}
+      asociado_id: {json_path: asociado_id}
+      planta: {json_path: planta}
+      grano: &grano_c {json_path: producto, transformaciones: [{op: map_values, valores: {GR-01: soja, GR-02: maiz, GR-03: trigo, GR-04: girasol, GR-05: sorgo}}]}
+      campania: {json_path: campania}
+      kg_brutos: {json_path: pesaje.bruto_kg}
+      kg_tara: {json_path: pesaje.tara_kg}
+      humedad: {json_path: analisis.humedad_pct}
+      merma_kg: {json_path: mermas.secado_manipuleo_kg}
+      kg_netos: {json_path: neto_final_kg}
+
+  liquidaciones:
+    columnas:
+      numero: {json_path: numero}
+      fecha: {json_path: fecha, transformaciones: [*iso]}
+      asociado_id: {json_path: asociado_id}
+      grano: *grano_c
+      campania: {json_path: campania}
+      kg: {json_path: kilos}
+      precio_tn: {json_path: precio.valor}
+      moneda: {json_path: precio.moneda}
+      importe: {json_path: importe_total}
+
+  despachos:
+    columnas:
+      numero: {json_path: numero}
+      fecha: {json_path: fecha, transformaciones: [*iso]}
+      ctg: {json_path: ctg}
+      planta: {json_path: planta}
+      grano: *grano_c
+      destino: {json_path: destino.nombre}
+      kg_netos: {json_path: kilos_netos}
+
+  ventas_insumos:
+    expandir: items
+    columnas:
+      tipo_comprobante: {json_path: comprobante.tipo, transformaciones: [{op: map_values, valores: {FACTURA_A: A, FACTURA_B: B}}]}
+      punto_venta: {json_path: comprobante.punto_venta}
+      numero: {json_path: comprobante.numero}
+      fecha: {json_path: fecha, transformaciones: [*iso]}
+      asociado_id: {json_path: cliente.asociado_id}
+      cuit: {json_path: cliente.cuit}
+      item: {json_path: _item}
+      producto_codigo: {json_path: items.producto}
+      cantidad: {json_path: items.cantidad}
+      precio_unitario: {json_path: items.precio_unitario}
+      importe: {json_path: items.subtotal}
+
+  stock_declarado:
+    columnas:
+      planta: {json_path: planta}
+      grano: *grano_c
+      fecha_cierre: {json_path: fecha_cierre, transformaciones: [*iso]}
+      kg: {json_path: existencia_kg}

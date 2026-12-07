@@ -8,7 +8,7 @@ every call site. The relaxation is confined to this file; everything else uses t
 from collections.abc import Mapping, Sequence
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -57,6 +57,28 @@ def with_lineage(table: pa.Table, batch_id: str, source: str, ingested: datetime
     table = table.append_column("_source_row", source_row)
     stamps = pa.array([ingested] * rows, type=pa.timestamp("us", tz="UTC"))
     return table.append_column("_ingested_at", stamps)
+
+
+ArrowKind = Literal["string", "int64", "float64", "decimal", "date", "timestamp"]
+_KINDS: dict[str, pa.DataType] = {
+    "string": pa.string(),
+    "int64": pa.int64(),
+    "float64": pa.float64(),
+    "decimal": pa.decimal128(18, 4),
+    "date": pa.date32(),
+    "timestamp": pa.timestamp("us"),
+}
+
+
+def typed_table(
+    rows: Sequence[Mapping[str, object]], schema: Sequence[tuple[str, ArrowKind]]
+) -> pa.Table:
+    """A table with exactly these columns and types (missing keys become nulls)."""
+    fields = [pa.field(name, _KINDS[kind]) for name, kind in schema]
+    columns = {
+        name: pa.array([row.get(name) for row in rows], type=_KINDS[kind]) for name, kind in schema
+    }
+    return pa.table(columns, schema=pa.schema(fields))
 
 
 def write_parquet(table: pa.Table, path: Path) -> None:

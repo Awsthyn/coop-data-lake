@@ -1,0 +1,16 @@
+# Common format: the member register (padrón). Each batch is a full snapshot of the register.
+# The CUIT check digit is NOT a quality rule: a well-formed CUIT with a wrong digit is an audit
+# finding (AUD-06, docs/PRUEBAS-DE-AUDITORIA.md).
+schema_version: 1
+entidad: asociados
+descripcion: "Padrón de asociados de la cooperativa, completo en cada envío."
+columnas:
+  - {nombre: asociado_id, tipo: texto, obligatoria: true, descripcion: "Código del asociado en la cooperativa."}
+  - {nombre: cuit, tipo: cuit, obligatoria: true, descripcion: "CUIT del asociado, 11 dígitos sin guiones."}
+  - {nombre: nombre, tipo: texto, obligatoria: true, descripcion: "Apellido y nombre, o razón social."}
+  - {nombre: localidad, tipo: texto, obligatoria: false, descripcion: "Localidad del domicilio."}
+  - {nombre: provincia, tipo: texto, obligatoria: false, descripcion: "Provincia del domicilio (no todas la informan)."}
+  - {nombre: fecha_alta, tipo: fecha, obligatoria: true, descripcion: "Fecha de alta como asociado."}
+  - {nombre: fecha_baja, tipo: fecha, obligatoria: false, descripcion: "Fecha de baja, vacía si sigue activo."}
+consistencia:
+  - {chequeo: baja_posterior_al_alta, descripcion: "La fecha de baja, si la hay, no es anterior a la de alta."}

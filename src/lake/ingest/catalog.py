@@ -138,6 +138,23 @@ def _sql_path(path: Path) -> str:
     return _sql_text(path.resolve().as_posix())
 
 
+def refresh_layer_views(con: duckdb.DuckDBPyConnection, paths: LakePaths) -> list[str]:
+    """Views over silver (silver_<entidad>), quarantine (cuarentena_<entidad>) and gold."""
+    created: list[str] = []
+    layers = (("silver", paths.silver), ("cuarentena", paths.quarantine), ("", paths.gold))
+    for prefix, folder in layers:
+        if not folder.exists():
+            continue
+        for parquet in sorted(folder.glob("*.parquet")):
+            view = f"{prefix}_{_slug(parquet.stem)}" if prefix else _slug(parquet.stem)
+            con.execute(
+                f"CREATE OR REPLACE VIEW {view} AS "
+                f"SELECT * FROM read_parquet('{_sql_path(parquet)}')"
+            )
+            created.append(view)
+    return created
+
+
 def refresh_views(con: duckdb.DuckDBPyConnection, paths: LakePaths) -> list[str]:
     """Create bronze views from the Parquet files on disk; returns the view names.
 

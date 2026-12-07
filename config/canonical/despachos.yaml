@@ -1,0 +1,23 @@
+# Common format: grain shipped out of the cooperative's plants (to ports, crushers, mills).
+schema_version: 1
+entidad: despachos
+descripcion: "Salidas de granos desde las plantas de la cooperativa, una fila por camión."
+columnas:
+  - {nombre: numero, tipo: texto, obligatoria: true, descripcion: "Número del despacho."}
+  - nombre: fecha
+    tipo: fecha
+    obligatoria: true
+    descripcion: "Fecha del despacho."
+    reglas:
+      - {regla: dentro_del_periodo, tolerancia_dias: 5, fuente: "supuesto del escenario: margen para operaciones registradas en los días de cierre"}
+  - {nombre: ctg, tipo: ctg, obligatoria: true, descripcion: "CTG de la carta de porte del despacho."}
+  - {nombre: planta, tipo: texto, obligatoria: true, descripcion: "Planta desde la que sale el grano."}
+  - {nombre: grano, tipo: grano, obligatoria: true, descripcion: "Grano despachado."}
+  - {nombre: destino, tipo: texto, obligatoria: false, descripcion: "Destino del camión."}
+  - nombre: kg_netos
+    tipo: entero
+    obligatoria: true
+    descripcion: "Kilos netos despachados."
+    reglas: [{regla: mayor_que, valor: 0, codigo: kg_negativo}]
+consistencia:
+  - {chequeo: planta_con_recepciones, descripcion: "La planta del despacho es una planta donde la cooperativa recibe granos."}

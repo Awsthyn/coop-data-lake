@@ -1,0 +1,91 @@
+# Ingestion contract of COOP-A "Laguna Seca Demo" (legacy ERP, one CSV per entity).
+# Written by hand, without the mapping assistant.
+# Numbers use dot for thousands and comma for decimals; dates are dd/mm/aaaa; grains and
+# inputs come as the ERP's own codes, translated here with map_values.
+schema_version: 1
+cooperativa: COOP-A
+nombre: "Cooperativa Agropecuaria Laguna Seca Demo"
+version: 1
+estado: aprobado
+aprobado_por: "autor del proyecto (contrato escrito a mano)"
+aprobado_el: 2026-12-07
+archivos:
+  - {patron: '^ASOC_(?P<periodo>\d{6})\.csv$', entidad: asociados, formato_periodo: "%Y%m"}
+  - {patron: '^RECEP_(?P<periodo>\d{6})\.csv$', entidad: recepciones, formato_periodo: "%Y%m"}
+  - {patron: '^LIQ_(?P<periodo>\d{6})\.csv$', entidad: liquidaciones, formato_periodo: "%Y%m"}
+  - {patron: '^DESP_(?P<periodo>\d{6})\.csv$', entidad: despachos, formato_periodo: "%Y%m"}
+  - {patron: '^FACT_INS_(?P<periodo>\d{6})\.csv$', entidad: ventas_insumos, formato_periodo: "%Y%m"}
+  - {patron: '^STOCK_(?P<periodo>\d{6})\.csv$', entidad: stock_declarado, formato_periodo: "%Y%m"}
+
+entidades:
+  asociados:
+    columnas:
+      asociado_id: {desde: COD_SOC, transformaciones: [{op: strip}]}
+      cuit: {desde: CUIT}
+      nombre: {desde: APE_NOM, transformaciones: [{op: strip}]}
+      localidad: {desde: LOCALIDAD, transformaciones: [{op: strip}]}
+      provincia: {desde: PCIA, transformaciones: [{op: strip}]}
+      fecha_alta: {desde: F_ALTA, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+      fecha_baja: {desde: F_BAJA, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+
+  recepciones:
+    columnas:
+      numero: {desde: NRO_REC}
+      fecha: {desde: FEC, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+      ctg: {desde: NRO_CTG, transformaciones: [{op: strip}]}
+      asociado_id: {desde: COD_SOC, transformaciones: [{op: strip}]}
+      planta: {desde: PLTA, transformaciones: [{op: strip}]}
+      grano: &grano_a {desde: GRANO, transformaciones: [{op: map_values, valores: {SJ: soja, MZ: maiz, TR: trigo, GI: girasol, SG: sorgo}}]}
+      campania: {desde: CAMP}
+      kg_brutos: {desde: KGS_BRUT, transformaciones: [&num_a {op: parse_number, miles: ".", decimal: ","}]}
+      kg_tara: {desde: KGS_TARA, transformaciones: [*num_a]}
+      humedad: {desde: HUM, transformaciones: [*num_a]}
+      merma_kg: {desde: MERMA_KG, transformaciones: [*num_a]}
+      kg_netos: {desde: KGS_NETO, transformaciones: [*num_a]}
+
+  liquidaciones:
+    columnas:
+      numero: {desde: NRO_LIQ}
+      fecha: {desde: FEC_LIQ, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+      asociado_id: {desde: COD_SOC, transformaciones: [{op: strip}]}
+      grano: *grano_a
+      campania: {desde: CAMP}
+      kg: {desde: KGS, transformaciones: [*num_a]}
+      precio_tn: {desde: PRECIO_TN, transformaciones: [*num_a]}
+      moneda: {desde: MON, transformaciones: [{op: map_values, valores: {"$": ARS, "U$S": USD}}]}
+      importe: {desde: IMPORTE, transformaciones: [*num_a]}
+
+  despachos:
+    columnas:
+      numero: {desde: NRO_DESP}
+      fecha: {desde: FEC, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+      ctg: {desde: NRO_CTG, transformaciones: [{op: strip}]}
+      planta: {desde: PLTA, transformaciones: [{op: strip}]}
+      grano: *grano_a
+      destino: {desde: DESTINO, transformaciones: [{op: strip}]}
+      kg_netos: {desde: KGS_NETO, transformaciones: [*num_a]}
+
+  ventas_insumos:
+    columnas:
+      tipo_comprobante: {desde: TIPO, transformaciones: [{op: map_values, valores: {FA: A, FB: B}}]}
+      punto_venta: {desde: PTO_VTA, transformaciones: [*num_a]}
+      numero: {desde: NRO_CPTE, transformaciones: [*num_a]}
+      fecha: {desde: FEC, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+      asociado_id: {desde: COD_SOC, transformaciones: [{op: strip}]}
+      cuit: {desde: CUIT}
+      producto_codigo:
+        desde: COD_ART
+        transformaciones:
+          - {op: map_values, valores: {"1001": IN-001, "1002": IN-002, "1003": IN-003, "1004": IN-004, "1005": IN-005, "1006": IN-006, "1007": IN-007}}
+      producto: {desde: DESC_ART, transformaciones: [{op: strip}]}
+      cantidad: {desde: CANT, transformaciones: [*num_a]}
+      unidad: {desde: UNID, transformaciones: [{op: strip}]}
+      precio_unitario: {desde: P_UNIT, transformaciones: [*num_a]}
+      importe: {desde: IMPORTE, transformaciones: [*num_a]}
+
+  stock_declarado:
+    columnas:
+      planta: {desde: PLTA, transformaciones: [{op: strip}]}
+      grano: *grano_a
+      fecha_cierre: {desde: FEC_CIERRE, transformaciones: [{op: parse_date, formatos: ["%d/%m/%Y"]}]}
+      kg: {desde: KGS, transformaciones: [*num_a]}

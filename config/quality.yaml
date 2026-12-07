@@ -1,0 +1,19 @@
+# Data quality scoring and the `lake check` threshold. Every value here is a "supuesto del
+# escenario" (no external source): change it here, never in Python or SQL, and never lower the
+# threshold to make a cooperative pass.
+schema_version: 1
+fuente: "supuesto del escenario"
+# Minimum score (0 to 1) a cooperative needs for `lake check` to pass.
+umbral_puntaje: 0.90
+# Timeliness: days between the end of the declared period and the reception of the batch.
+# Full score up to plazo_dias, zero from plazo_maximo_dias on, linear in between.
+oportunidad:
+  plazo_dias: 10
+  plazo_maximo_dias: 30
+# Weight of each dimension in the score (dimensions that do not apply are left out).
+pesos:
+  completitud: 1
+  validez: 1
+  unicidad: 1
+  consistencia: 1
+  oportunidad: 1

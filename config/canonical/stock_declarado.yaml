@@ -1,0 +1,22 @@
+# Common format: stock the cooperative declares at month close, per plant and grain.
+# The first batch also carries the opening stock (close of the previous month), hence the
+# tolerance on the closing date.
+schema_version: 1
+entidad: stock_declarado
+descripcion: "Existencias declaradas al cierre, por planta y grano."
+columnas:
+  - {nombre: planta, tipo: texto, obligatoria: true, descripcion: "Planta de acopio."}
+  - {nombre: grano, tipo: grano, obligatoria: true, descripcion: "Grano."}
+  - nombre: fecha_cierre
+    tipo: fecha
+    obligatoria: true
+    descripcion: "Fecha de cierre de la existencia."
+    reglas:
+      - {regla: dentro_del_periodo, tolerancia_dias: 5, fuente: "supuesto del escenario: el primer envío trae también el cierre del mes anterior"}
+  - nombre: kg
+    tipo: entero
+    obligatoria: true
+    descripcion: "Existencia en kilos."
+    reglas: [{regla: mayor_o_igual, valor: 0, codigo: kg_negativo}]
+consistencia:
+  - {chequeo: planta_con_recepciones, descripcion: "La planta del stock es una planta donde la cooperativa recibe granos."}

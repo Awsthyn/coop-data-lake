@@ -32,3 +32,6 @@ data/gold/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Quality reports written by `lake quality-report`
+reports/

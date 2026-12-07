@@ -414,3 +414,69 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Settings:
 def default_settings() -> Settings:
     """Settings from the repository's config/ folder, loaded once."""
     return load_settings()
+
+
+# --- reference/ctg.yaml and quality.yaml (loaded on their own, not part of Settings) -------
+
+CTG_FILE = Path("reference/ctg.yaml")
+QUALITY_FILE = Path("quality.yaml")
+
+
+class CtgSource(StrictModel):
+    descripcion: NonEmpty
+    publisher: NonEmpty
+    url: NonEmpty
+    retrieved_on: date
+    norma: NonEmpty
+
+
+class CtgConfig(StrictModel):
+    schema_version: Literal[1]
+    digitos: int = Field(ge=1, le=20)
+    fuente: CtgSource
+
+
+class Timeliness(StrictModel):
+    plazo_dias: int = Field(ge=0)
+    plazo_maximo_dias: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def _ordered(self) -> "Timeliness":
+        if self.plazo_maximo_dias <= self.plazo_dias:
+            raise ValueError("plazo_maximo_dias must be greater than plazo_dias")
+        return self
+
+
+Dimension = Literal["completitud", "validez", "unicidad", "consistencia", "oportunidad"]
+DIMENSIONS: tuple[Dimension, ...] = (
+    "completitud",
+    "validez",
+    "unicidad",
+    "consistencia",
+    "oportunidad",
+)
+
+
+class QualityConfig(StrictModel):
+    schema_version: Literal[1]
+    fuente: NonEmpty
+    umbral_puntaje: float = Field(gt=0, le=1)
+    oportunidad: Timeliness
+    pesos: dict[Dimension, float]
+
+    @model_validator(mode="after")
+    def _all_weights(self) -> "QualityConfig":
+        missing = [d for d in DIMENSIONS if d not in self.pesos]
+        if missing:
+            raise ValueError(f"pesos has no weight for {', '.join(missing)}")
+        if any(w < 0 for w in self.pesos.values()) or sum(self.pesos.values()) <= 0:
+            raise ValueError("pesos must be non-negative and add up to more than 0")
+        return self
+
+
+def load_ctg(config_dir: Path = CONFIG_DIR) -> CtgConfig:
+    return load_yaml(config_dir / CTG_FILE, CtgConfig)
+
+
+def load_quality(config_dir: Path = CONFIG_DIR) -> QualityConfig:
+    return load_yaml(config_dir / QUALITY_FILE, QualityConfig)

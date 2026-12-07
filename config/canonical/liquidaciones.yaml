@@ -1,0 +1,33 @@
+# Common format: primary grain liquidations paid to members.
+schema_version: 1
+entidad: liquidaciones
+descripcion: "Liquidaciones de granos a los asociados: kilos, precio por tonelada e importe."
+columnas:
+  - {nombre: numero, tipo: texto, obligatoria: true, descripcion: "Número de la liquidación."}
+  - nombre: fecha
+    tipo: fecha
+    obligatoria: true
+    descripcion: "Fecha de la liquidación."
+    reglas:
+      - {regla: dentro_del_periodo, tolerancia_dias: 5, fuente: "supuesto del escenario: margen para operaciones registradas en los días de cierre"}
+  - {nombre: asociado_id, tipo: texto, obligatoria: true, descripcion: "Código del asociado."}
+  - {nombre: grano, tipo: grano, obligatoria: true, descripcion: "Grano liquidado."}
+  - {nombre: campania, tipo: campania, obligatoria: true, descripcion: "Campaña comercial."}
+  - nombre: kg
+    tipo: entero
+    obligatoria: true
+    descripcion: "Kilos liquidados."
+    reglas: [{regla: mayor_que, valor: 0, codigo: kg_negativo}]
+  - nombre: precio_tn
+    tipo: decimal
+    obligatoria: true
+    descripcion: "Precio pagado por tonelada."
+    reglas: [{regla: mayor_que, valor: 0, codigo: valor_no_positivo}]
+  - {nombre: moneda, tipo: texto, obligatoria: false, descripcion: "Moneda del precio (ARS o USD)."}
+  - nombre: importe
+    tipo: decimal
+    obligatoria: true
+    descripcion: "Importe total de la liquidación."
+    reglas: [{regla: mayor_que, valor: 0, codigo: valor_no_positivo}]
+consistencia:
+  - {chequeo: importe_igual_kilos_por_precio, descripcion: "El importe es kilos × precio por tonelada / 1000.", tolerancia: 0.01, fuente: "supuesto del escenario: redondeo a centavos"}

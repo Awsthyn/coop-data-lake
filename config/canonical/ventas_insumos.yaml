@@ -1,0 +1,38 @@
+# Common format: inputs sold to members, one row per invoice line (an invoice with three
+# products is three rows with the same tipo, punto de venta and número).
+schema_version: 1
+entidad: ventas_insumos
+descripcion: "Ventas de insumos a los asociados, una fila por renglón de factura."
+columnas:
+  - {nombre: tipo_comprobante, tipo: texto, obligatoria: true, descripcion: "Letra de la factura (A o B)."}
+  - {nombre: punto_venta, tipo: entero, obligatoria: true, descripcion: "Punto de venta de la factura."}
+  - {nombre: numero, tipo: entero, obligatoria: true, descripcion: "Número de la factura."}
+  - nombre: fecha
+    tipo: fecha
+    obligatoria: true
+    descripcion: "Fecha de la factura."
+    reglas:
+      - {regla: dentro_del_periodo, tolerancia_dias: 5, fuente: "supuesto del escenario: margen para operaciones registradas en los días de cierre"}
+  - {nombre: asociado_id, tipo: texto, obligatoria: true, descripcion: "Código del asociado que compra."}
+  - {nombre: cuit, tipo: cuit, obligatoria: true, descripcion: "CUIT informado en la factura."}
+  - {nombre: item, tipo: entero, obligatoria: false, descripcion: "Número de renglón dentro de la factura (vacío si la fuente manda un renglón por fila)."}
+  - {nombre: producto_codigo, tipo: texto, obligatoria: false, descripcion: "Código del insumo."}
+  - {nombre: producto, tipo: texto, obligatoria: false, descripcion: "Descripción del insumo."}
+  - nombre: cantidad
+    tipo: decimal
+    obligatoria: true
+    descripcion: "Cantidad vendida."
+    reglas: [{regla: mayor_que, valor: 0, codigo: valor_no_positivo}]
+  - {nombre: unidad, tipo: texto, obligatoria: false, descripcion: "Unidad de la cantidad (kg, l, u)."}
+  - nombre: precio_unitario
+    tipo: decimal
+    obligatoria: true
+    descripcion: "Precio por unidad."
+    reglas: [{regla: mayor_que, valor: 0, codigo: valor_no_positivo}]
+  - nombre: importe
+    tipo: decimal
+    obligatoria: true
+    descripcion: "Importe del renglón."
+    reglas: [{regla: mayor_que, valor: 0, codigo: valor_no_positivo}]
+consistencia:
+  - {chequeo: importe_igual_cantidad_por_precio, descripcion: "El importe del renglón es cantidad × precio unitario.", tolerancia: 0.01, fuente: "supuesto del escenario: redondeo a centavos"}

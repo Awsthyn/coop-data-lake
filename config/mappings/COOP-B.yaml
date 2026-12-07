@@ -1,0 +1,104 @@
+# Ingestion contract of COOP-B "Los Aromos Demo" (hand-made Excel, one sheet per entity).
+# Written by hand, without the mapping assistant.
+# - Each sheet has a title (and in Padrón an "Actualizado al" line) before the header.
+# - Dates are Excel dates or text dd/mm/aaaa; in Recepciones a date is written once per day in
+#   merged cells, so it is filled down.
+# - Grains are written in several ways: the grain catalog (config/reference/granos.yaml)
+#   resolves the spellings; CUIT with dashes or spaces is normalized by the common format.
+# - The invoice number "A 0001-00012345" is split into letter, point of sale and number.
+# - TOTALES rows and the "Total socios" footer are not data.
+# A re-sent month carries " - CORREGIDA" in the name: same entity and period, so it replaces
+# the previous batch.
+schema_version: 1
+cooperativa: COOP-B
+nombre: "Cooperativa Agrícola Los Aromos Demo"
+version: 1
+estado: aprobado
+aprobado_por: "autor del proyecto (contrato escrito a mano)"
+aprobado_el: 2026-12-07
+archivos:
+  - patron: '^Planilla (?P<mes>[A-Za-zñÑáéíóú]+) (?P<anio>\d{4})( - CORREGIDA)?\.xlsx$'
+    hojas:
+      "Padrón": asociados
+      "Recepciones": recepciones
+      "Liquidaciones": liquidaciones
+      "Despachos": despachos
+      "Insumos": ventas_insumos
+      "Stock": stock_declarado
+
+entidades:
+  asociados:
+    encabezado_fila: 5
+    ignorar_filas: [{columna: "N° Socio", empieza_con: "Total socios"}]
+    columnas:
+      asociado_id: {desde: "N° Socio"}
+      cuit: {desde: CUIT}
+      nombre: {desde: "Apellido y Nombre / Razón Social", transformaciones: [{op: strip}]}
+      localidad: {desde: Localidad, transformaciones: [{op: strip}]}
+      fecha_alta: {desde: "Fecha Alta", transformaciones: [&fecha_b {op: parse_date, formatos: ["%Y-%m-%dT%H:%M:%S", "%d/%m/%Y"]}]}
+      fecha_baja: {desde: "Fecha Baja", transformaciones: [*fecha_b]}
+
+  recepciones:
+    encabezado_fila: 4
+    ignorar_filas: [{columna: Fecha, empieza_con: TOTALES}]
+    columnas:
+      fecha: {desde: Fecha, transformaciones: [{op: fill_down}, *fecha_b]}
+      ctg: {desde: "C.T.G.", transformaciones: [{op: strip}]}
+      asociado_id: {desde: "N° Socio"}
+      planta: {desde: Planta, transformaciones: [{op: strip}]}
+      grano: {desde: Cereal}
+      campania: {desde: "Campaña"}
+      kg_brutos: {desde: Bruto, transformaciones: [&num_b {op: parse_number, decimal: "."}]}
+      kg_tara: {desde: Tara, transformaciones: [*num_b]}
+      humedad: {desde: "Hum. %", transformaciones: [*num_b]}
+      merma_kg: {desde: Merma, transformaciones: [*num_b]}
+      kg_netos: {desde: "Neto Final", transformaciones: [*num_b]}
+
+  liquidaciones:
+    encabezado_fila: 4
+    ignorar_filas: [{columna: Fecha, empieza_con: TOTALES}]
+    columnas:
+      numero: {desde: "N° Liq."}
+      fecha: {desde: Fecha, transformaciones: [*fecha_b]}
+      asociado_id: {desde: "N° Socio"}
+      grano: {desde: Cereal}
+      campania: {desde: "Campaña"}
+      kg: {desde: Kilos, transformaciones: [*num_b]}
+      precio_tn: {desde: "Precio $/tn", transformaciones: [*num_b]}
+      importe: {desde: "Importe $", transformaciones: [*num_b]}
+
+  despachos:
+    encabezado_fila: 4
+    ignorar_filas: [{columna: Fecha, empieza_con: TOTALES}]
+    columnas:
+      numero: {desde: "N°"}
+      fecha: {desde: Fecha, transformaciones: [*fecha_b]}
+      ctg: {desde: "C.T.G.", transformaciones: [{op: strip}]}
+      planta: {desde: Planta, transformaciones: [{op: strip}]}
+      grano: {desde: Cereal}
+      destino: {desde: Destino, transformaciones: [{op: strip}]}
+      kg_netos: {desde: Kilos, transformaciones: [*num_b]}
+
+  ventas_insumos:
+    encabezado_fila: 4
+    ignorar_filas: [{columna: Fecha, empieza_con: TOTALES}]
+    columnas:
+      tipo_comprobante: {desde: Comprobante, transformaciones: [{op: extract, patron: '^(?P<valor>[AB]) '}]}
+      punto_venta: {desde: Comprobante, transformaciones: [{op: extract, patron: '^[AB] (?P<valor>\d+)-'}, *num_b]}
+      numero: {desde: Comprobante, transformaciones: [{op: extract, patron: '-(?P<valor>\d+)$'}, *num_b]}
+      fecha: {desde: Fecha, transformaciones: [*fecha_b]}
+      asociado_id: {desde: "N° Socio"}
+      cuit: {desde: CUIT}
+      producto: {desde: Producto, transformaciones: [{op: strip}]}
+      cantidad: {desde: Cantidad, transformaciones: [*num_b]}
+      unidad: {desde: Unidad, transformaciones: [{op: strip}]}
+      precio_unitario: {desde: "Precio unit.", transformaciones: [*num_b]}
+      importe: {desde: Importe, transformaciones: [*num_b]}
+
+  stock_declarado:
+    encabezado_fila: 4
+    columnas:
+      planta: {desde: Planta, transformaciones: [{op: strip}]}
+      grano: {desde: Cereal}
+      fecha_cierre: {desde: "Fecha cierre", transformaciones: [*fecha_b]}
+      kg: {desde: "Existencia (kg)", transformaciones: [*num_b]}

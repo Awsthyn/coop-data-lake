@@ -1,0 +1,14 @@
+# Format of the CTG (Código de Trazabilidad de Granos), the unique number ARCA (formerly AFIP)
+# issues for each authorized Carta de Porte electrónica.
+# The official text of RGC 5017/2021 creates the code (art. 6) but does not state its length;
+# the length comes from a notice by the Bolsa de Comercio de Rosario that cites that resolution.
+# A verificar contra una especificación oficial de ARCA (por ejemplo, la del web service de la
+# Carta de Porte) antes de citarlo fuera de este repositorio.
+schema_version: 1
+digitos: 12
+fuente:
+  descripcion: "Aviso 'Nuevo formato de archivos - Carta de Porte y CTG CAC-BCRlabs' (26/10/2021): 'El nro. de la Carta de Porte estará conformado por 13 dígitos y el CTG por 12 dígitos, siendo este último el nro. unívoco'. Tabla: Número de CTG, tipo N, longitud 12."
+  publisher: "Bolsa de Comercio de Rosario (Cámara Arbitral de Cereales y BCRlabs)"
+  url: "https://bcr.com.ar/es/print/pdf/node/88879"
+  retrieved_on: 2026-12-07
+  norma: "Resolución General Conjunta 5017/2021 (AFIP, MAGyP, MT), art. 6: https://biblioteca.afip.gob.ar/dcp/REAG01005017_2021_06_23"

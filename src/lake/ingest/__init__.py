@@ -150,11 +150,11 @@ def _ingest_file(
     contract: Contract | None,
     path: Path,
     report: IngestReport,
+    received: datetime,
 ) -> None:
     data = path.read_bytes()
     digest = sha256(data)
     archivo = paths.source_name(path)
-    received = datetime.now(UTC)
 
     seen = catalog.batch_with_hash(con, cooperativa, digest)
     if seen is not None:
@@ -221,20 +221,26 @@ def ingest_folder(
     paths: LakePaths,
     contract: Contract | None = None,
     use_contract: bool = True,
+    received: datetime | None = None,
 ) -> IngestReport:
-    """Ingest every file directly inside `folder` as batches of `cooperativa`."""
+    """Ingest every file directly inside `folder` as batches of `cooperativa`.
+
+    `received` is when the cooperative sent the files (default: now). Timeliness is measured
+    from it, so a file loaded later than it arrived can be registered with its real date.
+    """
     if not folder.is_dir():
         raise IngestError(f"no existe la carpeta {folder.as_posix()}")
     if use_contract and contract is None:
         contract = load_contract(cooperativa)
     report = IngestReport(cooperativa, folder.as_posix())
+    when = received or datetime.now(UTC)
     files = sorted(p for p in folder.iterdir() if p.is_file() and not p.name.startswith("."))
     con = catalog.connect(paths)
     try:
         for path in files:
             con.begin()
             try:
-                _ingest_file(con, paths, cooperativa, contract, path, report)
+                _ingest_file(con, paths, cooperativa, contract, path, report, when)
             except Exception:
                 con.rollback()
                 raise

@@ -112,7 +112,8 @@ class Simulator:
         self.rng = random.Random(seed)
         self.settings = settings
         self.cfg = settings.generator
-        self.ctg_last = 10_100_000_000 + self.rng.randint(0, 99_999)
+        # CTG: 12 digits (config/reference/ctg.yaml).
+        self.ctg_last = 101_000_000_000 + self.rng.randint(0, 99_999)
         self.used_docs: set[int] = set()
 
     # --- helpers ---------------------------------------------------------------------------

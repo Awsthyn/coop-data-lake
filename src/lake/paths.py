@@ -19,6 +19,18 @@ class LakePaths:
         return self.data_dir / "bronze"
 
     @property
+    def silver(self) -> Path:
+        return self.data_dir / "silver"
+
+    @property
+    def quarantine(self) -> Path:
+        return self.silver / "quarantine"
+
+    @property
+    def gold(self) -> Path:
+        return self.data_dir / "gold"
+
+    @property
     def catalog(self) -> Path:
         return self.data_dir / "lake.duckdb"
 

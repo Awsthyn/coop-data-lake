@@ -182,3 +182,38 @@ En las empresas (prefijo 30), los ocho dígitos son un número de secuencia y no
 **Trade-off.** Bronze no se puede consultar "por columna de negocio" hasta silver. A cambio, nunca pierde un título, una fila de totales ni un valor mal escrito que después sirva como evidencia.
 
 **Cuándo revisarla.** Si el volumen hace que guardar filas de título y totales pese, o si una fuente necesita reemplazos parciales (por ejemplo, una sola hoja corregida).
+
+## ADR-008 · Silver: formato común, contratos de mapeo y cuarentena
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-07
+
+**Contexto.** Silver junta a todas las cooperativas en un formato común. Cada cooperativa escribe distinto: COOP-A con códigos propios y coma decimal, COOP-B a mano (títulos, celdas combinadas, totales, el número de factura en una sola celda) y COOP-C en JSON anidado con renglones de factura en una lista. Lo que no cumple el formato común no puede llegar a las pruebas de auditoría, pero tampoco puede perderse.
+
+**Decisión.**
+
+- **Formato común:** el formato común se declara en `config/canonical/<entidad>.yaml`. Cada columna tiene tipo, obligatoriedad, reglas y descripción en español.
+  - Tipos: texto, entero, decimal, fecha, cuit, ctg, grano y campaña.
+  - Reglas de una lista cerrada: `mayor_que`, `mayor_o_igual`, `entre` y `dentro_del_periodo`.
+  - Los límites llevan su fuente o se marcan como **supuesto del escenario**.
+  - El largo del CTG sale de `config/reference/ctg.yaml`.
+- **Contratos:** el contrato de cada cooperativa vive en `config/mappings/<COOP>.yaml`, que reemplaza a `config/contracts/`: un solo archivo por cooperativa, como pide ADR-003. El contrato:
+  - suma a `archivos` la sección `entidades`, que dice dónde está el encabezado, de qué columna sale cada dato y qué filas ignorar;
+  - lleva sus metadatos (`aprobado_por`, `aprobado_el`, `version`).
+- **Transformaciones (lista cerrada, validada con Pydantic):**
+  - Pedidas en el planteo: `strip`, `upper`, `parse_date`, `parse_number`, `unit`, `map_values`. El renombre, la concatenación y el aplanado de JSON son fuentes de la columna (`desde`, `concat`, `json_path`) y no pasos.
+  - Agregadas: `fill_down`, para las celdas combinadas de COOP-B, y `extract`, para separar letra, punto de venta y número de «A 0001-00012345».
+  - En JSON, `expandir` da una fila por elemento de una lista; la posición queda en `_item`.
+  - Cualquier otra operación es un error de validación.
+- **Cuarentena:**
+  - La primera falla de una fila la manda a `silver/quarantine/<entidad>.parquet` con motivo (código de una lista cerrada y texto en español), columna, columna de origen, valor recibido, la fila de origen completa y el linaje.
+  - Una fila idéntica a otra anterior del mismo lote va como `fila_duplicada`. El duplicado se mide dentro del lote, porque cada padrón se manda completo todos los meses.
+- **Calidad del dato ≠ hallazgo:** un CUIT de 11 dígitos con el dígito verificador mal **no** va a cuarentena: es un hallazgo de AUD-06 (`docs/PRUEBAS-DE-AUDITORIA.md`). La regla de calidad del CUIT es solo de formato.
+- **Contrato que no coincide:** si al contrato le falta una columna o el encabezado no está donde dice, ese lote queda `con_errores` con un mensaje claro y el resto se procesa. Un contrato que mapea columnas que no existen en el formato común se rechaza entero, antes de leer datos.
+- **Puntaje de calidad:** hay un puntaje por cooperativa, entidad y lote en cinco dimensiones (completitud, validez, unicidad, consistencia y oportunidad) y se guarda en `gold/quality_scores.parquet`.
+  - Los pesos, el plazo y el umbral de `lake check` están en `config/quality.yaml` (supuesto del escenario).
+  - La oportunidad se mide desde la fecha de recepción del lote, que `lake ingest --recibido-el` permite registrar.
+
+**Trade-off.** Una fila con varios problemas informa solo el primero. Alcanza para mandarla a corregir, pero la cooperativa puede descubrir el segundo problema recién en el reenvío. `fill_down` puede rellenar una celda que de verdad estaba vacía; por eso se usa solo en la columna que el contrato declara combinada.
+
+**Cuándo revisarla.** Si una cooperativa necesita una transformación que no está en la lista, o si los reportes piden todos los problemas de cada fila.
