@@ -1,0 +1,34 @@
+# Personal planning notes (not part of the repo)
+05-proyecto-d-coop-data-lake.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+
+# Environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Generated lake layers (rebuilt with `lake build`)
+data/bronze/
+data/silver/
+data/gold/
+*.duckdb
+*.duckdb.wal
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

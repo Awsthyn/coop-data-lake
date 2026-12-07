@@ -1,0 +1,99 @@
+# CLAUDE.md · coop-data-lake
+
+Prototipo de portfolio: lago de datos de auditoría para una federación de cooperativas agropecuarias **ficticia** de Argentina ("Federación Demo de Cooperativas"). Recibe datos de cooperativas con sistemas distintos, los guarda tal cual llegaron, los normaliza a un formato común, valida su calidad y corre pruebas de auditoría que generan hallazgos con evidencia.
+
+Documentos de referencia: [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md). Leelos antes de cambiar el diseño.
+
+## Idiomas
+
+- Código, identificadores, comentarios, docstrings y mensajes de commit: **inglés**.
+- UI, documentos, reportes e informes generados: **español rioplatense**.
+- README en español con un resumen en inglés.
+- Los nombres de entidades y columnas del formato común están en español porque son términos de dominio (`asociados`, `recepciones`, `kg_netos`); el resto del código, en inglés.
+
+## Escenario
+
+| Cooperativa | Formato |
+|---|---|
+| COOP-A "Laguna Seca Demo" | ERP viejo: un CSV por entidad, separador `;`, coma decimal, fechas `dd/mm/aaaa`, Latin-1, encabezados abreviados |
+| COOP-B "Los Aromos Demo" | Excel armado a mano: una hoja por entidad, título y filas en blanco antes del encabezado, celdas combinadas, fila de totales, granos y CUIT escritos de formas distintas |
+| COOP-C "Santa Clara Demo" | ERP moderno: JSON anidado, fechas ISO, productos con código y catálogo aparte |
+| COOP-D "El Ombú Demo" | Formato nuevo sin mapeo, para demostrar el asistente de mapeo |
+
+Entidades del formato común: `asociados`, `recepciones` (granos con CTG), `liquidaciones`, `despachos`, `ventas_insumos`, `stock_declarado`.
+
+## Capas (ADR-001)
+
+- **landing:** archivo tal cual llegó. Inmutable: nunca se modifica ni se borra. Un reenvío corregido es un archivo nuevo.
+- **bronze:** contenido crudo + metadatos de lote (cooperativa, hash del archivo, fecha de recepción).
+- **silver:** formato común validado. Lo que no valida va a **cuarentena** con su motivo; nunca se descarta en silencio.
+- **gold:** modelos de auditoría y hallazgos.
+
+### Regla de linaje (no negociable)
+
+Toda fila de bronze en adelante lleva `_batch_id`, `_source_file` y `_source_row`. **Ninguna transformación los pierde.** Un agregado o un hallazgo conserva el linaje de todas las filas que lo explican (por ejemplo, como lista). Si un cambio rompe esta regla, no está terminado.
+
+### Otras reglas del pipeline
+
+- Idempotencia: procesar dos veces el mismo lote o recibir un archivo idéntico no duplica nada.
+- Una versión corregida de un archivo convive con la anterior en landing y bronze; silver y gold usan la última.
+- Calidad del dato ≠ hallazgo de auditoría: un registro mal formado va a cuarentena; un hallazgo sale solo de registros bien formados. Ninguna prueba de auditoría lee filas en cuarentena.
+- El motor de ingesta es genérico y determinístico; cada cooperativa tiene su contrato YAML (ADR-003). Una cooperativa nueva es un YAML nuevo, no código nuevo.
+- La IA solo propone contratos; ninguno se aplica sin aprobación humana registrada. La IA nunca ve datos fuera de encabezados y una muestra de filas ficticias (ADR-004).
+
+## Dominio
+
+- Federación y cooperativas **ficticias**. Nunca usar nombres, marcas, logos ni datos de organizaciones reales (tampoco de la organización a la que apunta este portfolio). Los nombres de cooperativas llevan "Demo". La UI muestra un banner que lo aclara.
+- Solo datos ficticios: asociados, CUIT, CTG y operaciones generados.
+- **No inventar valores de dominio.** La tabla de mermas por humedad, los rangos de precios y las tolerancias se cargan desde `config/` con su fuente (norma, organismo, página, fecha de consulta). Lo ilustrativo se marca como **ilustrativo**; lo que no tiene fuente se marca como **supuesto del escenario**. Ningún valor de dominio va hardcodeado en Python o SQL.
+- Nombres de documentos y formularios (CPE, CTG, liquidación primaria de granos) y el algoritmo del dígito verificador de CUIT se verifican contra la fuente oficial antes de usarse.
+
+## Estructura
+
+```text
+src/lake/
+  ingest/      # landing -> bronze: batch registration, hashing, raw reads
+  contracts/   # Pydantic models for ingestion contracts + YAML loading
+  transform/   # bronze -> silver: generic engine that applies a contract
+  quality/     # validations, quarantine, quality scores
+  audit/       # runs sql/audit, builds findings with stable ids
+  llm/         # mapping assistant: provider interface, Gemini provider, fake provider
+  cli/         # Typer app exposed as `lake`
+sql/
+  silver/      # one model per file
+  gold/        # one model per file, with a header comment explaining what it computes
+  audit/       # AUD-01.sql ... AUD-08.sql
+config/        # audit.yaml, mermas_humedad.yaml, precios_referencia.yaml, contracts/<coop>.yaml
+data/
+  landing/     # committed (fictitious data)
+  bronze/      # NOT committed, regenerated by `lake build`
+  silver/      # NOT committed
+  gold/        # NOT committed
+app/           # Streamlit dashboard
+tests/
+docs/
+```
+
+## Stack
+
+Python 3.12+ con `uv`, DuckDB, Parquet (pyarrow), pandas solo para leer Excel (openpyxl), Pydantic v2 para configuración y contratos, Typer para la CLI `lake`, Streamlit para el tablero, `google-genai` (Gemini free tier) para el asistente de mapeo.
+
+## Tests
+
+- **Ningún test llama a una API real de LLM.** Se usa el proveedor falso de `src/lake/llm/`. Las evaluaciones contra el modelo real están fuera de la suite y no corren en CI.
+- Las pruebas de auditoría se testean contra los **errores plantados del generador** (answer key): 100 % de detección y cero hallazgos en un lote limpio.
+- Cada prueba de auditoría tiene un caso que la dispara y uno casi igual que no la dispara (justo dentro y justo fuera de la tolerancia).
+- No se modifican ni borran tests existentes, ni se bajan tolerancias o umbrales para que algo pase. Si una prueba falla, se corrige la lógica.
+
+## Antes de dar algo por terminado
+
+Correr y mostrar cada comando con su **resultado real** (no un resumen inventado):
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run pyright
+uv run pytest
+```
+
+Los cuatro tienen que estar en verde. Si algo no se pudo verificar, decirlo explícitamente. Al final, listar archivos creados o modificados, qué se verificó y qué no.
