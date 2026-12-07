@@ -57,7 +57,8 @@ src/lake/
   transform/   # bronze -> silver: generic engine that applies a contract (ops.py)
   quality/     # common format (schema.py), quarantine reasons, scores, report
   audit/       # runs sql/audit, builds findings with stable ids
-  llm/         # mapping assistant: provider interface, Gemini provider, fake provider
+  llm/         # LLM providers: generate_structured with Gemini and a fake; retries, quota, data/llm_calls.csv
+  mapping/     # mapping assistant: bronze samples, prompt, proposals, dry-run, approval, eval measures
   generator/   # `lake generate`: fictitious cooperatives, planted errors (plan.py), answer key
   config.py    # Pydantic loaders for config/ (fail with a clear message if a source is missing)
   cuit.py      # CUIT check digit
@@ -76,6 +77,7 @@ config/
   audit.yaml   # tolerance and severity per audit test
   generator.yaml  # scenario parameters of the generator (supuestos del escenario)
   mappings/    # one ingestion contract per cooperative; only `estado: aprobado` is applied
+    proposed/  # AI proposals (`estado: propuesto`, never applied); proposed/ia/ keeps the untouched originals
 data/
   landing/     # committed (fictitious data, regenerate with `lake generate --seed 42 --force`)
   answer_key.csv  # planted errors; ONLY tests and evals read it, never the pipeline
@@ -85,7 +87,8 @@ data/
 reports/       # NOT committed: quality reports for the cooperatives
 app/           # Streamlit dashboard
 tests/
-docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md
+evals/         # mapping_eval.py: AI proposals vs hand contracts -> RESULTS.md (real API, run by hand, not in CI)
+docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md, mappings-log.md
 ```
 
 - `data/landing/**` is marked `-text` in `.gitattributes`: its bytes (CRLF, Latin-1, BOM) are part of the scenario and must not be normalized.
@@ -93,6 +96,7 @@ docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md
 - Bronze (ADR-007): everything as text, nothing renamed; Excel keeps every non-empty row with columns named by letter; JSON keeps structs. A batch is one entity of one file. Catalog tables `batches` and `duplicados_omitidos` and the `bronze_<entidad>` views live in `data/lake.duckdb` (not committed).
 - Silver (ADR-008): one file per entity with every cooperative, `cooperativa_id`, `periodo_declarado` and lineage (`_batch_id`, `_source_file`, `_source_sheet`, `_source_row`). A row that fails the common format goes to `silver/quarantine/<entidad>.parquet` with a reason code from `quality/reasons.py`. The CUIT check digit is NOT a quality rule (it is AUD-06).
 - Never edit files in `data/landing` by hand: change the generator and regenerate. A test checks that the committed data matches seed 42.
+- Mapping assistant (ADR-009): `lake map-suggest` sends only headers and the first 20 rows of each source table; the answer is validated as the engine's `Contract` (an op outside the closed list rejects it) and written to `config/mappings/proposed/`. `lake map-dry-run` writes nothing. `lake map-approve --by` refuses while a required column has no source, then moves the contract to `config/mappings/` and logs hand changes in `docs/mappings-log.md`. `lake build` classifies `sin_clasificar` batches with the approved contract's file rules.
 
 ## Stack
 

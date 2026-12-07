@@ -4,7 +4,7 @@
 
 Lago de datos de auditoría para una federación de cooperativas agropecuarias: recibe los datos que mandan cooperativas con sistemas distintos, los guarda tal cual llegaron, los normaliza a un formato común, valida su calidad y corre pruebas de auditoría que generan hallazgos con evidencia hasta el archivo y la fila de origen.
 
-Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad y el informe de calidad para cada cooperativa. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
+Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad, el informe de calidad para cada cooperativa y el asistente de mapeo con IA. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
 
 ```bash
 uv sync
@@ -32,6 +32,22 @@ uv run lake check                     # sale con código 1 si una cooperativa ba
 uv run lake quality-report COOP-B     # reports/calidad_COOP-B_2026-05.md y .xlsx
 ```
 
+### Asistente de mapeo (cooperativa nueva)
+
+COOP-D llega sin contrato: sus lotes quedan en bronze sin clasificar. El asistente propone un contrato con IA, una persona lo prueba y lo aprueba (ADR-004 y ADR-009):
+
+```bash
+uv run lake map-suggest COOP-D        # IA: escribe config/mappings/proposed/COOP-D.yaml (no se aplica)
+uv run lake map-dry-run COOP-D        # prueba la propuesta sobre bronze, sin escribir silver
+uv run lake map-approve COOP-D --by "Nombre"   # solo si no faltan columnas obligatorias
+uv run lake build                     # ahora COOP-D entra a silver
+```
+
+- La IA recibe solo los encabezados y 20 filas ficticias de cada tabla, nunca el archivo completo. Cada llamada queda en `data/llm_calls.csv`.
+- `map-suggest` usa Gemini y necesita `GEMINI_API_KEY` en el entorno o en `.env` (ver `.env.example`). Sin clave, `map-dry-run` y `map-approve` funcionan con las propuestas guardadas en `config/mappings/proposed/`.
+- Al aprobar, el contrato pasa a `config/mappings/` con quién lo aprobó, cuándo y su versión, y los cambios hechos a mano quedan en [docs/mappings-log.md](docs/mappings-log.md).
+- `uv run python -m evals.mapping_eval` compara las propuestas de la IA para COOP-A, B y C con sus contratos hechos a mano y escribe `evals/RESULTS.md`. Usa la API real: no corre en los tests ni en CI.
+
 ## Summary (English)
 
-Portfolio prototype of an audit data lake for a **fictitious** federation of Argentine agricultural cooperatives. It ingests files from cooperatives that use different systems, keeps them as received, normalizes them into a common format, validates data quality and runs documented audit tests that produce findings traceable to the source file and row. All organizations and data are fictitious. Stack: Python, DuckDB, Parquet, Streamlit.
+Portfolio prototype of an audit data lake for a **fictitious** federation of Argentine agricultural cooperatives. It ingests files from cooperatives that use different systems, keeps them as received, normalizes them into a common format, validates data quality (an AI mapping assistant proposes ingestion contracts for new cooperatives, which a person must approve) and runs documented audit tests that produce findings traceable to the source file and row. All organizations and data are fictitious. Stack: Python, DuckDB, Parquet, Streamlit.

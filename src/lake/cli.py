@@ -1,5 +1,6 @@
 """`lake` command line. Messages are in Spanish (user-facing); code in English."""
 
+import json
 import math
 from collections import Counter
 from datetime import UTC, date, datetime, time
@@ -11,12 +12,30 @@ from rich.console import Console
 from rich.table import Table
 
 from lake.config import ConfigError, load_quality
+from lake.contracts import CONTRACTS_DIR, CanonicalEntity
 from lake.generator import LandingNotEmptyError, generate
 from lake.ingest import IngestError, ingest_folder
 from lake.ingest import status as lake_status
+from lake.llm import CsvCallLogger, LLMError, QuotaExceededError, build_provider
+from lake.mapping import (
+    SAMPLE_ROWS,
+    ApprovalError,
+    DryRunReport,
+    MappingError,
+    ProposalPaths,
+    ProposalRejectedError,
+    approve,
+    dry_run,
+    load_proposal,
+    suggest,
+)
+from lake.mapping.proposal import PROPOSED_DIR, ColumnReview
+from lake.mapping.review import MAPPINGS_LOG
 from lake.paths import LakePaths
 from lake.pipeline import build as run_build
+from lake.quality.reasons import REASONS
 from lake.quality.report import ReportError, month_label, write_quality_report
+from lake.quality.schema import CanonicalSchema, References, default_references, load_schemas
 from lake.quality.scores import CoopScore, read_scores, summarize
 
 app = typer.Typer(
@@ -26,6 +45,7 @@ app = typer.Typer(
 
 DATA_DIR = Path("data")
 REPORTS_DIR = Path("reports")
+LLM_CALLS_FILE = "llm_calls.csv"
 
 
 def _not_yet(phase: str) -> None:
@@ -288,13 +308,178 @@ def audit() -> None:
     _not_yet("D5")
 
 
+Coop = Annotated[str, typer.Argument(help="Código de la cooperativa, por ejemplo COOP-D.")]
+DataDir = Annotated[Path, typer.Option(help="Carpeta de datos.")]
+ProposedDir = Annotated[Path, typer.Option(help="Carpeta de las propuestas de la IA.")]
+
+
+def _mapping_context() -> tuple[dict[CanonicalEntity, CanonicalSchema], References]:
+    try:
+        return load_schemas(), default_references()
+    except ConfigError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+
+
+def _cell(value: object, width: int = 40) -> str:
+    if value is None:
+        return "-"
+    nested = isinstance(value, dict | list)
+    text = json.dumps(value, ensure_ascii=False, default=str) if nested else str(value)
+    return text if len(text) <= width else text[: width - 1] + "…"
+
+
 @app.command("map-suggest")
-def map_suggest() -> None:
-    """Propone un contrato de ingesta para una cooperativa nueva (IA)."""
-    _not_yet("D4")
+def map_suggest(
+    cooperativa: Coop, data_dir: DataDir = DATA_DIR, propuestas: ProposedDir = PROPOSED_DIR
+) -> None:
+    """Propone un contrato de ingesta con IA, a partir de encabezados y 20 filas por tabla."""
+    schemas, refs = _mapping_context()
+    try:
+        provider = build_provider(CsvCallLogger(data_dir / LLM_CALLS_FILE))
+        result = suggest(
+            cooperativa,
+            LakePaths(data_dir),
+            provider,
+            schemas,
+            refs,
+            ProposalPaths(propuestas),
+            date.today(),
+        )
+    except QuotaExceededError as exc:
+        typer.echo(f"Se agotó la cuota del modelo, probá más tarde: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    except (LLMError, ProposalRejectedError, MappingError, ConfigError) as exc:
+        typer.echo(f"No se generó la propuesta: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    proposal = result.proposal
+    meta = proposal.propuesta
+    typer.echo(f"Propuesta de {cooperativa} ({meta.generado_por}): {result.path.as_posix()}")
+    typer.echo(
+        f"Se mandaron {len(result.tables)} tablas, cada una con sus encabezados y hasta "
+        f"{SAMPLE_ROWS} filas ({_thousands(result.caracteres_enviados)} caracteres)."
+    )
+    reviews: dict[str, dict[str, ColumnReview]] = {str(e): n for e, n in proposal.revision.items()}
+    table = Table(title="Tablas y entidades propuestas")
+    for header in ("Tabla", "Entidad", "Alta", "Media", "Baja", "Sin origen"):
+        table.add_column(header, justify="left" if header in ("Tabla", "Entidad") else "right")
+    for tabla, entity in meta.tablas.items():
+        notes = reviews.get(entity, {})
+        counts = Counter(n.confianza for n in notes.values() if n.origen is None)
+        no_source = [name for name, n in notes.items() if n.origen is not None]
+        table.add_row(
+            tabla, entity, str(counts["alta"]), str(counts["media"]), str(counts["baja"]),
+            ", ".join(no_source) or "-",
+        )  # fmt: skip
+    Console().print(table)
+    for warning in meta.advertencias:
+        typer.echo(f"  advertencia: {warning}")
+    typer.echo(
+        f"Nada se aplicó. Revisá la propuesta y probala con `lake map-dry-run {cooperativa}`."
+    )
+
+
+def _print_dry_run(report: DryRunReport) -> None:
+    console = Console()
+    numeric = ("Lotes", "Pasarían", "A cuarentena")
+    summary = Table(title="Por entidad")
+    for header in ("Entidad", *numeric, "Obligatorias sin origen"):
+        summary.add_column(header, justify="right" if header in numeric else "left")
+    for entity, r in report.entidades.items():
+        summary.add_row(
+            entity, str(r.lotes), _thousands(r.filas_validas), str(r.cuarentena.total()),
+            ", ".join(r.obligatorias_sin_origen) or "-",
+        )  # fmt: skip
+    console.print(summary)
+    reasons = Table(title="Filas que irían a cuarentena, por motivo")
+    for header in ("Entidad", "Motivo", "Filas"):
+        reasons.add_column(header, justify="right" if header == "Filas" else "left")
+    for entity, r in report.entidades.items():
+        for code, count in r.cuarentena.most_common():
+            text = REASONS[code].texto if code in REASONS else code  # pyright: ignore[reportArgumentType]
+            reasons.add_row(entity, f"{code}: {text}", str(count))
+    console.print(reasons if reasons.row_count else "Ninguna fila iría a cuarentena.")
+    for problem in report.errores:
+        typer.echo(f"  el contrato no coincide con un archivo: {problem}")
+    for name in report.sin_clasificar:
+        typer.echo(f"  ningún archivo del contrato reconoce: {name}")
+    for example in report.ejemplos:
+        where = example.archivo + (f" / {example.hoja}" if example.hoja else "")
+        side = Table(title=f"Ejemplo: {example.entidad}, {where}, fila {example.fila}")
+        for header in ("Columna original", "Valor original", "Columna común", "Valor transformado"):
+            side.add_column(header)
+        original = list(example.original.items())
+        transformed = list(example.transformada.items())
+        for i in range(max(len(original), len(transformed))):
+            left = original[i] if i < len(original) else ("", "")
+            right = transformed[i] if i < len(transformed) else ("", "")
+            side.add_row(
+                left[0],
+                _cell(left[1]) if left[0] else "",
+                right[0],
+                _cell(right[1]) if right[0] else "",
+            )
+        console.print(side)
+
+
+@app.command("map-dry-run")
+def map_dry_run(
+    cooperativa: Coop, data_dir: DataDir = DATA_DIR, propuestas: ProposedDir = PROPOSED_DIR
+) -> None:
+    """Prueba el contrato propuesto sobre bronze sin escribir silver."""
+    schemas, refs = _mapping_context()
+    try:
+        proposal = load_proposal(cooperativa, ProposalPaths(propuestas))
+        report = dry_run(LakePaths(data_dir), proposal.contract(), schemas, refs)
+    except (ConfigError, MappingError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"Dry-run de la propuesta de {cooperativa}: no se escribe nada en silver.")
+    typer.echo(
+        f"Pasarían {_thousands(report.filas_validas)} filas; "
+        f"{report.filas_cuarentena} irían a cuarentena."
+    )
+    _print_dry_run(report)
+    if report.obligatorias_sin_origen or report.errores:
+        typer.echo(
+            "Todavía no se puede aprobar: "
+            + ("hay columnas obligatorias sin origen. " if report.obligatorias_sin_origen else "")
+            + ("El contrato no coincide con algún archivo." if report.errores else "")
+        )
+        raise typer.Exit(code=1)
+    typer.echo(f'Se puede aprobar con `lake map-approve {cooperativa} --by "Nombre"`.')
 
 
 @app.command("map-approve")
-def map_approve() -> None:
-    """Aprueba un contrato de ingesta propuesto."""
-    _not_yet("D4")
+def map_approve(
+    cooperativa: Coop,
+    by: Annotated[str, typer.Option("--by", help="Nombre de quien aprueba.")],
+    data_dir: DataDir = DATA_DIR,
+    propuestas: ProposedDir = PROPOSED_DIR,
+    contratos: Annotated[
+        Path, typer.Option(help="Carpeta de los contratos aprobados.")
+    ] = CONTRACTS_DIR,
+    registro: Annotated[Path, typer.Option(help="Registro de aprobaciones.")] = MAPPINGS_LOG,
+) -> None:
+    """Aprueba un contrato propuesto; falla si quedan columnas obligatorias sin origen."""
+    schemas, refs = _mapping_context()
+    try:
+        result = approve(
+            cooperativa, by, LakePaths(data_dir), schemas, refs, ProposalPaths(propuestas),
+            date.today(), contratos, registro,
+        )  # fmt: skip
+    except (ApprovalError, ConfigError, MappingError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    contract = result.contract
+    typer.echo(
+        f"Contrato de {cooperativa} aprobado por {contract.aprobado_por} "
+        f"(versión {contract.version}): {result.path.as_posix()}"
+    )
+    changes = result.cambios
+    typer.echo(
+        "Cambios a mano respecto de la propuesta de la IA: "
+        + ("no se pudo comparar" if changes is None else str(len(changes)))
+        + f" (registrados en {registro.as_posix()})"
+    )
+    typer.echo("Para aplicarlo, corré `lake build`.")

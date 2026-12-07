@@ -16,9 +16,9 @@ that batch `con_errores` with a message; other batches and cooperatives go on.
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import cast
 
 import duckdb
@@ -28,6 +28,7 @@ from lake.config import ConfigError
 from lake.contracts import (
     CANONICAL_ENTITIES,
     CONTRACTS_DIR,
+    UNCLASSIFIED,
     CanonicalEntity,
     ColumnMapping,
     Contract,
@@ -121,9 +122,18 @@ class BuildReport:
 
 
 @dataclass
-class _SourceRow:
+class SourceRow:
+    """One data row of a batch, keyed by source column (or JSON field), before mapping."""
+
     number: int
     values: dict[str, object]
+
+
+@dataclass
+class SourceRows:
+    rows: list[SourceRow]
+    names: list[str]  # source columns as the file names them
+    previas: int = 0  # title rows and the header itself
 
 
 # --- reading the bronze rows of a batch ----------------------------------------------------
@@ -155,8 +165,8 @@ def _child(node: object, key: str) -> tuple[bool, object]:
 
 
 def _sheet_rows(
-    records: list[dict[str, object]], mapping: EntityMapping, batch: Batch, result: BatchResult
-) -> tuple[list[_SourceRow], list[str]]:
+    records: list[dict[str, object]], mapping: EntityMapping, batch: Batch
+) -> SourceRows:
     """Data rows below the header, keyed by header text, and the header names."""
     header_row = mapping.encabezado_fila
     if header_row is None:
@@ -173,46 +183,61 @@ def _sheet_rows(
         for letter, value in header.items()
         if letter not in SOURCE_LINEAGE and (text := _text(value)) is not None
     }
-    rows: list[_SourceRow] = []
+    rows: list[SourceRow] = []
+    previas = 0
     for record in records:
         number = int(cast("int", record["_source_row"]))
         if number <= header_row:
-            result.filas_previas += 1
+            previas += 1
             continue
-        rows.append(
-            _SourceRow(number, {name: record.get(letter) for letter, name in names.items()})
-        )
-    return rows, list(names.values())
+        rows.append(SourceRow(number, {name: record.get(letter) for letter, name in names.items()}))
+    return SourceRows(rows, list(names.values()), previas)
 
 
-def _flat_rows(records: list[dict[str, object]]) -> tuple[list[_SourceRow], list[str]]:
+def _flat_rows(records: list[dict[str, object]]) -> SourceRows:
     rows = [
-        _SourceRow(
+        SourceRow(
             int(cast("int", r["_source_row"])),
             {k: v for k, v in r.items() if k not in SOURCE_LINEAGE},
         )
         for r in records
     ]
     names = [k for k in (records[0] if records else {}) if k not in SOURCE_LINEAGE]
-    return rows, names
+    return SourceRows(rows, names)
 
 
-def _expand(rows: list[_SourceRow], key: str) -> list[_SourceRow]:
+def _expand(rows: list[SourceRow], key: str) -> list[SourceRow]:
     """One row per element of the list at `key` (the record repeated, `_item` = position)."""
-    expanded: list[_SourceRow] = []
+    expanded: list[SourceRow] = []
     for row in rows:
         items = row.values.get(key)
         elements = cast("list[object]", items) if isinstance(items, list) else []
         if not elements:
-            expanded.append(_SourceRow(row.number, {**row.values, key: None, ITEM_KEY: None}))
+            expanded.append(SourceRow(row.number, {**row.values, key: None, ITEM_KEY: None}))
         for position, element in enumerate(elements, start=1):
             values = {**row.values, key: element, ITEM_KEY: str(position)}
-            expanded.append(_SourceRow(row.number, values))
+            expanded.append(SourceRow(row.number, values))
     return expanded
 
 
+def read_source_rows(
+    batch: Batch, records: list[dict[str, object]], mapping: EntityMapping
+) -> SourceRows:
+    """The data rows of a batch as the mapping sees them (header applied, lists expanded)."""
+    is_sheet = batch.formato == "xlsx"
+    found = _sheet_rows(records, mapping, batch) if is_sheet else _flat_rows(records)
+    if mapping.expandir:
+        found.rows = _expand(found.rows, mapping.expandir)
+    return found
+
+
+def raw_value(column: ColumnMapping, values: dict[str, object]) -> str | None:
+    """The source text a common column starts from, before its transformations."""
+    return _raw(column, values)
+
+
 def _check_sources(
-    mapping: EntityMapping, rows: list[_SourceRow], names: list[str], is_json: bool
+    mapping: EntityMapping, rows: list[SourceRow], names: list[str], is_json: bool
 ) -> None:
     """Every source column the contract names exists in the file."""
     wanted: list[str] = []
@@ -262,7 +287,7 @@ def _period_bounds(periodo: str | None) -> tuple[date, date] | None:
 
 def _quarantine_row(
     batch: Batch,
-    row: _SourceRow,
+    row: SourceRow,
     code: ReasonCode,
     detail: str,
     column: str | None,
@@ -283,7 +308,7 @@ def _quarantine_row(
     }
 
 
-def _lineage(batch: Batch, row: _SourceRow) -> dict[str, object]:
+def _lineage(batch: Batch, row: SourceRow) -> dict[str, object]:
     return {
         "_batch_id": batch.batch_id,
         "_source_file": batch.archivo,
@@ -302,13 +327,10 @@ def transform_batch(
     """Apply one entity mapping to the bronze rows of one batch."""
     result = BatchResult(batch, filas_bronze=len(records))
     is_json = batch.formato == "json"
-    if batch.formato == "xlsx":
-        rows, names = _sheet_rows(records, mapping, batch, result)
-    else:
-        rows, names = _flat_rows(records)
-    if mapping.expandir:
-        rows = _expand(rows, mapping.expandir)
-    _check_sources(mapping, rows, names, is_json)
+    found = read_source_rows(batch, records, mapping)
+    result.filas_previas = found.previas
+    rows = found.rows
+    _check_sources(mapping, rows, found.names, is_json)
 
     columns: list[tuple[Column, ColumnMapping]] = [
         (column, mapping.columnas[column.nombre])
@@ -420,6 +442,27 @@ def current_batches(con: duckdb.DuckDBPyConnection) -> list[Batch]:
     ]  # fmt: skip
 
 
+def classify(batch: Batch, contract: Contract, *, by_contract_only: bool = False) -> Batch:
+    """The batch with its entity.
+
+    A batch ingested without contract (`sin_clasificar`) takes the entity the contract gives
+    its file name and sheet; any other batch keeps its own. With `by_contract_only` (a dry-run
+    of a proposed contract) every batch takes the contract's entity, or `sin_clasificar`.
+    """
+    if batch.entidad != UNCLASSIFIED and not by_contract_only:
+        return batch
+    found = contract.rule_for(PurePosixPath(batch.archivo).name)
+    rule = None if found is None else found[0]
+    entity = None if rule is None else rule.entidad or (rule.hojas or {}).get(batch.hoja or "")
+    if entity is None:
+        return replace(batch, entidad=UNCLASSIFIED) if by_contract_only else batch
+    return replace(batch, entidad=entity)
+
+
+def read_records(paths: LakePaths, batch: Batch) -> list[dict[str, object]]:
+    return arrow.to_records(arrow.read_parquet(paths.data_dir / batch.parquet))
+
+
 def silver_schema(schema: CanonicalSchema) -> list[tuple[str, arrow.ArrowKind]]:
     return [
         ("cooperativa_id", "string"),
@@ -450,8 +493,9 @@ def build_silver(
                 report.errores_contrato[coop] = str(exc)
                 contract = None
             contracts[coop] = contract
-        for batch in batches:
-            contract = contracts[batch.cooperativa]
+        for stored in batches:
+            contract = contracts[stored.cooperativa]
+            batch = stored if contract is None else classify(stored, contract)
             if contract is None:
                 if batch.cooperativa not in report.errores_contrato:
                     report.sin_contrato[batch.cooperativa] = (
@@ -465,7 +509,7 @@ def build_silver(
                 if batch.entidad not in unmapped:
                     unmapped.append(batch.entidad)
                 continue
-            records = arrow.to_records(arrow.read_parquet(paths.data_dir / batch.parquet))
+            records = read_records(paths, batch)
             try:
                 result = transform_batch(batch, records, mapping, schemas[entity], refs)
             except MappingMismatchError as exc:

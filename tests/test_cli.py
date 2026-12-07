@@ -9,7 +9,7 @@ from lake.cli import app
 
 runner = CliRunner()
 COMMANDS = ["generate", "ingest", "build", "check", "audit", "map-suggest", "map-approve"]
-IMPLEMENTED = {"generate", "ingest", "build", "check"}  # D2: ingest; D3: build and check
+IMPLEMENTED = {"generate", "ingest", "build", "check", "map-suggest", "map-approve"}  # D4: mapping
 
 
 def test_help_lists_every_subcommand() -> None:

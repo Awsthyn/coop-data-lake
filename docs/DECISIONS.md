@@ -217,3 +217,25 @@ En las empresas (prefijo 30), los ocho dígitos son un número de secuencia y no
 **Trade-off.** Una fila con varios problemas informa solo el primero. Alcanza para mandarla a corregir, pero la cooperativa puede descubrir el segundo problema recién en el reenvío. `fill_down` puede rellenar una celda que de verdad estaba vacía; por eso se usa solo en la columna que el contrato declara combinada.
 
 **Cuándo revisarla.** Si una cooperativa necesita una transformación que no está en la lista, o si los reportes piden todos los problemas de cada fila.
+
+## ADR-009 · Asistente de mapeo: propuesta, dry-run y aprobación
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-07
+
+**Contexto.** ADR-004 decide que la IA solo propone contratos. Falta decidir qué ve el modelo, en qué forma responde, cómo se prueba una propuesta sin tocar silver y qué queda registrado al aprobarla. COOP-D llega sin contrato y sus lotes quedan en bronze como `sin_clasificar`.
+
+**Decisión.**
+
+- **Qué ve la IA:** por cada tabla de origen (un tipo de archivo, más la hoja en Excel), los nombres de columna y las **primeras 20 filas** del lote más reciente, junto con el formato común, la lista cerrada de transformaciones (armada desde los modelos del contrato, no escrita a mano) y los granos con sus sinónimos. Nunca el archivo completo: un test mide lo que se manda. Cada llamada queda en `data/llm_calls.csv` (fecha, proveedor, modelo, tokens de entrada y salida, latencia, ok, error y caracteres enviados).
+- **Qué responde:** JSON estructurado y validado con Pydantic: por tabla, la entidad (o `ninguna`) y, por cada columna común, el origen o `sin_origen`, las transformaciones, la confianza (alta, media o baja) y una justificación corta. Para valores categóricos propone el diccionario de `map_values`. Los patrones de nombre de archivo **no** los escribe la IA: se derivan de los nombres, de forma determinística.
+- **Validación:** la respuesta se convierte al mismo modelo `Contract` que usa el motor. Una transformación fuera de la lista cerrada o con parámetros inválidos **rechaza la propuesta entera**; nada se repara ni se acepta a medias.
+- **Dónde queda:** en `config/mappings/proposed/<COOP>.yaml`, con `estado: propuesto` y una sección `revision` con la confianza y la justificación de cada columna. Una copia sin tocar va a `config/mappings/proposed/ia/` para comparar después. El motor nunca lee esas carpetas, y un archivo de propuesta ni siquiera valida como contrato.
+- **Dry-run:** `lake map-dry-run` aplica la propuesta a los lotes vigentes de bronze con el mismo motor que `lake build`, en memoria. Muestra filas que pasarían, filas que irían a cuarentena por motivo, columnas obligatorias sin origen y 5 filas de ejemplo al lado de su original. No escribe silver, cuarentena ni catálogo.
+- **Aprobación:** `lake map-approve <COOP> --by "Nombre"` se niega mientras haya columnas obligatorias sin origen o el contrato no coincida con algún archivo. Si pasa, mueve el contrato a `config/mappings/` con `aprobado_por`, `aprobado_el` y `version` (la anterior + 1), y agrega a `docs/mappings-log.md` los campos que una persona cambió respecto de la propuesta de la IA.
+- **Lotes sin clasificar:** `lake build` clasifica los lotes `sin_clasificar` con las reglas de archivo del contrato aprobado. No hace falta reingestar.
+- **Evaluación:** `evals/mapping_eval.py` compara las propuestas para COOP-A, B y C con sus contratos escritos a mano. Mide el porcentaje de columnas con el mismo origen, el de transformaciones con el mismo resultado sobre cada valor de bronze y el de valores categóricos bien mapeados. Usa la API real: se corre a mano y no forma parte de los tests ni de CI.
+
+**Trade-off.** Veinte filas pueden no mostrar todos los valores de una columna categórica: un código que aparece recién en la fila 300 queda fuera del diccionario propuesto y pasa sin traducir, así que el dry-run lo muestra como fila en cuarentena (por ejemplo, `grano_desconocido`). Para JSON, la propuesta no toma el período del sobre del archivo: lo toma del nombre o de la carpeta.
+
+**Cuándo revisarla.** Si la evaluación muestra que hace falta más muestra, o si una cooperativa manda tablas que no se pueden reconocer por el nombre del archivo.

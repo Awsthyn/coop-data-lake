@@ -5,6 +5,8 @@ description = "Audit data lake prototype for a fictitious federation of agricult
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=2.0.1",
+    "google-genai>=3.7.0",
+    "httpx2>=2.18.0",
     "openpyxl>=3.1.5",
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
@@ -39,7 +41,7 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "PTH", "C4", "PL"]
 ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0915", "PLR0912", "PLR0911"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "evals"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."
