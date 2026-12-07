@@ -1,0 +1,6621 @@
+{
+  "cooperativa": "COOP-C",
+  "sistema": "ERP Demo v4.2",
+  "exportado_el": "2026-05-31T23:30:00-03:00",
+  "periodo": {
+    "desde": "2026-05-01",
+    "hasta": "2026-05-31"
+  },
+  "cantidad": 247,
+  "ventas": [
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2955
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0155",
+        "cuit": "20888556339"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 11,
+          "precio_unitario": 450000,
+          "subtotal": 4950000.0
+        }
+      ],
+      "total": 4950000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16002
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0104",
+        "cuit": "20887728497"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 11100,
+          "precio_unitario": 1100,
+          "subtotal": 12210000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 622,
+          "precio_unitario": 9000,
+          "subtotal": 5598000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 4310,
+          "precio_unitario": 1500,
+          "subtotal": 6465000.0
+        }
+      ],
+      "total": 24273000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2956
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0131",
+        "cuit": "20880954521"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 14620,
+          "precio_unitario": 1100,
+          "subtotal": 16082000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 405,
+          "precio_unitario": 9000,
+          "subtotal": 3645000.0
+        }
+      ],
+      "total": 19727000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2957
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0026",
+        "cuit": "27884978349"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 6,
+          "precio_unitario": 450000,
+          "subtotal": 2700000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 8470,
+          "precio_unitario": 900,
+          "subtotal": 7623000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 380,
+          "precio_unitario": 6500,
+          "subtotal": 2470000.0
+        }
+      ],
+      "total": 12793000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7497
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0064",
+        "cuit": "27884586890"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 6730,
+          "precio_unitario": 900,
+          "subtotal": 6057000.0
+        }
+      ],
+      "total": 6057000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2958
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0053",
+        "cuit": "30887429401"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 710,
+          "precio_unitario": 6500,
+          "subtotal": 4615000.0
+        }
+      ],
+      "total": 4615000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2959
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0053",
+        "cuit": "30887429401"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 5280,
+          "precio_unitario": 1100,
+          "subtotal": 5808000.0
+        }
+      ],
+      "total": 5808000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16003
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0093",
+        "cuit": "20886104759"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 7,
+          "precio_unitario": 450000,
+          "subtotal": 3150000.0
+        }
+      ],
+      "total": 3150000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16004
+      },
+      "fecha": "2026-05-01",
+      "cliente": {
+        "asociado_id": "AS-0125",
+        "cuit": "20884721904"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 9720,
+          "precio_unitario": 1100,
+          "subtotal": 10692000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1090,
+          "precio_unitario": 6500,
+          "subtotal": 7085000.0
+        }
+      ],
+      "total": 17777000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2960
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0012",
+        "cuit": "27882346477"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 14,
+          "precio_unitario": 450000,
+          "subtotal": 6300000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 9710,
+          "precio_unitario": 1500,
+          "subtotal": 14565000.0
+        }
+      ],
+      "total": 20865000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5750
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0032",
+        "cuit": "20882802303"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 4690,
+          "precio_unitario": 1100,
+          "subtotal": 5159000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 1,
+          "precio_unitario": 450000,
+          "subtotal": 450000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 1,
+          "precio_unitario": 450000,
+          "subtotal": 450000.0
+        }
+      ],
+      "total": 6059000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16005
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0006",
+        "cuit": "20880749804"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 12,
+          "precio_unitario": 450000,
+          "subtotal": 5400000.0
+        }
+      ],
+      "total": 5400000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5751
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0086",
+        "cuit": "20883984499"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8730,
+          "precio_unitario": 1500,
+          "subtotal": 13095000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 5750,
+          "precio_unitario": 1500,
+          "subtotal": 8625000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 9720,
+          "precio_unitario": 1500,
+          "subtotal": 14580000.0
+        }
+      ],
+      "total": 36300000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16006
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0057",
+        "cuit": "27889938280"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 8230,
+          "precio_unitario": 1100,
+          "subtotal": 9053000.0
+        }
+      ],
+      "total": 9053000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7498
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0073",
+        "cuit": "20883341199"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 2790,
+          "precio_unitario": 1100,
+          "subtotal": 3069000.0
+        }
+      ],
+      "total": 3069000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2961
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0094",
+        "cuit": "30889883460"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 8,
+          "precio_unitario": 450000,
+          "subtotal": 3600000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 1370,
+          "precio_unitario": 1100,
+          "subtotal": 1507000.0
+        }
+      ],
+      "total": 5107000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2962
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 9460,
+          "precio_unitario": 1500,
+          "subtotal": 14190000.0
+        }
+      ],
+      "total": 14190000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2963
+      },
+      "fecha": "2026-05-02",
+      "cliente": {
+        "asociado_id": "AS-0133",
+        "cuit": "20881105862"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 9,
+          "precio_unitario": 450000,
+          "subtotal": 4050000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 440,
+          "precio_unitario": 6500,
+          "subtotal": 2860000.0
+        }
+      ],
+      "total": 6910000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2964
+      },
+      "fecha": "2026-05-03",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 18850,
+          "precio_unitario": 900,
+          "subtotal": 16965000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 740,
+          "precio_unitario": 9000,
+          "subtotal": 6660000.0
+        }
+      ],
+      "total": 23625000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16007
+      },
+      "fecha": "2026-05-03",
+      "cliente": {
+        "asociado_id": "AS-0053",
+        "cuit": "30887429401"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 2620,
+          "precio_unitario": 1100,
+          "subtotal": 2882000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 4910,
+          "precio_unitario": 1100,
+          "subtotal": 5401000.0
+        }
+      ],
+      "total": 8283000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5752
+      },
+      "fecha": "2026-05-03",
+      "cliente": {
+        "asociado_id": "AS-0091",
+        "cuit": "20882011918"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 8,
+          "precio_unitario": 450000,
+          "subtotal": 3600000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 780,
+          "precio_unitario": 6500,
+          "subtotal": 5070000.0
+        }
+      ],
+      "total": 8670000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2965
+      },
+      "fecha": "2026-05-03",
+      "cliente": {
+        "asociado_id": "AS-0125",
+        "cuit": "20884721904"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 9000,
+          "precio_unitario": 1500,
+          "subtotal": 13500000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 17200,
+          "precio_unitario": 700,
+          "subtotal": 12040000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 7010,
+          "precio_unitario": 1100,
+          "subtotal": 7711000.0
+        }
+      ],
+      "total": 33251000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2966
+      },
+      "fecha": "2026-05-03",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 18910,
+          "precio_unitario": 900,
+          "subtotal": 17019000.0
+        }
+      ],
+      "total": 17019000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2967
+      },
+      "fecha": "2026-05-03",
+      "cliente": {
+        "asociado_id": "AS-0039",
+        "cuit": "20889207354"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 10280,
+          "precio_unitario": 1100,
+          "subtotal": 11308000.0
+        }
+      ],
+      "total": 11308000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2968
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0046",
+        "cuit": "30889118640"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 3440,
+          "precio_unitario": 1100,
+          "subtotal": 3784000.0
+        }
+      ],
+      "total": 3784000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2969
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0053",
+        "cuit": "30887429401"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8590,
+          "precio_unitario": 1500,
+          "subtotal": 12885000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 12850,
+          "precio_unitario": 1100,
+          "subtotal": 14135000.0
+        }
+      ],
+      "total": 27020000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16008
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0099",
+        "cuit": "27885336626"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 6010,
+          "precio_unitario": 900,
+          "subtotal": 5409000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 3620,
+          "precio_unitario": 1500,
+          "subtotal": 5430000.0
+        }
+      ],
+      "total": 10839000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5753
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0086",
+        "cuit": "20883984499"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1790,
+          "precio_unitario": 6500,
+          "subtotal": 11635000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 11950,
+          "precio_unitario": 900,
+          "subtotal": 10755000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 4040,
+          "precio_unitario": 1500,
+          "subtotal": 6060000.0
+        }
+      ],
+      "total": 28450000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16009
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0154",
+        "cuit": "30882432552"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 8690,
+          "precio_unitario": 700,
+          "subtotal": 6083000.0
+        }
+      ],
+      "total": 6083000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2970
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 9250,
+          "precio_unitario": 900,
+          "subtotal": 8325000.0
+        }
+      ],
+      "total": 8325000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2971
+      },
+      "fecha": "2026-05-04",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 8860,
+          "precio_unitario": 700,
+          "subtotal": 6202000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 14780,
+          "precio_unitario": 1100,
+          "subtotal": 16258000.0
+        }
+      ],
+      "total": 22460000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16010
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0101",
+        "cuit": "20888011898"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 590,
+          "precio_unitario": 6500,
+          "subtotal": 3835000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 11380,
+          "precio_unitario": 1100,
+          "subtotal": 12518000.0
+        }
+      ],
+      "total": 16353000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2972
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0018",
+        "cuit": "30880651036"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 1,
+          "precio_unitario": 450000,
+          "subtotal": 450000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 16110,
+          "precio_unitario": 900,
+          "subtotal": 14499000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 9810,
+          "precio_unitario": 1500,
+          "subtotal": 14715000.0
+        }
+      ],
+      "total": 29664000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16011
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0085",
+        "cuit": "20886715510"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 92,
+          "precio_unitario": 9000,
+          "subtotal": 828000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 410,
+          "precio_unitario": 6500,
+          "subtotal": 2665000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 1530,
+          "precio_unitario": 900,
+          "subtotal": 1377000.0
+        }
+      ],
+      "total": 4870000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2973
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0149",
+        "cuit": "27889139523"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 526,
+          "precio_unitario": 9000,
+          "subtotal": 4734000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 74,
+          "precio_unitario": 9000,
+          "subtotal": 666000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 7380,
+          "precio_unitario": 900,
+          "subtotal": 6642000.0
+        }
+      ],
+      "total": 12042000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2974
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0044",
+        "cuit": "30880306444"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 616,
+          "precio_unitario": 9000,
+          "subtotal": 5544000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 470,
+          "precio_unitario": 6500,
+          "subtotal": 3055000.0
+        }
+      ],
+      "total": 8599000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2975
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0122",
+        "cuit": "20887635146"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 4290,
+          "precio_unitario": 1500,
+          "subtotal": 6435000.0
+        }
+      ],
+      "total": 6435000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2976
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0132",
+        "cuit": "20883310102"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1680,
+          "precio_unitario": 6500,
+          "subtotal": 10920000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 1,
+          "precio_unitario": 450000,
+          "subtotal": 450000.0
+        }
+      ],
+      "total": 11370000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7499
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 16250,
+          "precio_unitario": 700,
+          "subtotal": 11375000.0
+        }
+      ],
+      "total": 11375000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2977
+      },
+      "fecha": "2026-05-05",
+      "cliente": {
+        "asociado_id": "AS-0003",
+        "cuit": "20888273450"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 16,
+          "precio_unitario": 450000,
+          "subtotal": 7200000.0
+        }
+      ],
+      "total": 7200000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16012
+      },
+      "fecha": "2026-05-06",
+      "cliente": {
+        "asociado_id": "AS-0060",
+        "cuit": "20886464879"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 13,
+          "precio_unitario": 450000,
+          "subtotal": 5850000.0
+        }
+      ],
+      "total": 5850000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2978
+      },
+      "fecha": "2026-05-06",
+      "cliente": {
+        "asociado_id": "AS-0029",
+        "cuit": "20888442562"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1950,
+          "precio_unitario": 6500,
+          "subtotal": 12675000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 8350,
+          "precio_unitario": 700,
+          "subtotal": 5845000.0
+        }
+      ],
+      "total": 18520000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2979
+      },
+      "fecha": "2026-05-06",
+      "cliente": {
+        "asociado_id": "AS-0101",
+        "cuit": "20888011898"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 3230,
+          "precio_unitario": 700,
+          "subtotal": 2261000.0
+        }
+      ],
+      "total": 2261000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16013
+      },
+      "fecha": "2026-05-06",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 597,
+          "precio_unitario": 9000,
+          "subtotal": 5373000.0
+        }
+      ],
+      "total": 5373000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5754
+      },
+      "fecha": "2026-05-06",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 880,
+          "precio_unitario": 6500,
+          "subtotal": 5720000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 326,
+          "precio_unitario": 9000,
+          "subtotal": 2934000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1750,
+          "precio_unitario": 6500,
+          "subtotal": 11375000.0
+        }
+      ],
+      "total": 20029000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2980
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0036",
+        "cuit": "20889385058"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8640,
+          "precio_unitario": 1500,
+          "subtotal": 12960000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1040,
+          "precio_unitario": 6500,
+          "subtotal": 6760000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 18170,
+          "precio_unitario": 900,
+          "subtotal": 16353000.0
+        }
+      ],
+      "total": 36073000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16014
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0057",
+        "cuit": "27889938280"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 156,
+          "precio_unitario": 9000,
+          "subtotal": 1404000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 6580,
+          "precio_unitario": 1100,
+          "subtotal": 7238000.0
+        }
+      ],
+      "total": 8642000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16015
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0098",
+        "cuit": "20882179959"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 56,
+          "precio_unitario": 9000,
+          "subtotal": 504000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 15730,
+          "precio_unitario": 700,
+          "subtotal": 11011000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 6850,
+          "precio_unitario": 1500,
+          "subtotal": 10275000.0
+        }
+      ],
+      "total": 21790000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16016
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0135",
+        "cuit": "30886159826"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 7780,
+          "precio_unitario": 1100,
+          "subtotal": 8558000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 9060,
+          "precio_unitario": 700,
+          "subtotal": 6342000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 16180,
+          "precio_unitario": 700,
+          "subtotal": 11326000.0
+        }
+      ],
+      "total": 26226000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5755
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0014",
+        "cuit": "20881984548"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 130,
+          "precio_unitario": 6500,
+          "subtotal": 845000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 8550,
+          "precio_unitario": 700,
+          "subtotal": 5985000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 18070,
+          "precio_unitario": 900,
+          "subtotal": 16263000.0
+        }
+      ],
+      "total": 23093000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2981
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0134",
+        "cuit": "20888475290"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 3710,
+          "precio_unitario": 900,
+          "subtotal": 3339000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 5490,
+          "precio_unitario": 700,
+          "subtotal": 3843000.0
+        }
+      ],
+      "total": 7182000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5756
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0076",
+        "cuit": "20884506027"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8450,
+          "precio_unitario": 1500,
+          "subtotal": 12675000.0
+        }
+      ],
+      "total": 12675000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2982
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0013",
+        "cuit": "20884045704"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 438,
+          "precio_unitario": 9000,
+          "subtotal": 3942000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 17,
+          "precio_unitario": 450000,
+          "subtotal": 7650000.0
+        }
+      ],
+      "total": 11592000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7500
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 14,
+          "precio_unitario": 450000,
+          "subtotal": 6300000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 920,
+          "precio_unitario": 6500,
+          "subtotal": 5980000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 110,
+          "precio_unitario": 6500,
+          "subtotal": 715000.0
+        }
+      ],
+      "total": 12995000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2983
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 19680,
+          "precio_unitario": 700,
+          "subtotal": 13776000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 9,
+          "precio_unitario": 450000,
+          "subtotal": 4050000.0
+        }
+      ],
+      "total": 17826000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7501
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0086",
+        "cuit": "20883984499"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 640,
+          "precio_unitario": 6500,
+          "subtotal": 4160000.0
+        }
+      ],
+      "total": 4160000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2984
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0080",
+        "cuit": "20884140359"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 17500,
+          "precio_unitario": 700,
+          "subtotal": 12250000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 192,
+          "precio_unitario": 9000,
+          "subtotal": 1728000.0
+        }
+      ],
+      "total": 13978000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16017
+      },
+      "fecha": "2026-05-07",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 4,
+          "precio_unitario": 450000,
+          "subtotal": 1800000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 469,
+          "precio_unitario": 9000,
+          "subtotal": 4221000.0
+        }
+      ],
+      "total": 6021000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16018
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0101",
+        "cuit": "20888011898"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1520,
+          "precio_unitario": 6500,
+          "subtotal": 9880000.0
+        }
+      ],
+      "total": 9880000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2985
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0005",
+        "cuit": "27883322369"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 625,
+          "precio_unitario": 9000,
+          "subtotal": 5625000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 786,
+          "precio_unitario": 9000,
+          "subtotal": 7074000.0
+        }
+      ],
+      "total": 12699000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5757
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0037",
+        "cuit": "20882692583"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 7120,
+          "precio_unitario": 1500,
+          "subtotal": 10680000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 7670,
+          "precio_unitario": 1100,
+          "subtotal": 8437000.0
+        }
+      ],
+      "total": 19117000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16019
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0030",
+        "cuit": "30886337333"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 8,
+          "precio_unitario": 450000,
+          "subtotal": 3600000.0
+        }
+      ],
+      "total": 3600000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2986
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0022",
+        "cuit": "30885233666"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 3790,
+          "precio_unitario": 900,
+          "subtotal": 3411000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 620,
+          "precio_unitario": 1500,
+          "subtotal": 930000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 2170,
+          "precio_unitario": 700,
+          "subtotal": 1519000.0
+        }
+      ],
+      "total": 5860000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16020
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0122",
+        "cuit": "20887635146"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1880,
+          "precio_unitario": 6500,
+          "subtotal": 12220000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 7150,
+          "precio_unitario": 1500,
+          "subtotal": 10725000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 1160,
+          "precio_unitario": 1500,
+          "subtotal": 1740000.0
+        }
+      ],
+      "total": 24685000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16021
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0096",
+        "cuit": "20888799703"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1150,
+          "precio_unitario": 6500,
+          "subtotal": 7475000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 11960,
+          "precio_unitario": 1100,
+          "subtotal": 13156000.0
+        }
+      ],
+      "total": 20631000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16022
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0110",
+        "cuit": "20881702909"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 18720,
+          "precio_unitario": 700,
+          "subtotal": 13104000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 6270,
+          "precio_unitario": 700,
+          "subtotal": 4389000.0
+        }
+      ],
+      "total": 17493000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16023
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0094",
+        "cuit": "30889883460"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 8440,
+          "precio_unitario": 900,
+          "subtotal": 7596000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 1760,
+          "precio_unitario": 900,
+          "subtotal": 1584000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 12130,
+          "precio_unitario": 1100,
+          "subtotal": 13343000.0
+        }
+      ],
+      "total": 22523000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16024
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0131",
+        "cuit": "20880954521"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 9680,
+          "precio_unitario": 1500,
+          "subtotal": 14520000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 129,
+          "precio_unitario": 9000,
+          "subtotal": 1161000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 5300,
+          "precio_unitario": 1500,
+          "subtotal": 7950000.0
+        }
+      ],
+      "total": 23631000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16025
+      },
+      "fecha": "2026-05-08",
+      "cliente": {
+        "asociado_id": "AS-0142",
+        "cuit": "20881760852"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 1690,
+          "precio_unitario": 1100,
+          "subtotal": 1859000.0
+        }
+      ],
+      "total": 1859000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7502
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 16060,
+          "precio_unitario": 700,
+          "subtotal": 11242000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 100,
+          "precio_unitario": 6500,
+          "subtotal": 650000.0
+        }
+      ],
+      "total": 11892000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2987
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0038",
+        "cuit": "20885946470"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 20,
+          "precio_unitario": 450000,
+          "subtotal": 9000000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 9,
+          "precio_unitario": 450000,
+          "subtotal": 4050000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 2390,
+          "precio_unitario": 1500,
+          "subtotal": 3585000.0
+        }
+      ],
+      "total": 16635000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2988
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1930,
+          "precio_unitario": 6500,
+          "subtotal": 12545000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 6780,
+          "precio_unitario": 700,
+          "subtotal": 4746000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1730,
+          "precio_unitario": 6500,
+          "subtotal": 11245000.0
+        }
+      ],
+      "total": 28536000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16026
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0132",
+        "cuit": "20883310102"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 520,
+          "precio_unitario": 6500,
+          "subtotal": 3380000.0
+        }
+      ],
+      "total": 3380000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16027
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0142",
+        "cuit": "20881760852"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 820,
+          "precio_unitario": 6500,
+          "subtotal": 5330000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 9310,
+          "precio_unitario": 900,
+          "subtotal": 8379000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 5570,
+          "precio_unitario": 900,
+          "subtotal": 5013000.0
+        }
+      ],
+      "total": 18722000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2989
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0109",
+        "cuit": "20885248668"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 350,
+          "precio_unitario": 6500,
+          "subtotal": 2275000.0
+        }
+      ],
+      "total": 2275000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16028
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0149",
+        "cuit": "27889139523"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8770,
+          "precio_unitario": 1500,
+          "subtotal": 13155000.0
+        }
+      ],
+      "total": 13155000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5758
+      },
+      "fecha": "2026-05-09",
+      "cliente": {
+        "asociado_id": "AS-0064",
+        "cuit": "27884586890"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 12970,
+          "precio_unitario": 1100,
+          "subtotal": 14267000.0
+        }
+      ],
+      "total": 14267000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2990
+      },
+      "fecha": "2026-05-10",
+      "cliente": {
+        "asociado_id": "AS-0136",
+        "cuit": "27881558284"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 15290,
+          "precio_unitario": 700,
+          "subtotal": 10703000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 8270,
+          "precio_unitario": 1500,
+          "subtotal": 12405000.0
+        }
+      ],
+      "total": 23108000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5759
+      },
+      "fecha": "2026-05-10",
+      "cliente": {
+        "asociado_id": "AS-0024",
+        "cuit": "27881066942"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 10240,
+          "precio_unitario": 1100,
+          "subtotal": 11264000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 6,
+          "precio_unitario": 450000,
+          "subtotal": 2700000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 19340,
+          "precio_unitario": 700,
+          "subtotal": 13538000.0
+        }
+      ],
+      "total": 27502000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16029
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0153",
+        "cuit": "20888367730"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3560,
+          "precio_unitario": 1500,
+          "subtotal": 5340000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 612,
+          "precio_unitario": 9000,
+          "subtotal": 5508000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 8840,
+          "precio_unitario": 900,
+          "subtotal": 7956000.0
+        }
+      ],
+      "total": 18804000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2991
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0126",
+        "cuit": "20883985827"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1490,
+          "precio_unitario": 6500,
+          "subtotal": 9685000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 604,
+          "precio_unitario": 9000,
+          "subtotal": 5436000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 6740,
+          "precio_unitario": 900,
+          "subtotal": 6066000.0
+        }
+      ],
+      "total": 21187000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2992
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0147",
+        "cuit": "27884848143"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 510,
+          "precio_unitario": 9000,
+          "subtotal": 4590000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 16,
+          "precio_unitario": 450000,
+          "subtotal": 7200000.0
+        }
+      ],
+      "total": 11790000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16030
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0122",
+        "cuit": "20887635146"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 8940,
+          "precio_unitario": 900,
+          "subtotal": 8046000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 14,
+          "precio_unitario": 450000,
+          "subtotal": 6300000.0
+        }
+      ],
+      "total": 14346000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16031
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0048",
+        "cuit": "20887852341"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 9620,
+          "precio_unitario": 1100,
+          "subtotal": 10582000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 1760,
+          "precio_unitario": 900,
+          "subtotal": 1584000.0
+        }
+      ],
+      "total": 12166000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16032
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0095",
+        "cuit": "20882208703"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 411,
+          "precio_unitario": 9000,
+          "subtotal": 3699000.0
+        }
+      ],
+      "total": 3699000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2993
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0109",
+        "cuit": "20885248668"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 523,
+          "precio_unitario": 9000,
+          "subtotal": 4707000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 17,
+          "precio_unitario": 450000,
+          "subtotal": 7650000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 680,
+          "precio_unitario": 9000,
+          "subtotal": 6120000.0
+        }
+      ],
+      "total": 18477000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2994
+      },
+      "fecha": "2026-05-11",
+      "cliente": {
+        "asociado_id": "AS-0052",
+        "cuit": "20881114853"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 18900,
+          "precio_unitario": 700,
+          "subtotal": 13230000.0
+        }
+      ],
+      "total": 13230000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5760
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0138",
+        "cuit": "20880779304"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 10,
+          "precio_unitario": 450000,
+          "subtotal": 4500000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 17830,
+          "precio_unitario": 700,
+          "subtotal": 12481000.0
+        }
+      ],
+      "total": 16981000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16033
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0100",
+        "cuit": "20885408428"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 14810,
+          "precio_unitario": 1100,
+          "subtotal": 16291000.0
+        }
+      ],
+      "total": 16291000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16034
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0126",
+        "cuit": "20883985827"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 5070,
+          "precio_unitario": 900,
+          "subtotal": 4563000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 18,
+          "precio_unitario": 450000,
+          "subtotal": 8100000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 406,
+          "precio_unitario": 9000,
+          "subtotal": 3654000.0
+        }
+      ],
+      "total": 16317000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16035
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0116",
+        "cuit": "27886558061"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 343,
+          "precio_unitario": 9000,
+          "subtotal": 3087000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 250,
+          "precio_unitario": 6500,
+          "subtotal": 1625000.0
+        }
+      ],
+      "total": 4712000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5761
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 7330,
+          "precio_unitario": 1500,
+          "subtotal": 10995000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 460,
+          "precio_unitario": 6500,
+          "subtotal": 2990000.0
+        }
+      ],
+      "total": 13985000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16036
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 980,
+          "precio_unitario": 6500,
+          "subtotal": 6370000.0
+        }
+      ],
+      "total": 6370000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5762
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0114",
+        "cuit": "20884796351"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 6880,
+          "precio_unitario": 700,
+          "subtotal": 4816000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 20,
+          "precio_unitario": 450000,
+          "subtotal": 9000000.0
+        }
+      ],
+      "total": 13816000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16037
+      },
+      "fecha": "2026-05-12",
+      "cliente": {
+        "asociado_id": "AS-0023",
+        "cuit": "27882075678"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 8210,
+          "precio_unitario": 700,
+          "subtotal": 5747000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 7,
+          "precio_unitario": 450000,
+          "subtotal": 3150000.0
+        }
+      ],
+      "total": 8897000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2995
+      },
+      "fecha": "2026-05-13",
+      "cliente": {
+        "asociado_id": "AS-0142",
+        "cuit": "20881760852"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 19050,
+          "precio_unitario": 900,
+          "subtotal": 17145000.0
+        }
+      ],
+      "total": 17145000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2996
+      },
+      "fecha": "2026-05-13",
+      "cliente": {
+        "asociado_id": "AS-0109",
+        "cuit": "20885248668"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 9560,
+          "precio_unitario": 1100,
+          "subtotal": 10516000.0
+        }
+      ],
+      "total": 10516000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2997
+      },
+      "fecha": "2026-05-13",
+      "cliente": {
+        "asociado_id": "AS-0094",
+        "cuit": "30889883460"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 12080,
+          "precio_unitario": 900,
+          "subtotal": 10872000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 540,
+          "precio_unitario": 6500,
+          "subtotal": 3510000.0
+        }
+      ],
+      "total": 14382000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2998
+      },
+      "fecha": "2026-05-13",
+      "cliente": {
+        "asociado_id": "AS-0089",
+        "cuit": "30889450858"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 12780,
+          "precio_unitario": 1100,
+          "subtotal": 14058000.0
+        }
+      ],
+      "total": 14058000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 2999
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0045",
+        "cuit": "20886744529"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1410,
+          "precio_unitario": 6500,
+          "subtotal": 9165000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 4640,
+          "precio_unitario": 1100,
+          "subtotal": 5104000.0
+        }
+      ],
+      "total": 14269000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16038
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0016",
+        "cuit": "20882080227"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 3310,
+          "precio_unitario": 700,
+          "subtotal": 2317000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 4470,
+          "precio_unitario": 1100,
+          "subtotal": 4917000.0
+        }
+      ],
+      "total": 7234000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5763
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0064",
+        "cuit": "27884586890"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3830,
+          "precio_unitario": 1500,
+          "subtotal": 5745000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 10720,
+          "precio_unitario": 700,
+          "subtotal": 7504000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 2800,
+          "precio_unitario": 700,
+          "subtotal": 1960000.0
+        }
+      ],
+      "total": 15209000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16039
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0146",
+        "cuit": "30883141195"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 17630,
+          "precio_unitario": 700,
+          "subtotal": 12341000.0
+        }
+      ],
+      "total": 12341000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5764
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0086",
+        "cuit": "20883984499"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 10700,
+          "precio_unitario": 1100,
+          "subtotal": 11770000.0
+        }
+      ],
+      "total": 11770000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3000
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0110",
+        "cuit": "20881702909"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 53,
+          "precio_unitario": 9000,
+          "subtotal": 477000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 14,
+          "precio_unitario": 450000,
+          "subtotal": 6300000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 8120,
+          "precio_unitario": 1100,
+          "subtotal": 8932000.0
+        }
+      ],
+      "total": 15709000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5765
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0014",
+        "cuit": "20881984548"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 560,
+          "precio_unitario": 1500,
+          "subtotal": 840000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 13870,
+          "precio_unitario": 700,
+          "subtotal": 9709000.0
+        }
+      ],
+      "total": 10549000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3001
+      },
+      "fecha": "2026-05-14",
+      "cliente": {
+        "asociado_id": "AS-0084",
+        "cuit": "20885061959"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3980,
+          "precio_unitario": 1500,
+          "subtotal": 5970000.0
+        }
+      ],
+      "total": 5970000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16040
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0087",
+        "cuit": "27880826080"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1830,
+          "precio_unitario": 6500,
+          "subtotal": 11895000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 10790,
+          "precio_unitario": 700,
+          "subtotal": 7553000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 8690,
+          "precio_unitario": 1100,
+          "subtotal": 9559000.0
+        }
+      ],
+      "total": 29007000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5766
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0123",
+        "cuit": "20887595039"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 13720,
+          "precio_unitario": 700,
+          "subtotal": 9604000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 470,
+          "precio_unitario": 6500,
+          "subtotal": 3055000.0
+        }
+      ],
+      "total": 12659000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3002
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0127",
+        "cuit": "30885363403"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 2190,
+          "precio_unitario": 1500,
+          "subtotal": 3285000.0
+        }
+      ],
+      "total": 3285000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3003
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0002",
+        "cuit": "20881564301"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 9760,
+          "precio_unitario": 900,
+          "subtotal": 8784000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 7550,
+          "precio_unitario": 1100,
+          "subtotal": 8305000.0
+        }
+      ],
+      "total": 17089000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16041
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0132",
+        "cuit": "20883310102"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 470,
+          "precio_unitario": 6500,
+          "subtotal": 3055000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 6020,
+          "precio_unitario": 1500,
+          "subtotal": 9030000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 14630,
+          "precio_unitario": 900,
+          "subtotal": 13167000.0
+        }
+      ],
+      "total": 25252000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3004
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0095",
+        "cuit": "20882208703"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 89,
+          "precio_unitario": 9000,
+          "subtotal": 801000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 510,
+          "precio_unitario": 6500,
+          "subtotal": 3315000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 335,
+          "precio_unitario": 9000,
+          "subtotal": 3015000.0
+        }
+      ],
+      "total": 7131000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3005
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0051",
+        "cuit": "30889028684"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 6,
+          "precio_unitario": 450000,
+          "subtotal": 2700000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 15560,
+          "precio_unitario": 900,
+          "subtotal": 14004000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 1300,
+          "precio_unitario": 900,
+          "subtotal": 1170000.0
+        }
+      ],
+      "total": 17874000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3006
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 271,
+          "precio_unitario": 9000,
+          "subtotal": 2439000.0
+        }
+      ],
+      "total": 2439000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3007
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0092",
+        "cuit": "20880122461"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 15700,
+          "precio_unitario": 700,
+          "subtotal": 10990000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 307,
+          "precio_unitario": 9000,
+          "subtotal": 2763000.0
+        }
+      ],
+      "total": 13753000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3008
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0144",
+        "cuit": "20882306047"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 2,
+          "precio_unitario": 450000,
+          "subtotal": 900000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 6880,
+          "precio_unitario": 1500,
+          "subtotal": 10320000.0
+        }
+      ],
+      "total": 11220000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16042
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3980,
+          "precio_unitario": 1500,
+          "subtotal": 5970000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 19,
+          "precio_unitario": 450000,
+          "subtotal": 8550000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 518,
+          "precio_unitario": 9000,
+          "subtotal": 4662000.0
+        }
+      ],
+      "total": 19182000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16043
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 19830,
+          "precio_unitario": 900,
+          "subtotal": 17847000.0
+        }
+      ],
+      "total": 17847000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3009
+      },
+      "fecha": "2026-05-15",
+      "cliente": {
+        "asociado_id": "AS-0052",
+        "cuit": "20881114853"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 11,
+          "precio_unitario": 450000,
+          "subtotal": 4950000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1280,
+          "precio_unitario": 6500,
+          "subtotal": 8320000.0
+        }
+      ],
+      "total": 13270000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3010
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0145",
+        "cuit": "27882339152"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 494,
+          "precio_unitario": 9000,
+          "subtotal": 4446000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 5620,
+          "precio_unitario": 1500,
+          "subtotal": 8430000.0
+        }
+      ],
+      "total": 12876000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3011
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0030",
+        "cuit": "30886337333"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8160,
+          "precio_unitario": 1500,
+          "subtotal": 12240000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1610,
+          "precio_unitario": 6500,
+          "subtotal": 10465000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 300,
+          "precio_unitario": 6500,
+          "subtotal": 1950000.0
+        }
+      ],
+      "total": 24655000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16044
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0045",
+        "cuit": "20886744529"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 6340,
+          "precio_unitario": 700,
+          "subtotal": 4438000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 2830,
+          "precio_unitario": 1500,
+          "subtotal": 4245000.0
+        }
+      ],
+      "total": 8683000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16045
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0054",
+        "cuit": "27884365193"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 2980,
+          "precio_unitario": 1500,
+          "subtotal": 4470000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 7150,
+          "precio_unitario": 1500,
+          "subtotal": 10725000.0
+        }
+      ],
+      "total": 15195000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16046
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0089",
+        "cuit": "30889450858"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8170,
+          "precio_unitario": 1500,
+          "subtotal": 12255000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 670,
+          "precio_unitario": 6500,
+          "subtotal": 4355000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 15,
+          "precio_unitario": 450000,
+          "subtotal": 6750000.0
+        }
+      ],
+      "total": 23360000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16047
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0126",
+        "cuit": "20883985827"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 597,
+          "precio_unitario": 9000,
+          "subtotal": 5373000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 4820,
+          "precio_unitario": 700,
+          "subtotal": 3374000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 3390,
+          "precio_unitario": 700,
+          "subtotal": 2373000.0
+        }
+      ],
+      "total": 11120000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3012
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0161",
+        "cuit": "20882770576"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 19240,
+          "precio_unitario": 900,
+          "subtotal": 17316000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 9930,
+          "precio_unitario": 1500,
+          "subtotal": 14895000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 730,
+          "precio_unitario": 9000,
+          "subtotal": 6570000.0
+        }
+      ],
+      "total": 38781000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16048
+      },
+      "fecha": "2026-05-16",
+      "cliente": {
+        "asociado_id": "AS-0142",
+        "cuit": "20881760852"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 615,
+          "precio_unitario": 9000,
+          "subtotal": 5535000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 8040,
+          "precio_unitario": 1500,
+          "subtotal": 12060000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 12850,
+          "precio_unitario": 700,
+          "subtotal": 8995000.0
+        }
+      ],
+      "total": 26590000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5767
+      },
+      "fecha": "2026-05-17",
+      "cliente": {
+        "asociado_id": "AS-0076",
+        "cuit": "20884506027"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 2370,
+          "precio_unitario": 1500,
+          "subtotal": 3555000.0
+        }
+      ],
+      "total": 3555000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16049
+      },
+      "fecha": "2026-05-17",
+      "cliente": {
+        "asociado_id": "AS-0025",
+        "cuit": "27886878406"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 16240,
+          "precio_unitario": 900,
+          "subtotal": 14616000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 5790,
+          "precio_unitario": 1100,
+          "subtotal": 6369000.0
+        }
+      ],
+      "total": 20985000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3013
+      },
+      "fecha": "2026-05-17",
+      "cliente": {
+        "asociado_id": "AS-0153",
+        "cuit": "20888367730"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 17,
+          "precio_unitario": 450000,
+          "subtotal": 7650000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 560,
+          "precio_unitario": 6500,
+          "subtotal": 3640000.0
+        }
+      ],
+      "total": 11290000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16050
+      },
+      "fecha": "2026-05-17",
+      "cliente": {
+        "asociado_id": "AS-0109",
+        "cuit": "20885248668"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1640,
+          "precio_unitario": 6500,
+          "subtotal": 10660000.0
+        }
+      ],
+      "total": 10660000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16051
+      },
+      "fecha": "2026-05-17",
+      "cliente": {
+        "asociado_id": "AS-0089",
+        "cuit": "30889450858"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 7,
+          "precio_unitario": 450000,
+          "subtotal": 3150000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 15,
+          "precio_unitario": 450000,
+          "subtotal": 6750000.0
+        }
+      ],
+      "total": 9900000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7503
+      },
+      "fecha": "2026-05-17",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 350,
+          "precio_unitario": 6500,
+          "subtotal": 2275000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 3110,
+          "precio_unitario": 1500,
+          "subtotal": 4665000.0
+        }
+      ],
+      "total": 6940000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16052
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0045",
+        "cuit": "20886744529"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 65,
+          "precio_unitario": 9000,
+          "subtotal": 585000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 16,
+          "precio_unitario": 450000,
+          "subtotal": 7200000.0
+        }
+      ],
+      "total": 7785000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7504
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0061",
+        "cuit": "27889486487"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1740,
+          "precio_unitario": 6500,
+          "subtotal": 11310000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 15850,
+          "precio_unitario": 700,
+          "subtotal": 11095000.0
+        }
+      ],
+      "total": 22405000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5768
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 3,
+          "precio_unitario": 450000,
+          "subtotal": 1350000.0
+        }
+      ],
+      "total": 1350000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16053
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0034",
+        "cuit": "27885064499"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 10770,
+          "precio_unitario": 1100,
+          "subtotal": 11847000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 3450,
+          "precio_unitario": 1100,
+          "subtotal": 3795000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 15090,
+          "precio_unitario": 900,
+          "subtotal": 13581000.0
+        }
+      ],
+      "total": 29223000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3014
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0098",
+        "cuit": "20882179959"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1440,
+          "precio_unitario": 6500,
+          "subtotal": 9360000.0
+        }
+      ],
+      "total": 9360000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5769
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0076",
+        "cuit": "20884506027"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 12980,
+          "precio_unitario": 1100,
+          "subtotal": 14278000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 3920,
+          "precio_unitario": 1100,
+          "subtotal": 4312000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 3890,
+          "precio_unitario": 1100,
+          "subtotal": 4279000.0
+        }
+      ],
+      "total": 22869000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16054
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0013",
+        "cuit": "20884045704"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 6470,
+          "precio_unitario": 1100,
+          "subtotal": 7117000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 282,
+          "precio_unitario": 9000,
+          "subtotal": 2538000.0
+        }
+      ],
+      "total": 9655000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3015
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0085",
+        "cuit": "20886715510"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 13730,
+          "precio_unitario": 900,
+          "subtotal": 12357000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 14400,
+          "precio_unitario": 700,
+          "subtotal": 10080000.0
+        }
+      ],
+      "total": 22437000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5770
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0097",
+        "cuit": "20884841977"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 1850,
+          "precio_unitario": 1100,
+          "subtotal": 2035000.0
+        }
+      ],
+      "total": 2035000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3016
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0136",
+        "cuit": "27881558284"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 5830,
+          "precio_unitario": 1500,
+          "subtotal": 8745000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 6550,
+          "precio_unitario": 1500,
+          "subtotal": 9825000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 6060,
+          "precio_unitario": 1100,
+          "subtotal": 6666000.0
+        }
+      ],
+      "total": 25236000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3017
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0110",
+        "cuit": "20881702909"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 17590,
+          "precio_unitario": 900,
+          "subtotal": 15831000.0
+        }
+      ],
+      "total": 15831000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3018
+      },
+      "fecha": "2026-05-18",
+      "cliente": {
+        "asociado_id": "AS-0158",
+        "cuit": "20881240611"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 10380,
+          "precio_unitario": 700,
+          "subtotal": 7266000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 6710,
+          "precio_unitario": 1500,
+          "subtotal": 10065000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 1750,
+          "precio_unitario": 1100,
+          "subtotal": 1925000.0
+        }
+      ],
+      "total": 19256000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16055
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0145",
+        "cuit": "27882339152"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 4720,
+          "precio_unitario": 900,
+          "subtotal": 4248000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 790,
+          "precio_unitario": 6500,
+          "subtotal": 5135000.0
+        }
+      ],
+      "total": 9383000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3019
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0136",
+        "cuit": "27881558284"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 705,
+          "precio_unitario": 9000,
+          "subtotal": 6345000.0
+        }
+      ],
+      "total": 6345000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5771
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0114",
+        "cuit": "20884796351"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 8030,
+          "precio_unitario": 700,
+          "subtotal": 5621000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 5770,
+          "precio_unitario": 900,
+          "subtotal": 5193000.0
+        }
+      ],
+      "total": 10814000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3020
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0140",
+        "cuit": "27885820110"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 692,
+          "precio_unitario": 9000,
+          "subtotal": 6228000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 8030,
+          "precio_unitario": 1500,
+          "subtotal": 12045000.0
+        }
+      ],
+      "total": 18273000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3021
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0131",
+        "cuit": "20880954521"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 12830,
+          "precio_unitario": 1100,
+          "subtotal": 14113000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 460,
+          "precio_unitario": 6500,
+          "subtotal": 2990000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 12,
+          "precio_unitario": 450000,
+          "subtotal": 5400000.0
+        }
+      ],
+      "total": 22503000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3022
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0113",
+        "cuit": "20883378920"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 6870,
+          "precio_unitario": 700,
+          "subtotal": 4809000.0
+        }
+      ],
+      "total": 4809000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7505
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0032",
+        "cuit": "20882802303"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 9610,
+          "precio_unitario": 900,
+          "subtotal": 8649000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 7580,
+          "precio_unitario": 1100,
+          "subtotal": 8338000.0
+        }
+      ],
+      "total": 16987000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16056
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0110",
+        "cuit": "20881702909"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 6820,
+          "precio_unitario": 1500,
+          "subtotal": 10230000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 1520,
+          "precio_unitario": 1500,
+          "subtotal": 2280000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 4080,
+          "precio_unitario": 700,
+          "subtotal": 2856000.0
+        }
+      ],
+      "total": 15366000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3023
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0158",
+        "cuit": "20881240611"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 464,
+          "precio_unitario": 9000,
+          "subtotal": 4176000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 6,
+          "precio_unitario": 450000,
+          "subtotal": 2700000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 543,
+          "precio_unitario": 9000,
+          "subtotal": 4887000.0
+        }
+      ],
+      "total": 11763000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5772
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0037",
+        "cuit": "20882692583"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 680,
+          "precio_unitario": 6500,
+          "subtotal": 4420000.0
+        }
+      ],
+      "total": 4420000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16057
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0149",
+        "cuit": "27889139523"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 700,
+          "precio_unitario": 6500,
+          "subtotal": 4550000.0
+        }
+      ],
+      "total": 4550000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16058
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0053",
+        "cuit": "30887429401"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 9810,
+          "precio_unitario": 900,
+          "subtotal": 8829000.0
+        }
+      ],
+      "total": 8829000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3024
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0132",
+        "cuit": "20883310102"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 6780,
+          "precio_unitario": 700,
+          "subtotal": 4746000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 17,
+          "precio_unitario": 450000,
+          "subtotal": 7650000.0
+        }
+      ],
+      "total": 12396000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7506
+      },
+      "fecha": "2026-05-19",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 6680,
+          "precio_unitario": 1500,
+          "subtotal": 10020000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 388,
+          "precio_unitario": 9000,
+          "subtotal": 3492000.0
+        }
+      ],
+      "total": 13512000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5773
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 677,
+          "precio_unitario": 9000,
+          "subtotal": 6093000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 19720,
+          "precio_unitario": 900,
+          "subtotal": 17748000.0
+        }
+      ],
+      "total": 23841000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16059
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0131",
+        "cuit": "20880954521"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 779,
+          "precio_unitario": 9000,
+          "subtotal": 7011000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 4040,
+          "precio_unitario": 1100,
+          "subtotal": 4444000.0
+        }
+      ],
+      "total": 11455000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16060
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0077",
+        "cuit": "30886756131"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 771,
+          "precio_unitario": 9000,
+          "subtotal": 6939000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 4820,
+          "precio_unitario": 900,
+          "subtotal": 4338000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 14800,
+          "precio_unitario": 700,
+          "subtotal": 10360000.0
+        }
+      ],
+      "total": 21637000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3025
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0052",
+        "cuit": "20881114853"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 12,
+          "precio_unitario": 450000,
+          "subtotal": 5400000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 2,
+          "precio_unitario": 450000,
+          "subtotal": 900000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 6490,
+          "precio_unitario": 900,
+          "subtotal": 5841000.0
+        }
+      ],
+      "total": 12141000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16061
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0045",
+        "cuit": "20886744529"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 98,
+          "precio_unitario": 9000,
+          "subtotal": 882000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 3660,
+          "precio_unitario": 1100,
+          "subtotal": 4026000.0
+        }
+      ],
+      "total": 4908000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5774
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0138",
+        "cuit": "20880779304"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 7100,
+          "precio_unitario": 1500,
+          "subtotal": 10650000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 640,
+          "precio_unitario": 6500,
+          "subtotal": 4160000.0
+        }
+      ],
+      "total": 14810000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3026
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0105",
+        "cuit": "30886140645"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3200,
+          "precio_unitario": 1500,
+          "subtotal": 4800000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1080,
+          "precio_unitario": 6500,
+          "subtotal": 7020000.0
+        }
+      ],
+      "total": 11820000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3027
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0040",
+        "cuit": "27881487484"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 16,
+          "precio_unitario": 450000,
+          "subtotal": 7200000.0
+        }
+      ],
+      "total": 7200000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16062
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0146",
+        "cuit": "30883141195"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 5720,
+          "precio_unitario": 1100,
+          "subtotal": 6292000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 9240,
+          "precio_unitario": 900,
+          "subtotal": 8316000.0
+        }
+      ],
+      "total": 14608000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3028
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 14600,
+          "precio_unitario": 700,
+          "subtotal": 10220000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 11840,
+          "precio_unitario": 900,
+          "subtotal": 10656000.0
+        }
+      ],
+      "total": 20876000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3029
+      },
+      "fecha": "2026-05-20",
+      "cliente": {
+        "asociado_id": "AS-0093",
+        "cuit": "20886104759"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 2,
+          "precio_unitario": 450000,
+          "subtotal": 900000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 5210,
+          "precio_unitario": 900,
+          "subtotal": 4689000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 4990,
+          "precio_unitario": 900,
+          "subtotal": 4491000.0
+        }
+      ],
+      "total": 10080000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5775
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0014",
+        "cuit": "20881984548"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 270,
+          "precio_unitario": 9000,
+          "subtotal": 2430000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 11790,
+          "precio_unitario": 700,
+          "subtotal": 8253000.0
+        }
+      ],
+      "total": 10683000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16063
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0038",
+        "cuit": "20885946470"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 275,
+          "precio_unitario": 9000,
+          "subtotal": 2475000.0
+        }
+      ],
+      "total": 2475000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16064
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0005",
+        "cuit": "27883322369"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8620,
+          "precio_unitario": 1500,
+          "subtotal": 12930000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 12740,
+          "precio_unitario": 700,
+          "subtotal": 8918000.0
+        }
+      ],
+      "total": 21848000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16065
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0104",
+        "cuit": "20887728497"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3390,
+          "precio_unitario": 1500,
+          "subtotal": 5085000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 434,
+          "precio_unitario": 9000,
+          "subtotal": 3906000.0
+        }
+      ],
+      "total": 8991000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16066
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0148",
+        "cuit": "20881976073"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 2,
+          "precio_unitario": 450000,
+          "subtotal": 900000.0
+        }
+      ],
+      "total": 900000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16067
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 16370,
+          "precio_unitario": 900,
+          "subtotal": 14733000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 4410,
+          "precio_unitario": 1100,
+          "subtotal": 4851000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 20,
+          "precio_unitario": 450000,
+          "subtotal": 9000000.0
+        }
+      ],
+      "total": 28584000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16068
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0119",
+        "cuit": "27880519641"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 3260,
+          "precio_unitario": 1100,
+          "subtotal": 3586000.0
+        }
+      ],
+      "total": 3586000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16069
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0136",
+        "cuit": "27881558284"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 104,
+          "precio_unitario": 9000,
+          "subtotal": 936000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1080,
+          "precio_unitario": 6500,
+          "subtotal": 7020000.0
+        }
+      ],
+      "total": 7956000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3030
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 6680,
+          "precio_unitario": 700,
+          "subtotal": 4676000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 13140,
+          "precio_unitario": 900,
+          "subtotal": 11826000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 460,
+          "precio_unitario": 6500,
+          "subtotal": 2990000.0
+        }
+      ],
+      "total": 19492000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16070
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0054",
+        "cuit": "27884365193"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8320,
+          "precio_unitario": 1500,
+          "subtotal": 12480000.0
+        }
+      ],
+      "total": 12480000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16071
+      },
+      "fecha": "2026-05-21",
+      "cliente": {
+        "asociado_id": "AS-0158",
+        "cuit": "20881240611"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 990,
+          "precio_unitario": 1500,
+          "subtotal": 1485000.0
+        }
+      ],
+      "total": 1485000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3031
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0045",
+        "cuit": "20886744529"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 5360,
+          "precio_unitario": 1500,
+          "subtotal": 8040000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 10970,
+          "precio_unitario": 700,
+          "subtotal": 7679000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 10400,
+          "precio_unitario": 1100,
+          "subtotal": 11440000.0
+        }
+      ],
+      "total": 27159000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3032
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0075",
+        "cuit": "20889522101"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 1,
+          "precio_unitario": 450000,
+          "subtotal": 450000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 9540,
+          "precio_unitario": 900,
+          "subtotal": 8586000.0
+        }
+      ],
+      "total": 9036000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3033
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0022",
+        "cuit": "30885233666"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 3960,
+          "precio_unitario": 1500,
+          "subtotal": 5940000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 15,
+          "precio_unitario": 450000,
+          "subtotal": 6750000.0
+        }
+      ],
+      "total": 12690000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5776
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0086",
+        "cuit": "20883984499"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 19070,
+          "precio_unitario": 700,
+          "subtotal": 13349000.0
+        }
+      ],
+      "total": 13349000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16072
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0093",
+        "cuit": "20886104759"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 12780,
+          "precio_unitario": 900,
+          "subtotal": 11502000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 4,
+          "precio_unitario": 450000,
+          "subtotal": 1800000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 9270,
+          "precio_unitario": 900,
+          "subtotal": 8343000.0
+        }
+      ],
+      "total": 21645000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16073
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0085",
+        "cuit": "20886715510"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 14290,
+          "precio_unitario": 1100,
+          "subtotal": 15719000.0
+        }
+      ],
+      "total": 15719000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16074
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0101",
+        "cuit": "20888011898"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 370,
+          "precio_unitario": 6500,
+          "subtotal": 2405000.0
+        }
+      ],
+      "total": 2405000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3034
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0087",
+        "cuit": "27880826080"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 310,
+          "precio_unitario": 6500,
+          "subtotal": 2015000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 1880,
+          "precio_unitario": 1500,
+          "subtotal": 2820000.0
+        }
+      ],
+      "total": 4835000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3035
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0124",
+        "cuit": "20884569673"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 8020,
+          "precio_unitario": 1100,
+          "subtotal": 8822000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 10,
+          "precio_unitario": 450000,
+          "subtotal": 4500000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 19,
+          "precio_unitario": 450000,
+          "subtotal": 8550000.0
+        }
+      ],
+      "total": 21872000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3036
+      },
+      "fecha": "2026-05-22",
+      "cliente": {
+        "asociado_id": "AS-0002",
+        "cuit": "20881564301"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 4020,
+          "precio_unitario": 1500,
+          "subtotal": 6030000.0
+        }
+      ],
+      "total": 6030000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5777
+      },
+      "fecha": "2026-05-23",
+      "cliente": {
+        "asociado_id": "AS-0061",
+        "cuit": "27889486487"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 1060,
+          "precio_unitario": 1100,
+          "subtotal": 1166000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 14510,
+          "precio_unitario": 700,
+          "subtotal": 10157000.0
+        }
+      ],
+      "total": 11323000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3037
+      },
+      "fecha": "2026-05-23",
+      "cliente": {
+        "asociado_id": "AS-0043",
+        "cuit": "20883067232"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 14540,
+          "precio_unitario": 1100,
+          "subtotal": 15994000.0
+        }
+      ],
+      "total": 15994000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7507
+      },
+      "fecha": "2026-05-23",
+      "cliente": {
+        "asociado_id": "AS-0061",
+        "cuit": "27889486487"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 16,
+          "precio_unitario": 450000,
+          "subtotal": 7200000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 1870,
+          "precio_unitario": 1500,
+          "subtotal": 2805000.0
+        }
+      ],
+      "total": 10005000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16075
+      },
+      "fecha": "2026-05-23",
+      "cliente": {
+        "asociado_id": "AS-0131",
+        "cuit": "20880954521"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1230,
+          "precio_unitario": 6500,
+          "subtotal": 7995000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 4,
+          "precio_unitario": 450000,
+          "subtotal": 1800000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 320,
+          "precio_unitario": 6500,
+          "subtotal": 2080000.0
+        }
+      ],
+      "total": 11875000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3038
+      },
+      "fecha": "2026-05-23",
+      "cliente": {
+        "asociado_id": "AS-0098",
+        "cuit": "20882179959"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 8700,
+          "precio_unitario": 700,
+          "subtotal": 6090000.0
+        }
+      ],
+      "total": 6090000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3039
+      },
+      "fecha": "2026-05-24",
+      "cliente": {
+        "asociado_id": "AS-0109",
+        "cuit": "20885248668"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 17790,
+          "precio_unitario": 900,
+          "subtotal": 16011000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1070,
+          "precio_unitario": 6500,
+          "subtotal": 6955000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 13230,
+          "precio_unitario": 700,
+          "subtotal": 9261000.0
+        }
+      ],
+      "total": 32227000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16076
+      },
+      "fecha": "2026-05-24",
+      "cliente": {
+        "asociado_id": "AS-0146",
+        "cuit": "30883141195"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 13740,
+          "precio_unitario": 700,
+          "subtotal": 9618000.0
+        }
+      ],
+      "total": 9618000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16077
+      },
+      "fecha": "2026-05-24",
+      "cliente": {
+        "asociado_id": "AS-0099",
+        "cuit": "27885336626"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 730,
+          "precio_unitario": 9000,
+          "subtotal": 6570000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 10,
+          "precio_unitario": 450000,
+          "subtotal": 4500000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 6590,
+          "precio_unitario": 1500,
+          "subtotal": 9885000.0
+        }
+      ],
+      "total": 20955000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5778
+      },
+      "fecha": "2026-05-25",
+      "cliente": {
+        "asociado_id": "AS-0037",
+        "cuit": "20882692583"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 5,
+          "precio_unitario": 450000,
+          "subtotal": 2250000.0
+        }
+      ],
+      "total": 2250000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3040
+      },
+      "fecha": "2026-05-25",
+      "cliente": {
+        "asociado_id": "AS-0149",
+        "cuit": "27889139523"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1170,
+          "precio_unitario": 6500,
+          "subtotal": 7605000.0
+        }
+      ],
+      "total": 7605000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16078
+      },
+      "fecha": "2026-05-25",
+      "cliente": {
+        "asociado_id": "AS-0021",
+        "cuit": "20888106694"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1440,
+          "precio_unitario": 6500,
+          "subtotal": 9360000.0
+        }
+      ],
+      "total": 9360000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3041
+      },
+      "fecha": "2026-05-25",
+      "cliente": {
+        "asociado_id": "AS-0146",
+        "cuit": "30883141195"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 9320,
+          "precio_unitario": 700,
+          "subtotal": 6524000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 2740,
+          "precio_unitario": 900,
+          "subtotal": 2466000.0
+        },
+        {
+          "producto": "IN-005",
+          "cantidad": 5190,
+          "precio_unitario": 1500,
+          "subtotal": 7785000.0
+        }
+      ],
+      "total": 16775000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3042
+      },
+      "fecha": "2026-05-25",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 16230,
+          "precio_unitario": 700,
+          "subtotal": 11361000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 420,
+          "precio_unitario": 6500,
+          "subtotal": 2730000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 111,
+          "precio_unitario": 9000,
+          "subtotal": 999000.0
+        }
+      ],
+      "total": 15090000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16079
+      },
+      "fecha": "2026-05-25",
+      "cliente": {
+        "asociado_id": "AS-0047",
+        "cuit": "27881672273"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 567,
+          "precio_unitario": 9000,
+          "subtotal": 5103000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 3940,
+          "precio_unitario": 900,
+          "subtotal": 3546000.0
+        }
+      ],
+      "total": 8649000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7508
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0114",
+        "cuit": "20884796351"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1970,
+          "precio_unitario": 6500,
+          "subtotal": 12805000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 3710,
+          "precio_unitario": 900,
+          "subtotal": 3339000.0
+        }
+      ],
+      "total": 16144000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3043
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0096",
+        "cuit": "20888799703"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 704,
+          "precio_unitario": 9000,
+          "subtotal": 6336000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 990,
+          "precio_unitario": 6500,
+          "subtotal": 6435000.0
+        }
+      ],
+      "total": 12771000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16080
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0153",
+        "cuit": "20888367730"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 11110,
+          "precio_unitario": 900,
+          "subtotal": 9999000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 4270,
+          "precio_unitario": 1100,
+          "subtotal": 4697000.0
+        }
+      ],
+      "total": 14696000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3044
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 11680,
+          "precio_unitario": 1100,
+          "subtotal": 12848000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 666,
+          "precio_unitario": 9000,
+          "subtotal": 5994000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 10350,
+          "precio_unitario": 700,
+          "subtotal": 7245000.0
+        }
+      ],
+      "total": 26087000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3045
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0049",
+        "cuit": "20886102764"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 2140,
+          "precio_unitario": 1500,
+          "subtotal": 3210000.0
+        }
+      ],
+      "total": 3210000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3046
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0140",
+        "cuit": "27885820110"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 10540,
+          "precio_unitario": 1100,
+          "subtotal": 11594000.0
+        }
+      ],
+      "total": 11594000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5779
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 16890,
+          "precio_unitario": 700,
+          "subtotal": 11823000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 12,
+          "precio_unitario": 450000,
+          "subtotal": 5400000.0
+        }
+      ],
+      "total": 17223000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16081
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0077",
+        "cuit": "30886756131"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 7010,
+          "precio_unitario": 1500,
+          "subtotal": 10515000.0
+        }
+      ],
+      "total": 10515000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3047
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0110",
+        "cuit": "20881702909"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 6890,
+          "precio_unitario": 1100,
+          "subtotal": 7579000.0
+        }
+      ],
+      "total": 7579000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3048
+      },
+      "fecha": "2026-05-26",
+      "cliente": {
+        "asociado_id": "AS-0096",
+        "cuit": "20888799703"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 17,
+          "precio_unitario": 450000,
+          "subtotal": 7650000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 16270,
+          "precio_unitario": 700,
+          "subtotal": 11389000.0
+        }
+      ],
+      "total": 19039000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16082
+      },
+      "fecha": "2026-05-27",
+      "cliente": {
+        "asociado_id": "AS-0120",
+        "cuit": "20889041405"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 1890,
+          "precio_unitario": 1100,
+          "subtotal": 2079000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 910,
+          "precio_unitario": 6500,
+          "subtotal": 5915000.0
+        }
+      ],
+      "total": 7994000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3049
+      },
+      "fecha": "2026-05-27",
+      "cliente": {
+        "asociado_id": "AS-0153",
+        "cuit": "20888367730"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 6760,
+          "precio_unitario": 700,
+          "subtotal": 4732000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 13820,
+          "precio_unitario": 1100,
+          "subtotal": 15202000.0
+        }
+      ],
+      "total": 19934000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16083
+      },
+      "fecha": "2026-05-27",
+      "cliente": {
+        "asociado_id": "AS-0160",
+        "cuit": "20882032036"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 2570,
+          "precio_unitario": 1100,
+          "subtotal": 2827000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 11,
+          "precio_unitario": 450000,
+          "subtotal": 4950000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 10450,
+          "precio_unitario": 1100,
+          "subtotal": 11495000.0
+        }
+      ],
+      "total": 19272000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16084
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0122",
+        "cuit": "20887635146"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 2500,
+          "precio_unitario": 1100,
+          "subtotal": 2750000.0
+        }
+      ],
+      "total": 2750000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16085
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 2220,
+          "precio_unitario": 1100,
+          "subtotal": 2442000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1370,
+          "precio_unitario": 6500,
+          "subtotal": 8905000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 14720,
+          "precio_unitario": 900,
+          "subtotal": 13248000.0
+        }
+      ],
+      "total": 24595000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3050
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0142",
+        "cuit": "20881760852"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 14460,
+          "precio_unitario": 700,
+          "subtotal": 10122000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 635,
+          "precio_unitario": 9000,
+          "subtotal": 5715000.0
+        }
+      ],
+      "total": 15837000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5780
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0097",
+        "cuit": "20884841977"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 13,
+          "precio_unitario": 450000,
+          "subtotal": 5850000.0
+        }
+      ],
+      "total": 5850000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16086
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0108",
+        "cuit": "30880781975"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 16,
+          "precio_unitario": 450000,
+          "subtotal": 7200000.0
+        }
+      ],
+      "total": 7200000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3051
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0081",
+        "cuit": "20887020834"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 850,
+          "precio_unitario": 6500,
+          "subtotal": 5525000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 4100,
+          "precio_unitario": 700,
+          "subtotal": 2870000.0
+        }
+      ],
+      "total": 8395000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16087
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1770,
+          "precio_unitario": 6500,
+          "subtotal": 11505000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 16490,
+          "precio_unitario": 900,
+          "subtotal": 14841000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 190,
+          "precio_unitario": 6500,
+          "subtotal": 1235000.0
+        }
+      ],
+      "total": 27581000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3052
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0008",
+        "cuit": "30886669824"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 269,
+          "precio_unitario": 9000,
+          "subtotal": 2421000.0
+        }
+      ],
+      "total": 2421000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3053
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0149",
+        "cuit": "27889139523"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 144,
+          "precio_unitario": 9000,
+          "subtotal": 1296000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 17,
+          "precio_unitario": 450000,
+          "subtotal": 7650000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 434,
+          "precio_unitario": 9000,
+          "subtotal": 3906000.0
+        }
+      ],
+      "total": 12852000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3054
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0109",
+        "cuit": "20885248668"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 107,
+          "precio_unitario": 9000,
+          "subtotal": 963000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 3,
+          "precio_unitario": 450000,
+          "subtotal": 1350000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 7950,
+          "precio_unitario": 700,
+          "subtotal": 5565000.0
+        }
+      ],
+      "total": 7878000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3055
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0099",
+        "cuit": "27885336626"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 2620,
+          "precio_unitario": 1100,
+          "subtotal": 2882000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 4440,
+          "precio_unitario": 700,
+          "subtotal": 3108000.0
+        }
+      ],
+      "total": 5990000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3056
+      },
+      "fecha": "2026-05-28",
+      "cliente": {
+        "asociado_id": "AS-0093",
+        "cuit": "20886104759"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 9840,
+          "precio_unitario": 1500,
+          "subtotal": 14760000.0
+        }
+      ],
+      "total": 14760000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3057
+      },
+      "fecha": "2026-05-29",
+      "cliente": {
+        "asociado_id": "AS-0058",
+        "cuit": "20880187318"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 488,
+          "precio_unitario": 9000,
+          "subtotal": 4392000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 17050,
+          "precio_unitario": 900,
+          "subtotal": 15345000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 5320,
+          "precio_unitario": 700,
+          "subtotal": 3724000.0
+        }
+      ],
+      "total": 23461000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16088
+      },
+      "fecha": "2026-05-29",
+      "cliente": {
+        "asociado_id": "AS-0063",
+        "cuit": "20885625453"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 9520,
+          "precio_unitario": 1500,
+          "subtotal": 14280000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 19720,
+          "precio_unitario": 900,
+          "subtotal": 17748000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 18720,
+          "precio_unitario": 900,
+          "subtotal": 16848000.0
+        }
+      ],
+      "total": 48876000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3058
+      },
+      "fecha": "2026-05-29",
+      "cliente": {
+        "asociado_id": "AS-0160",
+        "cuit": "20882032036"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 5030,
+          "precio_unitario": 1100,
+          "subtotal": 5533000.0
+        }
+      ],
+      "total": 5533000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5781
+      },
+      "fecha": "2026-05-29",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 4910,
+          "precio_unitario": 1500,
+          "subtotal": 7365000.0
+        }
+      ],
+      "total": 7365000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16089
+      },
+      "fecha": "2026-05-29",
+      "cliente": {
+        "asociado_id": "AS-0075",
+        "cuit": "20889522101"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 16420,
+          "precio_unitario": 900,
+          "subtotal": 14778000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 3300,
+          "precio_unitario": 700,
+          "subtotal": 2310000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 1410,
+          "precio_unitario": 6500,
+          "subtotal": 9165000.0
+        }
+      ],
+      "total": 26253000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3059
+      },
+      "fecha": "2026-05-29",
+      "cliente": {
+        "asociado_id": "AS-0093",
+        "cuit": "20886104759"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 19090,
+          "precio_unitario": 700,
+          "subtotal": 13363000.0
+        },
+        {
+          "producto": "IN-002",
+          "cantidad": 12450,
+          "precio_unitario": 1100,
+          "subtotal": 13695000.0
+        }
+      ],
+      "total": 27058000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3060
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0128",
+        "cuit": "27888272661"
+      },
+      "items": [
+        {
+          "producto": "IN-004",
+          "cantidad": 555,
+          "precio_unitario": 9000,
+          "subtotal": 4995000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 130,
+          "precio_unitario": 6500,
+          "subtotal": 845000.0
+        }
+      ],
+      "total": 5840000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 1,
+        "numero": 5782
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0082",
+        "cuit": "20882092004"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 2220,
+          "precio_unitario": 900,
+          "subtotal": 1998000.0
+        },
+        {
+          "producto": "IN-001",
+          "cantidad": 10350,
+          "precio_unitario": 900,
+          "subtotal": 9315000.0
+        }
+      ],
+      "total": 11313000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3061
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0085",
+        "cuit": "20886715510"
+      },
+      "items": [
+        {
+          "producto": "IN-002",
+          "cantidad": 1070,
+          "precio_unitario": 1100,
+          "subtotal": 1177000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 538,
+          "precio_unitario": 9000,
+          "subtotal": 4842000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 3210,
+          "precio_unitario": 700,
+          "subtotal": 2247000.0
+        }
+      ],
+      "total": 8266000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3062
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0047",
+        "cuit": "27881672273"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 8210,
+          "precio_unitario": 1500,
+          "subtotal": 12315000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 1,
+          "precio_unitario": 450000,
+          "subtotal": 450000.0
+        }
+      ],
+      "total": 12765000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3063
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0011",
+        "cuit": "30887885709"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 760,
+          "precio_unitario": 6500,
+          "subtotal": 4940000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 6,
+          "precio_unitario": 450000,
+          "subtotal": 2700000.0
+        }
+      ],
+      "total": 7640000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7509
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0032",
+        "cuit": "20882802303"
+      },
+      "items": [
+        {
+          "producto": "IN-005",
+          "cantidad": 4290,
+          "precio_unitario": 1500,
+          "subtotal": 6435000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 7,
+          "precio_unitario": 450000,
+          "subtotal": 3150000.0
+        }
+      ],
+      "total": 9585000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 2,
+        "numero": 16090
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0111",
+        "cuit": "30885281563"
+      },
+      "items": [
+        {
+          "producto": "IN-006",
+          "cantidad": 13090,
+          "precio_unitario": 700,
+          "subtotal": 9163000.0
+        },
+        {
+          "producto": "IN-003",
+          "cantidad": 740,
+          "precio_unitario": 6500,
+          "subtotal": 4810000.0
+        },
+        {
+          "producto": "IN-006",
+          "cantidad": 11580,
+          "precio_unitario": 700,
+          "subtotal": 8106000.0
+        }
+      ],
+      "total": 22079000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7510
+      },
+      "fecha": "2026-05-30",
+      "cliente": {
+        "asociado_id": "AS-0086",
+        "cuit": "20883984499"
+      },
+      "items": [
+        {
+          "producto": "IN-007",
+          "cantidad": 14,
+          "precio_unitario": 450000,
+          "subtotal": 6300000.0
+        }
+      ],
+      "total": 6300000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_B",
+        "punto_venta": 2,
+        "numero": 7511
+      },
+      "fecha": "2026-05-31",
+      "cliente": {
+        "asociado_id": "AS-0114",
+        "cuit": "20884796351"
+      },
+      "items": [
+        {
+          "producto": "IN-003",
+          "cantidad": 1970,
+          "precio_unitario": 6500,
+          "subtotal": 12805000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 420,
+          "precio_unitario": 9000,
+          "subtotal": 3780000.0
+        }
+      ],
+      "total": 16585000.0
+    },
+    {
+      "comprobante": {
+        "tipo": "FACTURA_A",
+        "punto_venta": 1,
+        "numero": 3064
+      },
+      "fecha": "2026-05-31",
+      "cliente": {
+        "asociado_id": "AS-0038",
+        "cuit": "20885946470"
+      },
+      "items": [
+        {
+          "producto": "IN-001",
+          "cantidad": 4870,
+          "precio_unitario": 900,
+          "subtotal": 4383000.0
+        },
+        {
+          "producto": "IN-007",
+          "cantidad": 11,
+          "precio_unitario": 450000,
+          "subtotal": 4950000.0
+        },
+        {
+          "producto": "IN-004",
+          "cantidad": 670,
+          "precio_unitario": 9000,
+          "subtotal": 6030000.0
+        }
+      ],
+      "total": 15363000.0
+    }
+  ]
+}

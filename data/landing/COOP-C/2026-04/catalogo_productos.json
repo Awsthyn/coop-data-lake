@@ -1,0 +1,77 @@
+{
+  "sistema": "ERP Demo v4.2",
+  "productos": [
+    {
+      "codigo": "GR-01",
+      "descripcion": "Soja",
+      "tipo": "GRANO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "GR-02",
+      "descripcion": "Maíz",
+      "tipo": "GRANO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "GR-03",
+      "descripcion": "Trigo pan",
+      "tipo": "GRANO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "GR-04",
+      "descripcion": "Girasol",
+      "tipo": "GRANO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "GR-05",
+      "descripcion": "Sorgo granífero",
+      "tipo": "GRANO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "IN-001",
+      "descripcion": "Urea granulada",
+      "tipo": "INSUMO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "IN-002",
+      "descripcion": "Fosfato monoamónico",
+      "tipo": "INSUMO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "IN-003",
+      "descripcion": "Glifosato 66,2 %",
+      "tipo": "INSUMO",
+      "unidad": "l"
+    },
+    {
+      "codigo": "IN-004",
+      "descripcion": "Atrazina 90 %",
+      "tipo": "INSUMO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "IN-005",
+      "descripcion": "Gasoil grado 2",
+      "tipo": "INSUMO",
+      "unidad": "l"
+    },
+    {
+      "codigo": "IN-006",
+      "descripcion": "Semilla de trigo",
+      "tipo": "INSUMO",
+      "unidad": "kg"
+    },
+    {
+      "codigo": "IN-007",
+      "descripcion": "Bolsa para silo 9 pies x 60 m",
+      "tipo": "INSUMO",
+      "unidad": "u"
+    }
+  ]
+}

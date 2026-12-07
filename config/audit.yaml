@@ -1,0 +1,43 @@
+# Tolerances and severity per audit test. See docs/PRUEBAS-DE-AUDITORIA.md for the logic.
+# Every value here is a "supuesto del escenario" (no external source): change it here, never in
+# Python or SQL, and never lower a tolerance to make a test pass.
+schema_version: 1
+fuente: "supuesto del escenario"
+pruebas:
+  AUD-01:
+    nombre: "CTG duplicado"
+    severidad: alta
+  AUD-02:
+    nombre: "Liquidado sin respaldo"
+    severidad: alta
+    tolerancia_kg: 0
+  AUD-03:
+    nombre: "Merma por humedad mal aplicada"
+    severidad: media
+    # A finding needs BOTH: difference above tolerancia_pp (percentage points of shrink) and
+    # above tolerancia_kg.
+    tolerancia_pp: 0.1
+    tolerancia_kg: 30
+  AUD-04:
+    nombre: "Precio fuera de rango"
+    severidad: media
+    # Band = weekly reference (config/reference/rangos_precios.yaml) +/- banda_pct %.
+    banda_pct: 10
+  AUD-05:
+    nombre: "Operación con asociado fuera del padrón o dado de baja"
+    severidad: alta
+  AUD-06:
+    nombre: "CUIT inválido"
+    severidad: media
+  AUD-07:
+    nombre: "Numeración de facturas de insumos duplicada o con saltos"
+    severidad: media
+    # Minimum count of missing numbers between two consecutive registered numbers to flag a gap.
+    salto_minimo: 1
+  AUD-08:
+    nombre: "Diferencia de stock"
+    severidad: alta
+    # A finding needs BOTH: |difference| above tolerancia_pct of the theoretical stock and
+    # above tolerancia_kg.
+    tolerancia_pct: 0.5
+    tolerancia_kg: 3000

@@ -1,0 +1,24 @@
+# Canonical grain codes of the common format and the spellings seen in the scenario.
+# Matching is done after trimming, lowercasing and removing accents, so "Maíz", "MAIZ" and
+# "maiz" are the same synonym. Cooperative-specific codes (for example COOP-A "SJ" or COOP-C
+# "GR-01") are NOT listed here: they belong to each cooperative's ingestion contract.
+# "1ra" / "2da" refer to first and second sowing; both map to the same grain.
+# Trigo candeal is a different grain (durum wheat) and is deliberately NOT a synonym of trigo.
+schema_version: 1
+fuente: "supuesto del escenario: variantes de escritura habituales en planillas de acopio"
+granos:
+  soja:
+    nombre: "Soja"
+    sinonimos: ["soja", "soja 1ra", "soja 2da", "soja de primera", "soja de segunda", "poroto de soja"]
+  maiz:
+    nombre: "Maíz"
+    sinonimos: ["maiz", "maiz 1ra", "maiz 2da", "maiz temprano", "maiz tardio"]
+  trigo:
+    nombre: "Trigo pan"
+    sinonimos: ["trigo", "trigo pan"]
+  girasol:
+    nombre: "Girasol"
+    sinonimos: ["girasol", "girasol alto oleico"]
+  sorgo:
+    nombre: "Sorgo granífero"
+    sinonimos: ["sorgo", "sorgo granifero"]

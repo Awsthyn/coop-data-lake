@@ -1,0 +1,6 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Landing files are what the cooperatives sent: keep their bytes exactly (CRLF, Latin-1, BOM).
+data/landing/** -text
+*.xlsx binary

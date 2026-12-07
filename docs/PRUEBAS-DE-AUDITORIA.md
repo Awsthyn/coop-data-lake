@@ -36,7 +36,7 @@ Resumen:
 | AUD-01 | CTG duplicado | Alta | — (sin tolerancia) |
 | AUD-02 | Liquidado sin respaldo | Alta | `AUD-02.tolerancia_kg` |
 | AUD-03 | Merma por humedad mal aplicada | Media | `AUD-03.tolerancia_pp`, `AUD-03.tolerancia_kg` |
-| AUD-04 | Precio fuera de rango | Media | `AUD-04.banda_pct` + `config/precios_referencia.yaml` |
+| AUD-04 | Precio fuera de rango | Media | `AUD-04.banda_pct` + `config/reference/rangos_precios.yaml` |
 | AUD-05 | Asociado fuera del padrón o dado de baja | Alta | — (sin tolerancia) |
 | AUD-06 | CUIT inválido | Media | — (sin tolerancia) |
 | AUD-07 | Numeración de facturas de insumos duplicada o con saltos | Media | `AUD-07.salto_minimo` |
@@ -75,7 +75,7 @@ Resumen:
 
 - **Riesgo que cubre:** que se le descuenten al asociado más o menos kilos de los que corresponden por humedad. Si se descuenta de más, se perjudica al asociado; si se descuenta de menos, la cooperativa absorbe una pérdida y el stock teórico queda inflado.
 - **Lógica:** para cada recepción con humedad por encima de la tolerancia de recibo del grano, se busca en la tabla de la norma el porcentaje de merma que corresponde a la humedad medida (más la merma por manipuleo que fija la norma), se calculan los kilos de merma que corresponden y se comparan con la merma registrada. Si la diferencia supera la tolerancia, es un hallazgo. Si la humedad está dentro de la tolerancia de recibo, la merma por humedad que corresponde es cero.
-- **Datos que usa:** `recepciones` (grano, kilos brutos, tara, humedad, merma registrada), tabla de mermas en `config/mermas_humedad.yaml` (norma de calidad de cada grano, con fuente y página).
+- **Datos que usa:** `recepciones` (grano, kilos brutos, tara, humedad, merma registrada), tabla de mermas en `config/reference/mermas_humedad.yaml` (norma de calidad de cada grano, con fuente y página).
 - **Umbral o tolerancia:** `AUD-03.tolerancia_pp` en puntos porcentuales de merma y `AUD-03.tolerancia_kg` en kilos; se marca si se superan ambas, para no marcar redondeos en recepciones chicas ni diferencias mínimas en recepciones grandes (valores iniciales: *supuesto del escenario*).
 - **Severidad:** media.
 - **Falsos positivos posibles:**
@@ -88,15 +88,16 @@ Resumen:
 ## AUD-04 · Precio fuera de rango
 
 - **Riesgo que cubre:** liquidaciones con un precio que no se explica por el mercado del día: error de carga (precio en miles, por quintal en vez de por tonelada), precio de favor a un asociado o precio en otra moneda cargado como pesos.
-- **Lógica:** para cada liquidación se toma el precio de referencia del grano para la fecha de la operación y se arma una banda alrededor (referencia ± porcentaje). Si el precio liquidado queda fuera de la banda, es un hallazgo con la diferencia en pesos sobre los kilos liquidados.
-- **Datos que usa:** `liquidaciones` (fecha, grano, kilos, precio, moneda), precios de referencia en `config/precios_referencia.yaml`.
-- **Umbral o tolerancia:** `AUD-04.banda_pct` (valor inicial: *supuesto del escenario*). **Los precios de referencia de la demo son ilustrativos** y se marcan como tales en el archivo de config; en un uso real se reemplazan por la fuente que el equipo considere válida (por ejemplo, la pizarra de una cámara arbitral).
+- **Lógica:** para cada liquidación se toma el precio de referencia del grano para la semana de la operación y se arma una banda alrededor (referencia ± porcentaje). Si el precio liquidado queda fuera de la banda, es un hallazgo con la diferencia en pesos sobre los kilos liquidados.
+- **Datos que usa:** `liquidaciones` (fecha, grano, kilos, precio, moneda), precios de referencia en `config/reference/rangos_precios.yaml` (promedio semanal de la pizarra de Rosario, redondeado a 1.000 $/t).
+- **Umbral o tolerancia:** `AUD-04.banda_pct` (valor inicial: 10 %, *supuesto del escenario*). **Los precios de referencia de la demo son ilustrativos** y se marcan como tales en el archivo de config; en un uso real se reemplazan por la fuente que el equipo considere válida (por ejemplo, la pizarra de una cámara arbitral).
 - **Severidad:** media.
 - **Falsos positivos posibles:**
   - Precio fijado en una fecha anterior a la liquidación (contratos a fijar o a precio pactado de antemano).
   - Bonificaciones o rebajas por calidad, o descuentos de flete y gastos incluidos en el precio informado.
   - Operaciones en dólares convertidas con un tipo de cambio distinto del que usa la referencia.
-  - Días sin referencia publicada (feriados, fines de semana): la prueba usa la última referencia disponible y lo informa.
+  - Semanas con mucha volatilidad: un promedio semanal puede quedar lejos del precio de un día puntual. Si pasa seguido, conviene pasar a referencia diaria.
+  - Liquidaciones en el interior: el precio pagado suele estar por debajo de la pizarra de Rosario por flete y gastos; la banda tiene que contemplarlo.
 - **Qué se le pide a la cooperativa:** el contrato o la fijación de precio de esas operaciones, el detalle de bonificaciones, rebajas y gastos, y la moneda y el tipo de cambio aplicados.
 
 ## AUD-05 · Operaciones con asociados fuera del padrón o dados de baja

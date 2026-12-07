@@ -1,0 +1,1916 @@
+{
+  "cooperativa": "COOP-C",
+  "sistema": "ERP Demo v4.2",
+  "exportado_el": "2026-04-30T23:30:00-03:00",
+  "periodo": {
+    "desde": "2026-04-01",
+    "hasta": "2026-04-30"
+  },
+  "cantidad": 136,
+  "liquidaciones": [
+    {
+      "numero": "LP-00003108",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0010",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 18920,
+      "precio": {
+        "valor": 422300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 7989916.0
+    },
+    {
+      "numero": "LP-00003109",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0019",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 12430,
+      "precio": {
+        "valor": 423800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 5267834.0
+    },
+    {
+      "numero": "LP-00003110",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0036",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 67170,
+      "precio": {
+        "valor": 424800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 28533816.0
+    },
+    {
+      "numero": "LP-00003111",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0040",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 15030,
+      "precio": {
+        "valor": 418400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 6288552.0
+    },
+    {
+      "numero": "LP-00003112",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0049",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 94070,
+      "precio": {
+        "valor": 246500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23188255.0
+    },
+    {
+      "numero": "LP-00003113",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0076",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 99280,
+      "precio": {
+        "valor": 411100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 40814008.0
+    },
+    {
+      "numero": "LP-00003114",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0085",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 43570,
+      "precio": {
+        "valor": 240700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 10487299.0
+    },
+    {
+      "numero": "LP-00003115",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0094",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 64130,
+      "precio": {
+        "valor": 418900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 26864057.0
+    },
+    {
+      "numero": "LP-00003116",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0133",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 20400,
+      "precio": {
+        "valor": 409100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8345640.0
+    },
+    {
+      "numero": "LP-00003117",
+      "fecha": "2026-04-19",
+      "asociado_id": "AS-0141",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 43800,
+      "precio": {
+        "valor": 410600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 17984280.0
+    },
+    {
+      "numero": "LP-00003118",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0076",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 35450,
+      "precio": {
+        "valor": 254700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9029115.0
+    },
+    {
+      "numero": "LP-00003119",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0098",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 20700,
+      "precio": {
+        "valor": 421200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8718840.0
+    },
+    {
+      "numero": "LP-00003120",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0116",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 17420,
+      "precio": {
+        "valor": 411800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 7173556.0
+    },
+    {
+      "numero": "LP-00003121",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0121",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 25270,
+      "precio": {
+        "valor": 417700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 10555279.0
+    },
+    {
+      "numero": "LP-00003122",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0130",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 84450,
+      "precio": {
+        "valor": 421100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 35561895.0
+    },
+    {
+      "numero": "LP-00003123",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0138",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 13580,
+      "precio": {
+        "valor": 253400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3441172.0
+    },
+    {
+      "numero": "LP-00003124",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0147",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 67840,
+      "precio": {
+        "valor": 255300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 17319552.0
+    },
+    {
+      "numero": "LP-00003125",
+      "fecha": "2026-04-20",
+      "asociado_id": "AS-0160",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 36720,
+      "precio": {
+        "valor": 254600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9348912.0
+    },
+    {
+      "numero": "LP-00003126",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0005",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 24120,
+      "precio": {
+        "valor": 253700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 6119244.0
+    },
+    {
+      "numero": "LP-00003127",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0015",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 109640,
+      "precio": {
+        "valor": 420100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 46059764.0
+    },
+    {
+      "numero": "LP-00003128",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0059",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 43550,
+      "precio": {
+        "valor": 422400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 18395520.0
+    },
+    {
+      "numero": "LP-00003129",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0063",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 21480,
+      "precio": {
+        "valor": 424900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9126852.0
+    },
+    {
+      "numero": "LP-00003130",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0065",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 12100,
+      "precio": {
+        "valor": 421900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 5104990.0
+    },
+    {
+      "numero": "LP-00003131",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0080",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 26860,
+      "precio": {
+        "valor": 419500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 11267770.0
+    },
+    {
+      "numero": "LP-00003132",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0087",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 29170,
+      "precio": {
+        "valor": 411300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 11997621.0
+    },
+    {
+      "numero": "LP-00003133",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0092",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 44260,
+      "precio": {
+        "valor": 253200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 11206632.0
+    },
+    {
+      "numero": "LP-00003134",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0099",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 33260,
+      "precio": {
+        "valor": 247500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8231850.0
+    },
+    {
+      "numero": "LP-00003135",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0106",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 15030,
+      "precio": {
+        "valor": 247500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3719925.0
+    },
+    {
+      "numero": "LP-00003136",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0130",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 43520,
+      "precio": {
+        "valor": 250300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 10893056.0
+    },
+    {
+      "numero": "LP-00003137",
+      "fecha": "2026-04-21",
+      "asociado_id": "AS-0134",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 265330,
+      "precio": {
+        "valor": 422200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 112022326.0
+    },
+    {
+      "numero": "LP-00003138",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0046",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 60290,
+      "precio": {
+        "valor": 248900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 15006181.0
+    },
+    {
+      "numero": "LP-00003139",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0059",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 68420,
+      "precio": {
+        "valor": 247800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 16954476.0
+    },
+    {
+      "numero": "LP-00003140",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0061",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 67310,
+      "precio": {
+        "valor": 253100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 17036161.0
+    },
+    {
+      "numero": "LP-00003141",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0071",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 54670,
+      "precio": {
+        "valor": 421300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23032471.0
+    },
+    {
+      "numero": "LP-00003142",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0077",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 12230,
+      "precio": {
+        "valor": 255700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3127211.0
+    },
+    {
+      "numero": "LP-00003143",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0089",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 584910,
+      "precio": {
+        "valor": 415700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 243147087.0
+    },
+    {
+      "numero": "LP-00003144",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0089",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 193700,
+      "precio": {
+        "valor": 257200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 49819640.0
+    },
+    {
+      "numero": "LP-00003145",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0097",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 126140,
+      "precio": {
+        "valor": 422000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 53231080.0
+    },
+    {
+      "numero": "LP-00003146",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0102",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 20260,
+      "precio": {
+        "valor": 409900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8304574.0
+    },
+    {
+      "numero": "LP-00003147",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0103",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 70270,
+      "precio": {
+        "valor": 417300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 29323671.0
+    },
+    {
+      "numero": "LP-00003148",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0109",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 100180,
+      "precio": {
+        "valor": 248400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 24884712.0
+    },
+    {
+      "numero": "LP-00003149",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0114",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 16780,
+      "precio": {
+        "valor": 255500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 4287290.0
+    },
+    {
+      "numero": "LP-00003150",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0124",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 12770,
+      "precio": {
+        "valor": 250100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3193777.0
+    },
+    {
+      "numero": "LP-00003151",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0131",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 221080,
+      "precio": {
+        "valor": 416800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 92146144.0
+    },
+    {
+      "numero": "LP-00003152",
+      "fecha": "2026-04-22",
+      "asociado_id": "AS-0133",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 11510,
+      "precio": {
+        "valor": 251600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 2895916.0
+    },
+    {
+      "numero": "LP-00003153",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0014",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 64550,
+      "precio": {
+        "valor": 251400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 16227870.0
+    },
+    {
+      "numero": "LP-00003154",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0024",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 11530,
+      "precio": {
+        "valor": 248000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 2859440.0
+    },
+    {
+      "numero": "LP-00003155",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0026",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 83330,
+      "precio": {
+        "valor": 410300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 34190299.0
+    },
+    {
+      "numero": "LP-00003156",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0032",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 123590,
+      "precio": {
+        "valor": 249600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 30848064.0
+    },
+    {
+      "numero": "LP-00003157",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0038",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 22800,
+      "precio": {
+        "valor": 416000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9484800.0
+    },
+    {
+      "numero": "LP-00003158",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0075",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 14750,
+      "precio": {
+        "valor": 254600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3755350.0
+    },
+    {
+      "numero": "LP-00003159",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0109",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 229010,
+      "precio": {
+        "valor": 415600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 95176556.0
+    },
+    {
+      "numero": "LP-00003160",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0110",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 28530,
+      "precio": {
+        "valor": 252700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 7209531.0
+    },
+    {
+      "numero": "LP-00003161",
+      "fecha": "2026-04-23",
+      "asociado_id": "AS-0137",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 83450,
+      "precio": {
+        "valor": 257400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 21480030.0
+    },
+    {
+      "numero": "LP-00003162",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0018",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 35770,
+      "precio": {
+        "valor": 251700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9003309.0
+    },
+    {
+      "numero": "LP-00003163",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0027",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 135300,
+      "precio": {
+        "valor": 420500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 56893650.0
+    },
+    {
+      "numero": "LP-00003164",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0028",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 19690,
+      "precio": {
+        "valor": 421700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8303273.0
+    },
+    {
+      "numero": "LP-00003165",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0062",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 43280,
+      "precio": {
+        "valor": 252700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 10936856.0
+    },
+    {
+      "numero": "LP-00003166",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0075",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 40090,
+      "precio": {
+        "valor": 415200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 16645368.0
+    },
+    {
+      "numero": "LP-00003167",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0100",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 143250,
+      "precio": {
+        "valor": 247400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 35440050.0
+    },
+    {
+      "numero": "LP-00003168",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0127",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 19650,
+      "precio": {
+        "valor": 418600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8225490.0
+    },
+    {
+      "numero": "LP-00003169",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0128",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 120490,
+      "precio": {
+        "valor": 424800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 51184152.0
+    },
+    {
+      "numero": "LP-00003170",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0152",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 25910,
+      "precio": {
+        "valor": 412900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 10698239.0
+    },
+    {
+      "numero": "LP-00003171",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0156",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 47720,
+      "precio": {
+        "valor": 408900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 19512708.0
+    },
+    {
+      "numero": "LP-00003172",
+      "fecha": "2026-04-24",
+      "asociado_id": "AS-0157",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 20250,
+      "precio": {
+        "valor": 422600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8557650.0
+    },
+    {
+      "numero": "LP-00003173",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0023",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 60470,
+      "precio": {
+        "valor": 248100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 15002607.0
+    },
+    {
+      "numero": "LP-00003174",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0029",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 90840,
+      "precio": {
+        "valor": 423800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 38497992.0
+    },
+    {
+      "numero": "LP-00003175",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0042",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 69700,
+      "precio": {
+        "valor": 411200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 28660640.0
+    },
+    {
+      "numero": "LP-00003176",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0054",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 66770,
+      "precio": {
+        "valor": 253600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 16932872.0
+    },
+    {
+      "numero": "LP-00003177",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0074",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 64740,
+      "precio": {
+        "valor": 249300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 16139682.0
+    },
+    {
+      "numero": "LP-00003178",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0078",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 21410,
+      "precio": {
+        "valor": 254300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 5444563.0
+    },
+    {
+      "numero": "LP-00003179",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0105",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 11480,
+      "precio": {
+        "valor": 424200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 4869816.0
+    },
+    {
+      "numero": "LP-00003180",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0119",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 28080,
+      "precio": {
+        "valor": 414500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 11639160.0
+    },
+    {
+      "numero": "LP-00003181",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0126",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 30590,
+      "precio": {
+        "valor": 412200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 12609198.0
+    },
+    {
+      "numero": "LP-00003182",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0136",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 62750,
+      "precio": {
+        "valor": 254700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 15982425.0
+    },
+    {
+      "numero": "LP-00003183",
+      "fecha": "2026-04-25",
+      "asociado_id": "AS-0145",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 288510,
+      "precio": {
+        "valor": 412400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 118981524.0
+    },
+    {
+      "numero": "LP-00003184",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0004",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 11890,
+      "precio": {
+        "valor": 254000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3020060.0
+    },
+    {
+      "numero": "LP-00003185",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0008",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 427810,
+      "precio": {
+        "valor": 411800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 176172158.0
+    },
+    {
+      "numero": "LP-00003186",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0014",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 67640,
+      "precio": {
+        "valor": 422400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 28571136.0
+    },
+    {
+      "numero": "LP-00003187",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0024",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 96820,
+      "precio": {
+        "valor": 412800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 39967296.0
+    },
+    {
+      "numero": "LP-00003188",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0025",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 50610,
+      "precio": {
+        "valor": 256600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 12986526.0
+    },
+    {
+      "numero": "LP-00003189",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0041",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 72610,
+      "precio": {
+        "valor": 417200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 30292892.0
+    },
+    {
+      "numero": "LP-00003190",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0048",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 32410,
+      "precio": {
+        "valor": 256200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8303442.0
+    },
+    {
+      "numero": "LP-00003191",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0061",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 32370,
+      "precio": {
+        "valor": 416800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 13491816.0
+    },
+    {
+      "numero": "LP-00003192",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0073",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 48340,
+      "precio": {
+        "valor": 248400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 12007656.0
+    },
+    {
+      "numero": "LP-00003193",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0118",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 18040,
+      "precio": {
+        "valor": 249300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 4497372.0
+    },
+    {
+      "numero": "LP-00003194",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0120",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 26340,
+      "precio": {
+        "valor": 422700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 11133918.0
+    },
+    {
+      "numero": "LP-00003195",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0137",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 56530,
+      "precio": {
+        "valor": 423000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23912190.0
+    },
+    {
+      "numero": "LP-00003196",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0140",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 106040,
+      "precio": {
+        "valor": 419200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 44451968.0
+    },
+    {
+      "numero": "LP-00003197",
+      "fecha": "2026-04-26",
+      "asociado_id": "AS-0144",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 47900,
+      "precio": {
+        "valor": 423200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 20271280.0
+    },
+    {
+      "numero": "LP-00003198",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0008",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 436370,
+      "precio": {
+        "valor": 260100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 113499837.0
+    },
+    {
+      "numero": "LP-00003199",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0012",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 105470,
+      "precio": {
+        "valor": 412000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 43453640.0
+    },
+    {
+      "numero": "LP-00003200",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0018",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 63520,
+      "precio": {
+        "valor": 410200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 26055904.0
+    },
+    {
+      "numero": "LP-00003201",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0019",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 16390,
+      "precio": {
+        "valor": 254500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 4171255.0
+    },
+    {
+      "numero": "LP-00003202",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0034",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 165590,
+      "precio": {
+        "valor": 254000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 42059860.0
+    },
+    {
+      "numero": "LP-00003203",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0055",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 23970,
+      "precio": {
+        "valor": 416200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9976314.0
+    },
+    {
+      "numero": "LP-00003204",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0057",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 46760,
+      "precio": {
+        "valor": 421500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 19709340.0
+    },
+    {
+      "numero": "LP-00003205",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0073",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 104330,
+      "precio": {
+        "valor": 408900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 42660537.0
+    },
+    {
+      "numero": "LP-00003206",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0086",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 343970,
+      "precio": {
+        "valor": 418400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 143917048.0
+    },
+    {
+      "numero": "LP-00003207",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0090",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 21360,
+      "precio": {
+        "valor": 417700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8922072.0
+    },
+    {
+      "numero": "LP-00003208",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0092",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 49550,
+      "precio": {
+        "valor": 407600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 20196580.0
+    },
+    {
+      "numero": "LP-00003209",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0144",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 19770,
+      "precio": {
+        "valor": 255100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 5043327.0
+    },
+    {
+      "numero": "LP-00003210",
+      "fecha": "2026-04-27",
+      "asociado_id": "AS-0156",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 35010,
+      "precio": {
+        "valor": 257900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 9029079.0
+    },
+    {
+      "numero": "LP-00003211",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0030",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 15830,
+      "precio": {
+        "valor": 260300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 4120549.0
+    },
+    {
+      "numero": "LP-00003212",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0037",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 86800,
+      "precio": {
+        "valor": 256800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 22290240.0
+    },
+    {
+      "numero": "LP-00003213",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0060",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 39780,
+      "precio": {
+        "valor": 418700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 16655886.0
+    },
+    {
+      "numero": "LP-00003214",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0098",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 14140,
+      "precio": {
+        "valor": 250900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3547726.0
+    },
+    {
+      "numero": "LP-00003215",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0113",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 83960,
+      "precio": {
+        "valor": 418700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 35154052.0
+    },
+    {
+      "numero": "LP-00003216",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0129",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 11680,
+      "precio": {
+        "valor": 258200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3015776.0
+    },
+    {
+      "numero": "LP-00003217",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0154",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 104930,
+      "precio": {
+        "valor": 258400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 27113912.0
+    },
+    {
+      "numero": "LP-00003218",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0155",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 123070,
+      "precio": {
+        "valor": 413700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 50914059.0
+    },
+    {
+      "numero": "LP-00003219",
+      "fecha": "2026-04-28",
+      "asociado_id": "AS-0158",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 91220,
+      "precio": {
+        "valor": 260500,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23762810.0
+    },
+    {
+      "numero": "LP-00003220",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0011",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 827640,
+      "precio": {
+        "valor": 410300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 339580692.0
+    },
+    {
+      "numero": "LP-00003221",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0033",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 57290,
+      "precio": {
+        "valor": 415800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23821182.0
+    },
+    {
+      "numero": "LP-00003222",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0036",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 49050,
+      "precio": {
+        "valor": 254400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 12478320.0
+    },
+    {
+      "numero": "LP-00003223",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0038",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 20550,
+      "precio": {
+        "valor": 260800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 5359440.0
+    },
+    {
+      "numero": "LP-00003224",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0066",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 97510,
+      "precio": {
+        "valor": 256000,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 24962560.0
+    },
+    {
+      "numero": "LP-00003225",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0096",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 160940,
+      "precio": {
+        "valor": 259800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 41812212.0
+    },
+    {
+      "numero": "LP-00003226",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0112",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 20750,
+      "precio": {
+        "valor": 414400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8598800.0
+    },
+    {
+      "numero": "LP-00003227",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0134",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 112920,
+      "precio": {
+        "valor": 252800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 28546176.0
+    },
+    {
+      "numero": "LP-00003228",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0145",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 23140,
+      "precio": {
+        "valor": 253800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 5872932.0
+    },
+    {
+      "numero": "LP-00003229",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0148",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 92910,
+      "precio": {
+        "valor": 251400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23357574.0
+    },
+    {
+      "numero": "LP-00003230",
+      "fecha": "2026-04-29",
+      "asociado_id": "AS-0152",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 13550,
+      "precio": {
+        "valor": 255900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3467445.0
+    },
+    {
+      "numero": "LP-00003231",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0002",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 11340,
+      "precio": {
+        "valor": 422800,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 4794552.0
+    },
+    {
+      "numero": "LP-00003232",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0029",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 8570,
+      "precio": {
+        "valor": 253700,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 2174209.0
+    },
+    {
+      "numero": "LP-00003233",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0057",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 33410,
+      "precio": {
+        "valor": 256900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 8583029.0
+    },
+    {
+      "numero": "LP-00003234",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0058",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 97350,
+      "precio": {
+        "valor": 410400,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 39952440.0
+    },
+    {
+      "numero": "LP-00003235",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0078",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 52420,
+      "precio": {
+        "valor": 408900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 21434538.0
+    },
+    {
+      "numero": "LP-00003236",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0083",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 110950,
+      "precio": {
+        "valor": 417900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 46366005.0
+    },
+    {
+      "numero": "LP-00003237",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0095",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 14490,
+      "precio": {
+        "valor": 252100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 3652929.0
+    },
+    {
+      "numero": "LP-00003238",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0104",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 80120,
+      "precio": {
+        "valor": 412900,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 33081548.0
+    },
+    {
+      "numero": "LP-00003239",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0110",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 537640,
+      "precio": {
+        "valor": 419100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 225324924.0
+    },
+    {
+      "numero": "LP-00003240",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0125",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 29970,
+      "precio": {
+        "valor": 416600,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 12485502.0
+    },
+    {
+      "numero": "LP-00003241",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0135",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 50110,
+      "precio": {
+        "valor": 251100,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 12582621.0
+    },
+    {
+      "numero": "LP-00003242",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0150",
+      "producto": "GR-01",
+      "campania": "2025/2026",
+      "kilos": 99240,
+      "precio": {
+        "valor": 413200,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 41005968.0
+    },
+    {
+      "numero": "LP-00003243",
+      "fecha": "2026-04-30",
+      "asociado_id": "AS-0100",
+      "producto": "GR-02",
+      "campania": "2025/2026",
+      "kilos": 92781,
+      "precio": {
+        "valor": 251300,
+        "moneda": "ARS",
+        "unidad": "tn"
+      },
+      "importe_total": 23315865.3
+    }
+  ]
+}

@@ -101,3 +101,51 @@ Así se puede **reprocesar sin volver a pedirle datos a la cooperativa** (todo s
 **Trade-off.** El alta sigue necesitando una persona que revise; la IA ahorra tiempo pero no lo elimina. Si se usaran datos reales, el tier gratuito no sirve: haría falta un proveedor bajo contrato que no entrene con los datos, o prescindir de la IA.
 
 **Cuándo revisarla.** Si la medición contra mapeos hechos a mano muestra que la IA no ahorra tiempo, o si el proyecto pasa a trabajar con datos reales.
+
+## ADR-005 · Rango de documento para los CUIT ficticios
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-07
+
+**Contexto.** Los asociados ficticios necesitan CUIT con dígito verificador válido para que la prueba AUD-06 tenga sentido. Un número al azar puede coincidir con el de una persona o una empresa real, y el repositorio es público.
+
+**Opciones.**
+1. Números al azar en el rango de documentos de adultos (5 a 45 millones): parecen reales, pero casi seguro coinciden con personas reales.
+2. Un rango de documento que hoy no esté asignado.
+
+**Decisión.** Los ocho dígitos centrales de todos los CUIT ficticios (personas con prefijo 20 o 27, empresas con 30) salen del rango **88.000.000 a 88.999.999** (`config/generator.yaml`, `rango_documento`). Que ese rango no está asignado hoy es un **supuesto del escenario**, apoyado en esto:
+
+- Desde septiembre de 2023, los DNI de los recién nacidos argentinos empiezan en 70 millones, porque se agotó la numeración hasta 59.999.999 (difundido por RENAPER; ver por ejemplo [El Economista](https://eleconomista.com.ar/actualidad/por-numeros-dni-saltaran-59999999-70-millones-partir-septiembre-n65920)). Con unos 0,5 a 0,6 millones de nacimientos por año, esa serie no llega a 88 millones en esta década.
+- Las matrículas de 60 a 69,9 millones quedaron inhabilitadas para DNI y reservadas a CUIT y CUIL provisorios de extranjeros (Disposición RENAPER 4678/19, [Boletín Oficial](https://www.boletinoficial.gob.ar/detalleAviso/primera/223593/20191210)).
+- No se encontró una fuente oficial que asigne el rango de 88 millones. **A verificar** con RENAPER o ARCA antes de afirmarlo fuera de este repositorio.
+
+En las empresas (prefijo 30), los ocho dígitos son un número de secuencia y no un DNI; se usa el mismo rango por simplicidad, con el mismo supuesto.
+
+**Trade-off.** Un CUIT que empieza con 20-88… le puede llamar la atención a un auditor (no hay adultos con ese documento). Es preferible a arriesgar que coincida con una persona real.
+
+**Cuándo revisarla.** Si aparece una fuente que asigne ese rango, o si la serie de recién nacidos se acerca a 88 millones.
+
+## ADR-006 · Fila de origen y clave de respuestas de los datos ficticios
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-07
+
+**Contexto.** Cada hallazgo tiene que rastrearse hasta el archivo y la fila de origen (`_source_row`), y las pruebas se miden contra los errores plantados por el generador. Las dos cosas tienen que contar las filas igual, en tres formatos distintos.
+
+**Opciones.**
+1. Índice interno de cada lector (empieza en 0, saltea encabezados y filas en blanco).
+2. La posición que una persona encuentra al abrir el archivo.
+
+**Decisión.** Opción 2, porque el auditor y la cooperativa abren el archivo, no el código:
+
+| Formato | Fila de origen |
+|---|---|
+| CSV (COOP-A, COOP-D) | Número de línea física, con el encabezado como línea 1 (la primera fila de datos es la 2) |
+| Excel (COOP-B) | Número de fila de Excel en la hoja indicada, contando título y filas en blanco |
+| JSON (COOP-C) | Posición del registro en el arreglo de la entidad, empezando en 1 |
+
+`data/answer_key.csv` tiene una fila por error plantado: cooperativa, período, archivo (relativo a `data/landing`), hoja (Excel) o arreglo (JSON), fila de origen, entidad, tipo (`calidad` o `auditoria`), código esperado (`AUD-xx` o motivo de cuarentena) y detalle. Solo lista errores de archivos vigentes: el Excel de abril de COOP-B, reemplazado por su versión corregida, no aporta filas. El pipeline nunca lee este archivo; solo lo leen los tests y las evaluaciones.
+
+**Trade-off.** Una celda combinada de Excel o un ítem anidado en JSON se identifican por la fila o el registro que los contiene, no por la celda o el ítem.
+
+**Cuándo revisarla.** Si aparece un formato donde "fila" no tiene un significado natural (por ejemplo, XML o PDF).

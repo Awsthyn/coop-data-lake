@@ -1,0 +1,2118 @@
+{
+  "cooperativa": "COOP-C",
+  "sistema": "ERP Demo v4.2",
+  "exportado_el": "2026-05-31T23:30:00-03:00",
+  "periodo": {
+    "desde": "2026-05-01",
+    "hasta": "2026-05-31"
+  },
+  "cantidad": 162,
+  "asociados": [
+    {
+      "id": "AS-0001",
+      "cuit": "20-88270299-6",
+      "razon_social": "Fernández Marcelo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-02-23",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0002",
+      "cuit": "20-88156430-1",
+      "razon_social": "Pérez Marcelo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-05-27",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0003",
+      "cuit": "20-88827345-0",
+      "razon_social": "Toselli Marcelo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2019-09-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0004",
+      "cuit": "27-88855994-4",
+      "razon_social": "Paviotti Liliana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-09-27",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0005",
+      "cuit": "27-88332236-9",
+      "razon_social": "Fernández Graciela",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-02-06",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0006",
+      "cuit": "20-88074980-4",
+      "razon_social": "Ochoa Hugo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2004-11-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0007",
+      "cuit": "20-88385306-8",
+      "razon_social": "Bertone Fernando",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2008-05-19",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0008",
+      "cuit": "30-88666982-4",
+      "razon_social": "Lucero y Gómez Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1994-10-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0009",
+      "cuit": "30-88315040-2",
+      "razon_social": "Lucero Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2006-04-06",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0010",
+      "cuit": "30-88174031-8",
+      "razon_social": "Bertolino Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1995-04-20",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0011",
+      "cuit": "30-88788570-9",
+      "razon_social": "Martínez Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2009-08-19",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0012",
+      "cuit": "27-88234647-7",
+      "razon_social": "Lucero Norma",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2016-09-22",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0013",
+      "cuit": "20-88404570-4",
+      "razon_social": "Toselli Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1985-10-22",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0014",
+      "cuit": "20-88198454-8",
+      "razon_social": "Giménez Néstor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2010-08-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0015",
+      "cuit": "20-88358835-6",
+      "razon_social": "Torres Néstor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2006-07-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0016",
+      "cuit": "20-88208022-7",
+      "razon_social": "Gaido Diego",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2011-01-01",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0017",
+      "cuit": "20-88916909-6",
+      "razon_social": "Montenegro Jorge",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2004-04-11",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0018",
+      "cuit": "30-88065103-6",
+      "razon_social": "Agropecuaria Toselli Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2023-12-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0019",
+      "cuit": "20-88502490-5",
+      "razon_social": "Pérez Iván",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2006-04-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0020",
+      "cuit": "20-88234892-0",
+      "razon_social": "Gómez Rubén",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2013-07-26",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0021",
+      "cuit": "20-88810669-4",
+      "razon_social": "Castellano Alberto",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1992-01-12",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0022",
+      "cuit": "30-88523366-6",
+      "razon_social": "Castellano Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1992-07-22",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0023",
+      "cuit": "27-88207567-8",
+      "razon_social": "López Mónica",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2004-06-11",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0024",
+      "cuit": "27-88106694-2",
+      "razon_social": "Toselli Mónica",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2010-03-23",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0025",
+      "cuit": "27-88687840-6",
+      "razon_social": "Toselli Patricia",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2014-10-30",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0026",
+      "cuit": "27-88497834-9",
+      "razon_social": "Ferreyra Valeria",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2013-04-24",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0027",
+      "cuit": "20-88826350-1",
+      "razon_social": "Lucero Sergio",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2015-12-18",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0028",
+      "cuit": "20-88833006-3",
+      "razon_social": "Ferreyra Hugo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2000-10-10",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0029",
+      "cuit": "20-88844256-2",
+      "razon_social": "Rossi Rubén",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2007-08-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0030",
+      "cuit": "30-88633733-3",
+      "razon_social": "Giménez y Montenegro Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1996-09-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0031",
+      "cuit": "20-88571680-7",
+      "razon_social": "Gómez Ezequiel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2002-11-15",
+      "fecha_baja": "2024-10-07",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0032",
+      "cuit": "20-88280230-3",
+      "razon_social": "Peretti Marcelo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-06-18",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0033",
+      "cuit": "20-88339321-0",
+      "razon_social": "Cortés Alberto",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1991-12-26",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0034",
+      "cuit": "27-88506449-9",
+      "razon_social": "Lucero Romina",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1997-02-10",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0035",
+      "cuit": "20-88336368-0",
+      "razon_social": "Ochoa Andrés",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1995-11-22",
+      "fecha_baja": "2023-06-23",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0036",
+      "cuit": "20-88938505-8",
+      "razon_social": "Bertolino Alberto",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-11-26",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0037",
+      "cuit": "20-88269258-3",
+      "razon_social": "Peretti Pablo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1987-01-28",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0038",
+      "cuit": "20-88594647-0",
+      "razon_social": "Panero Andrés",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1993-12-17",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0039",
+      "cuit": "20-88920735-4",
+      "razon_social": "López Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1997-01-04",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0040",
+      "cuit": "27-88148748-4",
+      "razon_social": "Toselli Liliana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2000-09-01",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0041",
+      "cuit": "20-88269677-5",
+      "razon_social": "Castellano Martín",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1997-10-30",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0042",
+      "cuit": "30-88322330-2",
+      "razon_social": "Agropecuaria Sánchez Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1995-06-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0043",
+      "cuit": "20-88306723-2",
+      "razon_social": "Giraudo Ezequiel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2003-01-27",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0044",
+      "cuit": "30-88030644-4",
+      "razon_social": "Rinaldi y Toselli Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1997-11-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0045",
+      "cuit": "20-88674452-9",
+      "razon_social": "Núñez Rubén",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2020-01-20",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0046",
+      "cuit": "30-88911864-0",
+      "razon_social": "Gaido y Romero Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2009-09-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0047",
+      "cuit": "27-88167227-3",
+      "razon_social": "Torres Graciela",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2010-01-17",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0048",
+      "cuit": "20-88785234-1",
+      "razon_social": "Bonetto Alberto",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2003-07-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0049",
+      "cuit": "20-88610276-4",
+      "razon_social": "Ibáñez Rubén",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1996-12-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0050",
+      "cuit": "27-88126905-3",
+      "razon_social": "López Susana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-01-21",
+      "fecha_baja": "2025-04-29",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0051",
+      "cuit": "30-88902868-4",
+      "razon_social": "Rossi Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2003-11-01",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0052",
+      "cuit": "20-88111485-3",
+      "razon_social": "Núñez Gustavo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-09-15",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0053",
+      "cuit": "30-88742940-1",
+      "razon_social": "Torres Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1996-07-07",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0054",
+      "cuit": "27-88436519-3",
+      "razon_social": "Romero Liliana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2008-11-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0055",
+      "cuit": "20-88726154-8",
+      "razon_social": "Cravero Sergio",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1992-04-12",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0056",
+      "cuit": "20-88188462-4",
+      "razon_social": "Pérez Hugo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1987-09-30",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0057",
+      "cuit": "27-88993828-0",
+      "razon_social": "Fernández Romina",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1985-08-09",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0058",
+      "cuit": "20-88018731-8",
+      "razon_social": "Rossi Ricardo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-05-23",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0059",
+      "cuit": "20-88186997-8",
+      "razon_social": "Panero Jorge",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2012-02-09",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0060",
+      "cuit": "20-88646487-9",
+      "razon_social": "Giraudo Juan Carlos",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-03-20",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0061",
+      "cuit": "27-88948648-7",
+      "razon_social": "Panero Susana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-02-22",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0062",
+      "cuit": "27-88456643-1",
+      "razon_social": "Bianchi María Inés",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1998-06-23",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0063",
+      "cuit": "20-88562545-3",
+      "razon_social": "Allende Juan Carlos",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-11-24",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0064",
+      "cuit": "27-88458689-0",
+      "razon_social": "Paviotti Graciela",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2014-06-22",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0065",
+      "cuit": "20-88120065-2",
+      "razon_social": "Peretti Jorge",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1999-05-11",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0066",
+      "cuit": "27-88629211-8",
+      "razon_social": "Muñoz María Inés",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2011-09-27",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0067",
+      "cuit": "20-88333945-3",
+      "razon_social": "Cortés Martín",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2009-04-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0068",
+      "cuit": "20-88460691-9",
+      "razon_social": "Toselli Jorge",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2005-12-09",
+      "fecha_baja": "2026-04-20",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0069",
+      "cuit": "30-88742028-5",
+      "razon_social": "Muñoz Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2001-10-17",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0070",
+      "cuit": "20-88243225-5",
+      "razon_social": "López Sergio",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2023-12-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0071",
+      "cuit": "30-88177966-4",
+      "razon_social": "Agropecuaria Rossi Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2011-08-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0072",
+      "cuit": "20-88713212-8",
+      "razon_social": "Muñoz Pablo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2022-02-21",
+      "fecha_baja": "2024-01-17",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0073",
+      "cuit": "20-88334119-9",
+      "razon_social": "Giménez Oscar",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2016-10-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0074",
+      "cuit": "30-88199131-0",
+      "razon_social": "Panero Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-02-02",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0075",
+      "cuit": "20-88952210-1",
+      "razon_social": "Núñez Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-12-04",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0076",
+      "cuit": "20-88450602-7",
+      "razon_social": "Ochoa Héctor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-01-22",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0077",
+      "cuit": "30-88675613-1",
+      "razon_social": "Gaido Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-10-17",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0078",
+      "cuit": "30-88207887-2",
+      "razon_social": "Agropecuaria Allende Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1995-09-27",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0079",
+      "cuit": "30-88775256-3",
+      "razon_social": "Agropecuaria Allende Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1999-01-27",
+      "fecha_baja": "2024-10-27",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0080",
+      "cuit": "20-88414035-9",
+      "razon_social": "Rossi Fernando",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2023-03-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0081",
+      "cuit": "20-88702083-4",
+      "razon_social": "Cortés Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1988-04-30",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0082",
+      "cuit": "20-88209200-4",
+      "razon_social": "Giraudo Hugo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2006-07-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0083",
+      "cuit": "20-88623789-9",
+      "razon_social": "Panero Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2006-04-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0084",
+      "cuit": "20-88506195-9",
+      "razon_social": "Sánchez Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2019-11-06",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0085",
+      "cuit": "20-88671551-0",
+      "razon_social": "Torres Raúl",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2024-11-21",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0086",
+      "cuit": "20-88398449-9",
+      "razon_social": "Giraudo Jorge",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1988-01-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0087",
+      "cuit": "27-88082608-0",
+      "razon_social": "Gaido Analía",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2003-07-11",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0088",
+      "cuit": "20-88413218-6",
+      "razon_social": "Rinaldi Marcelo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-07-12",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0089",
+      "cuit": "30-88945085-8",
+      "razon_social": "López Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2024-05-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0090",
+      "cuit": "20-88768075-3",
+      "razon_social": "Paviotti Néstor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2013-11-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0091",
+      "cuit": "20-88201191-8",
+      "razon_social": "Rossi Germán",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2004-01-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0092",
+      "cuit": "20-88012246-1",
+      "razon_social": "Allende Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1992-08-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0093",
+      "cuit": "20-88610475-9",
+      "razon_social": "Rossi Oscar",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1995-06-24",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0094",
+      "cuit": "30-88988346-0",
+      "razon_social": "Bossio y Cortés Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1989-04-17",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0095",
+      "cuit": "20-88220870-3",
+      "razon_social": "Chiappero Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1988-11-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0096",
+      "cuit": "20-88879970-3",
+      "razon_social": "Bertone Pablo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2016-05-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0097",
+      "cuit": "20-88484197-7",
+      "razon_social": "Cravero Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1997-07-15",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0098",
+      "cuit": "20-88217995-9",
+      "razon_social": "Lucero Raúl",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-11-21",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0099",
+      "cuit": "27-88533662-6",
+      "razon_social": "Allende Silvia",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2012-03-31",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0100",
+      "cuit": "20-88540842-8",
+      "razon_social": "López Andrés",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2009-08-12",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0101",
+      "cuit": "20-88801189-8",
+      "razon_social": "Bossio Héctor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2000-08-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0102",
+      "cuit": "20-88243985-3",
+      "razon_social": "Pérez Oscar",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1988-11-19",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0103",
+      "cuit": "27-88807113-5",
+      "razon_social": "Torres Patricia",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2016-04-04",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0104",
+      "cuit": "20-88772849-7",
+      "razon_social": "Bertone Ricardo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1998-07-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0105",
+      "cuit": "30-88614064-5",
+      "razon_social": "López Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2020-06-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0106",
+      "cuit": "20-88694365-3",
+      "razon_social": "Pérez Martín",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-03-19",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0107",
+      "cuit": "20-88876917-0",
+      "razon_social": "Bustos Mario",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2009-02-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0108",
+      "cuit": "30-88078197-5",
+      "razon_social": "Castellano y Ochoa Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1993-05-01",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0109",
+      "cuit": "20-88524866-8",
+      "razon_social": "Romero Fernando",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1985-11-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0110",
+      "cuit": "20-88170290-9",
+      "razon_social": "Panero Germán",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2018-07-17",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0111",
+      "cuit": "30-88528156-3",
+      "razon_social": "Bossio Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-12-12",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0112",
+      "cuit": "20-88224586-2",
+      "razon_social": "Castellano Ricardo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2023-09-04",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0113",
+      "cuit": "20-88337892-0",
+      "razon_social": "Ferreyra Raúl",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2007-04-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0114",
+      "cuit": "20-88479635-1",
+      "razon_social": "Gómez Jorge",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2006-04-02",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0115",
+      "cuit": "20-88147755-7",
+      "razon_social": "Allende Pablo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1989-02-27",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0116",
+      "cuit": "27-88655806-1",
+      "razon_social": "Montenegro Susana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2005-05-16",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0117",
+      "cuit": "30-88905938-5",
+      "razon_social": "Chiappero Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2024-04-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0118",
+      "cuit": "20-88534337-7",
+      "razon_social": "Ochoa Raúl",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-07-31",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0119",
+      "cuit": "27-88051964-1",
+      "razon_social": "Paviotti Romina",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1990-04-15",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0120",
+      "cuit": "20-88904140-5",
+      "razon_social": "Bianchi Gustavo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-10-07",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0121",
+      "cuit": "27-88699896-7",
+      "razon_social": "Sánchez Mónica",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2005-07-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0122",
+      "cuit": "20-88763514-6",
+      "razon_social": "Ferreyra Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1989-04-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0123",
+      "cuit": "20-88759503-9",
+      "razon_social": "Cortés Iván",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1987-08-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0124",
+      "cuit": "20-88456967-3",
+      "razon_social": "Zanetti Ricardo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-03-26",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0125",
+      "cuit": "20-88472190-4",
+      "razon_social": "Giménez Fernando",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2001-04-28",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0126",
+      "cuit": "20-88398582-7",
+      "razon_social": "Chiappero Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1988-02-18",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0127",
+      "cuit": "30-88536340-3",
+      "razon_social": "Giraudo Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2015-10-06",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0128",
+      "cuit": "27-88827266-1",
+      "razon_social": "Martínez Carina",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2022-02-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0129",
+      "cuit": "20-88299002-9",
+      "razon_social": "Pérez Martín",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1999-05-14",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0130",
+      "cuit": "27-88514393-3",
+      "razon_social": "Gómez Susana",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2009-01-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0131",
+      "cuit": "20-88095452-1",
+      "razon_social": "Peretti Iván",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2022-06-02",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0132",
+      "cuit": "20-88331010-2",
+      "razon_social": "Pérez Héctor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-09-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0133",
+      "cuit": "20-88110586-2",
+      "razon_social": "Bossio Hugo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2002-09-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0134",
+      "cuit": "20-88847529-0",
+      "razon_social": "Ferreyra Oscar",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2021-10-19",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0135",
+      "cuit": "30-88615982-6",
+      "razon_social": "Chiappero Hnos. Demo S.H.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2010-09-21",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0136",
+      "cuit": "27-88155828-4",
+      "razon_social": "Gaido Silvia",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2015-03-30",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0137",
+      "cuit": "27-88112700-3",
+      "razon_social": "Rinaldi Romina",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2005-01-25",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0138",
+      "cuit": "20-88077930-4",
+      "razon_social": "Paviotti Alberto",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2005-02-13",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0139",
+      "cuit": "20-88858660-2",
+      "razon_social": "Lucero Fernando",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2001-05-10",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0140",
+      "cuit": "27-88582011-0",
+      "razon_social": "Zanetti Analía",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1998-09-19",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0141",
+      "cuit": "30-88458707-3",
+      "razon_social": "Agropecuaria Martínez Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2016-12-08",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0142",
+      "cuit": "20-88176085-2",
+      "razon_social": "Torres Ricardo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2016-04-11",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0143",
+      "cuit": "20-88117707-3",
+      "razon_social": "Giménez Diego",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2005-08-21",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0144",
+      "cuit": "20-88230604-7",
+      "razon_social": "Castellano Gustavo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1988-06-26",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0145",
+      "cuit": "27-88233915-2",
+      "razon_social": "Mansilla Valeria",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-12-24",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0146",
+      "cuit": "30-88314119-5",
+      "razon_social": "Agropecuaria Cortés Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2014-07-07",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0147",
+      "cuit": "27-88484814-3",
+      "razon_social": "Rinaldi Analía",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2013-11-01",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0148",
+      "cuit": "20-88197607-3",
+      "razon_social": "Giraudo Oscar",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1994-10-15",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0149",
+      "cuit": "27-88913952-3",
+      "razon_social": "Bossio Graciela",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2011-01-18",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0150",
+      "cuit": "30-88608120-7",
+      "razon_social": "Agropecuaria Núñez Demo S.A.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2017-11-29",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0151",
+      "cuit": "20-88857176-1",
+      "razon_social": "Bonetto Daniel",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2003-04-30",
+      "fecha_baja": "2023-05-21",
+      "estado": "BAJA"
+    },
+    {
+      "id": "AS-0152",
+      "cuit": "20-88086633-9",
+      "razon_social": "Peretti Ricardo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1986-08-02",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0153",
+      "cuit": "20-88836773-0",
+      "razon_social": "Bonetto Iván",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2003-01-15",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0154",
+      "cuit": "30-88243255-2",
+      "razon_social": "Castellano y Peretti Demo S.R.L.",
+      "tipo_persona": "JURIDICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2000-10-01",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0155",
+      "cuit": "20-88855633-9",
+      "razon_social": "Gaido Diego",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2024-08-23",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0156",
+      "cuit": "20-88024383-8",
+      "razon_social": "Ochoa Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1991-09-18",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0157",
+      "cuit": "20-88189582-0",
+      "razon_social": "López Pablo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "1991-02-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0158",
+      "cuit": "20-88124061-1",
+      "razon_social": "Giménez Pablo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Casilda",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2008-07-31",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0159",
+      "cuit": "20-88294945-2",
+      "razon_social": "Ferreyra Matías",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2004-12-23",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0160",
+      "cuit": "20-88203203-6",
+      "razon_social": "Cortés Juan Carlos",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2002-03-06",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0161",
+      "cuit": "20-88277057-6",
+      "razon_social": "Sánchez Gustavo",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Arteaga",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2026-05-05",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    },
+    {
+      "id": "AS-0162",
+      "cuit": "20-88962459-8",
+      "razon_social": "Ochoa Néstor",
+      "tipo_persona": "FISICA",
+      "domicilio": {
+        "localidad": "Cañada de Gómez",
+        "provincia": "Santa Fe"
+      },
+      "fecha_alta": "2026-05-12",
+      "fecha_baja": null,
+      "estado": "ACTIVO"
+    }
+  ]
+}

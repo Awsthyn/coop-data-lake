@@ -1,0 +1,127 @@
+# Liquidation price references per grain, currency and week. Used by AUD-04 (precio fuera de
+# rango): the band for a liquidation is referencia * (1 +/- AUD-04.banda_pct / 100), with
+# banda_pct in config/audit.yaml. The fictitious data generator also uses it to price
+# liquidations.
+#
+# ILUSTRATIVO. These are NOT the prices a cooperative in the south of Santa Fe or Córdoba paid:
+# they are the weekly mean of the Rosario board price (pizarra), rounded to 1,000 ARS/t. A real
+# liquidation price in the interior is usually below Rosario (freight, commissions), and the
+# team would replace this file with the reference it considers valid.
+#
+# Derived from ../granos-copilot/data/precios.csv (daily pizarra, same source as
+# `rangos_plausibles` below). Weeks run Monday to Sunday, so weekends and days without a
+# board use the reference of their week. Only ARS: the source history has no USD board.
+# Sorgo has no board in the source, so it has no reference.
+#
+# `rangos_plausibles` is copied unchanged from ../granos-copilot/config/rangos_precios.yaml:
+# a wide plausibility range (not official) to flag prices that are probably load errors.
+schema_version: 1
+ilustrativo: true
+referencias:
+  metodo: "promedio simple de la pizarra diaria de la semana (lunes a domingo), redondeado a 1.000 ARS/t"
+  unidad: "ARS/t"
+  fuente:
+    description: "Pizarra Cámara Arbitral de Rosario, ruedas del 2026-03-30 al 2026-05-29, ARS/t"
+    url: "https://granosar.lfcaucino.workers.dev/api/v1/pizarra/historico?dias=365"
+    publisher: "granos.ar (fuente declarada: Consiagro / CAC Rosario)"
+    retrieved_on: 2026-12-05
+    note: "Tomado de granos-copilot/data/precios.csv; `ruedas` = cantidad de ruedas promediadas en la semana."
+  bandas:
+    - {grano: soja, moneda: ARS, desde: 2026-03-30, hasta: 2026-04-05, referencia: 440000, ruedas: 3}
+    - {grano: soja, moneda: ARS, desde: 2026-04-06, hasta: 2026-04-12, referencia: 437000, ruedas: 5}
+    - {grano: soja, moneda: ARS, desde: 2026-04-13, hasta: 2026-04-19, referencia: 430000, ruedas: 5}
+    - {grano: soja, moneda: ARS, desde: 2026-04-20, hasta: 2026-04-26, referencia: 430000, ruedas: 5}
+    - {grano: soja, moneda: ARS, desde: 2026-04-27, hasta: 2026-05-03, referencia: 428000, ruedas: 4}
+    - {grano: soja, moneda: ARS, desde: 2026-05-04, hasta: 2026-05-10, referencia: 438000, ruedas: 5}
+    - {grano: soja, moneda: ARS, desde: 2026-05-11, hasta: 2026-05-17, referencia: 457000, ruedas: 5}
+    - {grano: soja, moneda: ARS, desde: 2026-05-18, hasta: 2026-05-24, referencia: 463000, ruedas: 5}
+    - {grano: soja, moneda: ARS, desde: 2026-05-25, hasta: 2026-05-31, referencia: 464000, ruedas: 4}
+    - {grano: maiz, moneda: ARS, desde: 2026-03-30, hasta: 2026-04-05, referencia: 242000, ruedas: 3}
+    - {grano: maiz, moneda: ARS, desde: 2026-04-06, hasta: 2026-04-12, referencia: 253000, ruedas: 5}
+    - {grano: maiz, moneda: ARS, desde: 2026-04-13, hasta: 2026-04-19, referencia: 252000, ruedas: 5}
+    - {grano: maiz, moneda: ARS, desde: 2026-04-20, hasta: 2026-04-26, referencia: 260000, ruedas: 5}
+    - {grano: maiz, moneda: ARS, desde: 2026-04-27, hasta: 2026-05-03, referencia: 264000, ruedas: 4}
+    - {grano: maiz, moneda: ARS, desde: 2026-05-04, hasta: 2026-05-10, referencia: 263000, ruedas: 5}
+    - {grano: maiz, moneda: ARS, desde: 2026-05-11, hasta: 2026-05-17, referencia: 258000, ruedas: 5}
+    - {grano: maiz, moneda: ARS, desde: 2026-05-18, hasta: 2026-05-24, referencia: 256000, ruedas: 5}
+    - {grano: maiz, moneda: ARS, desde: 2026-05-25, hasta: 2026-05-31, referencia: 255000, ruedas: 4}
+    - {grano: trigo, moneda: ARS, desde: 2026-03-30, hasta: 2026-04-05, referencia: 256000, ruedas: 3}
+    - {grano: trigo, moneda: ARS, desde: 2026-04-06, hasta: 2026-04-12, referencia: 258000, ruedas: 5}
+    - {grano: trigo, moneda: ARS, desde: 2026-04-13, hasta: 2026-04-19, referencia: 261000, ruedas: 5}
+    - {grano: trigo, moneda: ARS, desde: 2026-04-20, hasta: 2026-04-26, referencia: 274000, ruedas: 5}
+    - {grano: trigo, moneda: ARS, desde: 2026-04-27, hasta: 2026-05-03, referencia: 283000, ruedas: 4}
+    - {grano: trigo, moneda: ARS, desde: 2026-05-04, hasta: 2026-05-10, referencia: 290000, ruedas: 5}
+    - {grano: trigo, moneda: ARS, desde: 2026-05-11, hasta: 2026-05-17, referencia: 298000, ruedas: 5}
+    - {grano: trigo, moneda: ARS, desde: 2026-05-18, hasta: 2026-05-24, referencia: 297000, ruedas: 5}
+    - {grano: trigo, moneda: ARS, desde: 2026-05-25, hasta: 2026-05-31, referencia: 299000, ruedas: 4}
+    - {grano: girasol, moneda: ARS, desde: 2026-03-30, hasta: 2026-04-05, referencia: 542000, ruedas: 3}
+    - {grano: girasol, moneda: ARS, desde: 2026-04-06, hasta: 2026-04-12, referencia: 542000, ruedas: 5}
+    - {grano: girasol, moneda: ARS, desde: 2026-04-13, hasta: 2026-04-19, referencia: 534000, ruedas: 5}
+    - {grano: girasol, moneda: ARS, desde: 2026-04-20, hasta: 2026-04-26, referencia: 558000, ruedas: 5}
+    - {grano: girasol, moneda: ARS, desde: 2026-04-27, hasta: 2026-05-03, referencia: 579000, ruedas: 4}
+    - {grano: girasol, moneda: ARS, desde: 2026-05-04, hasta: 2026-05-10, referencia: 582000, ruedas: 5}
+    - {grano: girasol, moneda: ARS, desde: 2026-05-11, hasta: 2026-05-17, referencia: 576000, ruedas: 5}
+    - {grano: girasol, moneda: ARS, desde: 2026-05-18, hasta: 2026-05-24, referencia: 581000, ruedas: 5}
+    - {grano: girasol, moneda: ARS, desde: 2026-05-25, hasta: 2026-05-31, referencia: 589000, ruedas: 4}
+rangos_plausibles:
+  method: "min = 0.5 x mínimo observado; max = 2.0 x máximo observado (criterio operativo, no oficial)"
+  sources:
+    ars:
+      description: "Pizarra Cámara Arbitral de Rosario, histórico de 365 ruedas (2025-06-05 a 2026-12-03), ARS/t"
+      url: "https://granosar.lfcaucino.workers.dev/api/v1/pizarra/historico?dias=365"
+      publisher: "granos.ar (fuente declarada: Consiagro / CAC Rosario)"
+      retrieved_on: 2026-12-05
+      note: >-
+        Excluded from the observed minimum: maíz 2025-11-18 = 257.3 ARS/t, an evident source
+        error (250,800 the day before, 258,500 the day after). The check flagged it and it is now
+        excluded from the loads (config/precios_excluidos.yaml, ADR-008).
+    usd:
+      description: >-
+        Pizarra Rosario en USD/t del 2026-12-03 (granos.ar, tipo de cambio BNA divisas 1612) y
+        precios de ajuste de futuros Rosario en USD/t de la rueda 2026-12-04 (todas las posiciones
+        con ajuste publicado). Girasol: solo pizarra (no hay futuro de girasol en Rosario).
+      url: "https://granosar.lfcaucino.workers.dev/api/v1/pizarra ; https://api.remarkets.primary.com.ar/rest/marketdata/get"
+      publisher: "granos.ar; A3 Mercados (vía API reMarkets)"
+      retrieved_on: 2026-12-05
+  ranges:
+    # observed: [lowest, highest] used to derive min/max
+    - grano: soja
+      moneda: ARS
+      observed: [315000, 580000]
+      min: 157000
+      max: 1160000
+    - grano: maiz
+      moneda: ARS
+      observed: [198000, 299000]
+      min: 99000
+      max: 598000
+    - grano: trigo
+      moneda: ARS
+      observed: [226700, 357714]
+      min: 113000
+      max: 716000
+    - grano: girasol
+      moneda: ARS
+      observed: [379000, 812490]
+      min: 189000
+      max: 1625000
+    - grano: soja
+      moneda: USD
+      observed: [344.0, 366.0]
+      min: 170
+      max: 740
+    - grano: maiz
+      moneda: USD
+      observed: [178.66, 198.8]
+      min: 80
+      max: 400
+    - grano: trigo
+      moneda: USD
+      observed: [197.64, 230.7]
+      min: 90
+      max: 470
+    - grano: girasol
+      moneda: USD
+      observed: [444.17, 444.17]
+      min: 220
+      max: 890

@@ -4,7 +4,14 @@
 
 Lago de datos de auditoría para una federación de cooperativas agropecuarias: recibe los datos que mandan cooperativas con sistemas distintos, los guarda tal cual llegaron, los normaliza a un formato común, valida su calidad y corre pruebas de auditoría que generan hallazgos con evidencia hasta el archivo y la fila de origen.
 
-Estado: en diseño. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md) y [docs/DECISIONS.md](docs/DECISIONS.md).
+Estado: en construcción. Ya están la CLI y el generador de datos ficticios. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
+
+```bash
+uv sync
+uv run lake --help
+uv run lake generate --seed 42 --force   # regenera data/landing y data/answer_key.csv
+uv run pytest
+```
 
 ## Summary (English)
 

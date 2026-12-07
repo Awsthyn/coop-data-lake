@@ -1,0 +1,84 @@
+{
+  "cooperativa": "COOP-C",
+  "sistema": "ERP Demo v4.2",
+  "exportado_el": "2026-04-30T23:30:00-03:00",
+  "periodo": {
+    "desde": "2026-04-01",
+    "hasta": "2026-04-30"
+  },
+  "cantidad": 12,
+  "stock": [
+    {
+      "planta": "PL-01",
+      "producto": "GR-01",
+      "fecha_cierre": "2026-03-31",
+      "existencia_kg": 305800
+    },
+    {
+      "planta": "PL-01",
+      "producto": "GR-02",
+      "fecha_cierre": "2026-03-31",
+      "existencia_kg": 1076430
+    },
+    {
+      "planta": "PL-01",
+      "producto": "GR-03",
+      "fecha_cierre": "2026-03-31",
+      "existencia_kg": 3694950
+    },
+    {
+      "planta": "PL-02",
+      "producto": "GR-01",
+      "fecha_cierre": "2026-03-31",
+      "existencia_kg": 1319120
+    },
+    {
+      "planta": "PL-02",
+      "producto": "GR-02",
+      "fecha_cierre": "2026-03-31",
+      "existencia_kg": 1456060
+    },
+    {
+      "planta": "PL-02",
+      "producto": "GR-03",
+      "fecha_cierre": "2026-03-31",
+      "existencia_kg": 3552550
+    },
+    {
+      "planta": "PL-01",
+      "producto": "GR-01",
+      "fecha_cierre": "2026-04-30",
+      "existencia_kg": 4654550
+    },
+    {
+      "planta": "PL-01",
+      "producto": "GR-02",
+      "fecha_cierre": "2026-04-30",
+      "existencia_kg": 1876261
+    },
+    {
+      "planta": "PL-01",
+      "producto": "GR-03",
+      "fecha_cierre": "2026-04-30",
+      "existencia_kg": 2389590
+    },
+    {
+      "planta": "PL-02",
+      "producto": "GR-01",
+      "fecha_cierre": "2026-04-30",
+      "existencia_kg": 3682887
+    },
+    {
+      "planta": "PL-02",
+      "producto": "GR-02",
+      "fecha_cierre": "2026-04-30",
+      "existencia_kg": 2077859
+    },
+    {
+      "planta": "PL-02",
+      "producto": "GR-03",
+      "fecha_cierre": "2026-04-30",
+      "existencia_kg": 2193750
+    }
+  ]
+}

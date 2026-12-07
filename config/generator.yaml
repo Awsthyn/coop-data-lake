@@ -1,0 +1,96 @@
+# Parameters of the fictitious data generator (`lake generate`).
+# Everything here is a "supuesto del escenario": plausible values for the south of Santa Fe and
+# Córdoba during the coarse-grain harvest (cosecha gruesa), chosen for the demo and NOT taken
+# from a statistical source. Moisture shrink comes from config/reference/mermas_humedad.yaml and
+# liquidation prices from config/reference/rangos_precios.yaml; they are not repeated here.
+schema_version: 1
+fuente: "supuesto del escenario"
+periodos: ["2026-04", "2026-05"]
+campania: "2025/26"
+# CUIT for fictitious people and companies use document numbers in this range, which is not
+# assigned today (docs/DECISIONS.md, ADR-005).
+rango_documento: [88000000, 88999999]
+
+cooperativas:
+  COOP-A:
+    nombre: "Cooperativa Agropecuaria Laguna Seca Demo"
+    asociados: 150
+    recepciones_por_mes: 1500
+    ventas_insumos_por_mes: 220
+    plantas: ["01", "02"]
+    localidades: ["Venado Tuerto", "Firmat", "Chañar Ladeado"]
+  COOP-B:
+    nombre: "Cooperativa Agrícola Los Aromos Demo"
+    asociados: 140
+    recepciones_por_mes: 1400
+    ventas_insumos_por_mes: 180
+    plantas: ["Casco", "Ruta"]
+    localidades: ["Marcos Juárez", "Corral de Bustos", "Arias"]
+  COOP-C:
+    nombre: "Cooperativa Agropecuaria Santa Clara Demo"
+    asociados: 160
+    recepciones_por_mes: 1600
+    ventas_insumos_por_mes: 240
+    plantas: ["PL-01", "PL-02"]
+    localidades: ["Casilda", "Cañada de Gómez", "Arteaga"]
+  COOP-D:
+    nombre: "Cooperativa Agrícola Ganadera El Ombú Demo"
+    asociados: 120
+    recepciones_por_mes: 1200
+    ventas_insumos_por_mes: 150
+    plantas: ["Planta Norte", "Planta Sur"]
+    localidades: ["Rufino", "Laboulaye", "Villa Cañás"]
+
+camion:
+  carga_kg: [25000, 32000]      # net load per truck (gross - tare)
+  tara_kg: [14000, 17500]       # truck + trailer tare
+
+# Share of receptions per grain and month. Coarse harvest: soybean peaks in April-May and early
+# maize keeps coming in. Wheat (fine harvest) only appears as opening stock and dispatches.
+mezcla_recepciones:
+  "2026-04": {soja: 0.70, maiz: 0.30}
+  "2026-05": {soja: 0.60, maiz: 0.40}
+
+# Moisture at receipt (%), normal distribution clipped to [min, max] and rounded to 0.1.
+humedad:
+  soja: {media: 13.4, desvio: 0.9, min: 10.5, max: 17.5}
+  maiz: {media: 15.6, desvio: 1.6, min: 12.5, max: 21.0}
+
+# Relative daily volume by weekday (Monday = 0).
+peso_dia_semana: [1.0, 1.0, 1.0, 1.0, 1.0, 0.7, 0.3]
+
+# Opening stock (close of the month before the first period), kg per plant and grain.
+stock_inicial_kg:
+  soja: [300000, 1500000]
+  maiz: [800000, 2500000]
+  trigo: [2000000, 5000000]
+
+# Share of available stock dispatched in a month, per grain.
+despacho_fraccion:
+  soja: [0.55, 0.85]
+  maiz: [0.55, 0.85]
+  trigo: [0.30, 0.60]
+destinos:
+  soja: ["Terminal Puerto Demo Norte", "Terminal Puerto Demo Sur", "Fábrica Aceitera Demo"]
+  maiz: ["Terminal Puerto Demo Norte", "Terminal Puerto Demo Sur"]
+  trigo: ["Terminal Puerto Demo Sur", "Molino Harinero Demo"]
+
+# Unrecorded storage loss at close, as a share of theoretical stock (kept below AUD-08 tolerance).
+perdida_almacenamiento: [0.0, 0.003]
+
+# Liquidations: probability that a member liquidates a grain in a month, share of the pending
+# balance liquidated, and discount of the paid price against the weekly reference.
+liquidacion:
+  probabilidad: 0.5
+  fraccion_saldo: [0.3, 0.9]
+  descuento_precio: [0.01, 0.05]
+
+# Inputs sold to members. Unit prices are ILUSTRATIVOS (ARS per unit, 2026).
+insumos:
+  - {codigo: "IN-001", descripcion: "Urea granulada", unidad: "kg", precio: 900, cantidad: [1000, 20000]}
+  - {codigo: "IN-002", descripcion: "Fosfato monoamónico", unidad: "kg", precio: 1100, cantidad: [1000, 15000]}
+  - {codigo: "IN-003", descripcion: "Glifosato 66,2 %", unidad: "l", precio: 6500, cantidad: [100, 2000]}
+  - {codigo: "IN-004", descripcion: "Atrazina 90 %", unidad: "kg", precio: 9000, cantidad: [50, 800]}
+  - {codigo: "IN-005", descripcion: "Gasoil grado 2", unidad: "l", precio: 1500, cantidad: [500, 10000]}
+  - {codigo: "IN-006", descripcion: "Semilla de trigo", unidad: "kg", precio: 700, cantidad: [2000, 20000]}
+  - {codigo: "IN-007", descripcion: "Bolsa para silo 9 pies x 60 m", unidad: "u", precio: 450000, cantidad: [1, 20]}

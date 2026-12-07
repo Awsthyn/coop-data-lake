@@ -1,0 +1,46 @@
+id,cooperativa,periodo,archivo,hoja,fila_origen,entidad,tipo,codigo,detalle
+E001,COOP-A,2026-04,COOP-A/2026-04/ASOC_202604.csv,,141,asociados,auditoria,AUD-06,CUIT 20-88168099-2 del asociado 1140 con dígito verificador inválido (corresponde 9)
+E002,COOP-A,2026-04,COOP-A/2026-04/FACT_INS_202604.csv,,132,ventas_insumos,auditoria,AUD-07,"Salto de numeración en A 0001: falta 00010847, 00010848"
+E003,COOP-A,2026-04,COOP-A/2026-04/RECEP_202604.csv,,5,recepciones,calidad,fila_duplicada,Fila idéntica a la anterior
+E004,COOP-A,2026-04,COOP-A/2026-04/RECEP_202604.csv,,52,recepciones,auditoria,AUD-03,"Humedad 15,2 %: corresponde merma 2,22 % (568 kg) y se registró 3,72 % (951 kg)"
+E005,COOP-A,2026-04,COOP-A/2026-04/RECEP_202604.csv,,101,recepciones,calidad,kg_negativo,Kilos brutos negativos (-43920)
+E006,COOP-A,2026-04,COOP-A/2026-04/RECEP_202604.csv,,1522,recepciones,auditoria,AUD-01,CTG 10100086853 registrado dos veces: recepciones del 28/04/2026 y del 30/04/2026
+E007,COOP-A,2026-04,COOP-A/2026-04/RECEP_202604.csv,,1523,recepciones,calidad,fecha_invalida,La fecha 31/04/2026 no existe
+E008,COOP-A,2026-05,COOP-A/2026-05/LIQ_202605.csv,,27,liquidaciones,auditoria,AUD-04,Precio $ 312.300/t para maíz el 22/05/2026; referencia de la semana $ 256.000/t (banda ±10 %)
+E009,COOP-A,2026-05,COOP-A/2026-05/LIQ_202605.csv,,124,liquidaciones,auditoria,AUD-02,"Asociado 1031, maíz 2025/26: liquidados 159.191 kg contra 135.551 kg netos recibidos (exceso 23.640 kg)"
+E010,COOP-A,2026-05,COOP-A/2026-05/RECEP_202605.csv,,104,recepciones,calidad,grano_desconocido,Grano 'colza' no está en el catálogo de granos
+E011,COOP-A,2026-05,COOP-A/2026-05/RECEP_202605.csv,,251,recepciones,auditoria,AUD-05,"Recepción del 06/05/2026 del asociado 1121, dado de baja el 20/04/2026"
+E012,COOP-A,2026-05,COOP-A/2026-05/RECEP_202605.csv,,413,recepciones,calidad,campo_obligatorio_vacio,Falta el CTG
+E013,COOP-A,2026-05,COOP-A/2026-05/STOCK_202605.csv,,2,stock_declarado,auditoria,AUD-08,"Planta 01, soja: stock declarado 7.242.240 kg contra teórico 7.466.231 kg (diferencia -223.991 kg, -3,0 %)"
+E014,COOP-B,2026-04,COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx,Insumos,74,ventas_insumos,calidad,fila_duplicada,Fila idéntica a la anterior
+E015,COOP-B,2026-04,COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx,Insumos,177,ventas_insumos,auditoria,AUD-05,"Venta del 30/04/2026 al asociado 125, dado de baja el 13/12/2022"
+E016,COOP-B,2026-04,COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx,Liquidaciones,79,liquidaciones,auditoria,AUD-04,Precio $ 333.800/t para soja el 28/04/2026; referencia de la semana $ 428.000/t (banda ±10 %)
+E017,COOP-B,2026-04,COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx,Liquidaciones,115,liquidaciones,auditoria,AUD-02,"Asociado 166, soja 2025/26: liquidados 287.213 kg contra 252.993 kg netos recibidos (exceso 34.220 kg)"
+E018,COOP-B,2026-04,COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx,Recepciones,115,recepciones,calidad,kg_negativo,Kilos brutos negativos (-46980)
+E019,COOP-B,2026-04,COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx,Recepciones,1449,recepciones,calidad,fecha_invalida,La fecha 31/04/2026 no existe
+E020,COOP-B,2026-05,COOP-B/2026-05/Planilla Mayo 2026.xlsx,Insumos,73,ventas_insumos,auditoria,AUD-07,Salto de numeración en A 0002: falta 00019115
+E021,COOP-B,2026-05,COOP-B/2026-05/Planilla Mayo 2026.xlsx,Insumos,168,ventas_insumos,auditoria,AUD-06,CUIT 30-88489270-9 con dígito verificador inválido (corresponde 4)
+E022,COOP-B,2026-05,COOP-B/2026-05/Planilla Mayo 2026.xlsx,Padrón,146,asociados,calidad,cuit_formato_invalido,CUIT 2088685016 tiene 10 dígitos
+E023,COOP-B,2026-05,COOP-B/2026-05/Planilla Mayo 2026.xlsx,Recepciones,656,recepciones,calidad,grano_desconocido,Grano 'colza' no está en el catálogo de granos
+E024,COOP-B,2026-05,COOP-B/2026-05/Planilla Mayo 2026.xlsx,Recepciones,776,recepciones,calidad,campo_obligatorio_vacio,Falta el asociado
+E025,COOP-B,2026-05,COOP-B/2026-05/Planilla Mayo 2026.xlsx,Recepciones,1207,recepciones,auditoria,AUD-03,"Humedad 13,7 %: corresponde merma 0,00 % (0 kg) y se registró 2,00 % (550 kg)"
+E026,COOP-C,2026-04,COOP-C/2026-04/liquidaciones.json,liquidaciones,136,liquidaciones,auditoria,AUD-02,"Asociado AS-0100, maíz 2025/26: liquidados 236.031 kg contra 214.841 kg netos recibidos (exceso 21.190 kg)"
+E027,COOP-C,2026-04,COOP-C/2026-04/recepciones.json,recepciones,1312,recepciones,calidad,campo_obligatorio_vacio,Falta el CTG
+E028,COOP-C,2026-04,COOP-C/2026-04/recepciones.json,recepciones,1548,recepciones,calidad,fecha_invalida,La fecha 31/04/2026 no existe
+E029,COOP-C,2026-04,COOP-C/2026-04/stock.json,stock,7,stock_declarado,auditoria,AUD-08,"Planta PL-01, soja: stock declarado 4.654.550 kg contra teórico 4.798.501 kg (diferencia -143.951 kg, -3,0 %)"
+E030,COOP-C,2026-04,COOP-C/2026-04/ventas_insumos.json,ventas,183,ventas_insumos,auditoria,AUD-07,Número A 0001-00002927 usado en dos comprobantes distintos
+E031,COOP-C,2026-05,COOP-C/2026-05/asociados.json,asociados,162,asociados,auditoria,AUD-06,CUIT 20-88962459-8 del asociado AS-0162 con dígito verificador inválido (corresponde 1)
+E032,COOP-C,2026-05,COOP-C/2026-05/liquidaciones.json,liquidaciones,52,liquidaciones,auditoria,AUD-04,Precio $ 312.300/t para maíz el 24/05/2026; referencia de la semana $ 256.000/t (banda ±10 %)
+E033,COOP-C,2026-05,COOP-C/2026-05/recepciones.json,recepciones,56,recepciones,calidad,fila_duplicada,Fila idéntica a la anterior
+E034,COOP-C,2026-05,COOP-C/2026-05/recepciones.json,recepciones,107,recepciones,auditoria,AUD-01,CTG 10100309413 registrado dos veces: recepciones del 06/04/2026 y del 03/05/2026
+E035,COOP-C,2026-05,COOP-C/2026-05/recepciones.json,recepciones,469,recepciones,calidad,kg_negativo,Kilos brutos negativos (-43330)
+E036,COOP-C,2026-05,COOP-C/2026-05/recepciones.json,recepciones,694,recepciones,auditoria,AUD-03,"Humedad 18,9 %: corresponde merma 6,49 % (1.667 kg) y se registró 5,29 % (1.359 kg)"
+E037,COOP-C,2026-05,COOP-C/2026-05/recepciones.json,recepciones,1158,recepciones,auditoria,AUD-05,"Recepción del 21/05/2026 del asociado AS-0901, que no está en el padrón"
+E038,COOP-C,2026-05,COOP-C/2026-05/recepciones.json,recepciones,1245,recepciones,calidad,grano_desconocido,Grano 'colza' no está en el catálogo de granos
+E039,COOP-D,2026-04,COOP-D/2026-04/ingresos_cereal_2026-04.csv,,92,recepciones,calidad,fila_duplicada,Fila idéntica a la anterior
+E040,COOP-D,2026-04,COOP-D/2026-04/ingresos_cereal_2026-04.csv,,433,recepciones,auditoria,AUD-01,CTG 10100428557 registrado dos veces: recepciones del 09/04/2026 y del 10/04/2026
+E041,COOP-D,2026-04,COOP-D/2026-04/ingresos_cereal_2026-04.csv,,1172,recepciones,calidad,fecha_invalida,La fecha 31/04/2026 no existe
+E042,COOP-D,2026-05,COOP-D/2026-05/existencias_2026-05.csv,,5,stock_declarado,auditoria,AUD-08,"Planta Sur, soja: stock declarado 7.856.330 kg contra teórico 7.702.288 kg (diferencia 154.042 kg, 2,0 %)"
+E043,COOP-D,2026-05,COOP-D/2026-05/ingresos_cereal_2026-05.csv,,40,recepciones,calidad,campo_obligatorio_vacio,Falta el CTG
+E044,COOP-D,2026-05,COOP-D/2026-05/ingresos_cereal_2026-05.csv,,203,recepciones,calidad,kg_negativo,Kilos brutos negativos (-44310)
+E045,COOP-D,2026-05,COOP-D/2026-05/ingresos_cereal_2026-05.csv,,1030,recepciones,calidad,grano_desconocido,Grano 'colza' no está en el catálogo de granos
