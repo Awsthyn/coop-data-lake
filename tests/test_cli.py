@@ -9,6 +9,7 @@ from lake.cli import app
 
 runner = CliRunner()
 COMMANDS = ["generate", "ingest", "build", "check", "audit", "map-suggest", "map-approve"]
+IMPLEMENTED = {"generate", "ingest"}  # D2: ingest is no longer a placeholder
 
 
 def test_help_lists_every_subcommand() -> None:
@@ -19,7 +20,7 @@ def test_help_lists_every_subcommand() -> None:
         assert command in result.output
 
 
-@pytest.mark.parametrize("command", COMMANDS[1:])
+@pytest.mark.parametrize("command", [c for c in COMMANDS if c not in IMPLEMENTED])
 def test_unfinished_commands_fail_loudly(command: str) -> None:
     """Protects against silent no-ops; rejects a placeholder that exits 0."""
     result = runner.invoke(app, [command])

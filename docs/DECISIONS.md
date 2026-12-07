@@ -149,3 +149,36 @@ En las empresas (prefijo 30), los ocho dígitos son un número de secuencia y no
 **Trade-off.** Una celda combinada de Excel o un ítem anidado en JSON se identifican por la fila o el registro que los contiene, no por la celda o el ítem.
 
 **Cuándo revisarla.** Si aparece un formato donde "fila" no tiene un significado natural (por ejemplo, XML o PDF).
+
+## ADR-007 · Representación de bronze, lotes y reemplazos
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-07
+
+**Contexto.** Bronze tiene que guardar lo que llegó sin interpretarlo, pero en un formato que DuckDB pueda leer. Las tres fuentes no se parecen: COOP-A tiene encabezados propios, COOP-B tiene títulos, celdas combinadas y filas de totales antes y después de los datos, y COOP-C tiene registros anidados. Además, hay que decidir qué es un lote y cuándo una versión nueva reemplaza a la anterior.
+
+**Opciones.**
+1. Limpiar en bronze: detectar el encabezado del Excel, aplanar el JSON y tipar las columnas.
+2. Guardar crudo y dejar toda interpretación para silver.
+
+**Decisión.** Opción 2.
+
+| Formato | Qué guarda bronze |
+|---|---|
+| CSV | El encabezado del propio archivo; cada valor como el texto que era. Se detectan codificación (UTF-8 con o sin BOM, si no Latin-1) y separador, y quedan registrados en el lote |
+| Excel | Todas las filas no vacías de cada hoja, títulos y totales incluidos, con columnas nombradas por su letra (`A`, `B`, …). Encontrar el encabezado es trabajo de silver |
+| JSON | Cada registro del arreglo tal cual: los objetos anidados quedan como columnas `struct`, con hojas de texto |
+
+- Todas las columnas de datos son texto; además, cada fila lleva `_batch_id`, `_source_file`, `_source_row` (ADR-006) e `_ingested_at`.
+- **Un lote es una entidad de un archivo.** Un Excel con seis hojas da seis lotes con el mismo hash.
+- **Duplicado:** un archivo cuyo hash ya tiene la cooperativa se registra en `duplicados_omitidos` y no se lee. El mismo archivo en la misma ruta cuenta como "ya ingestado" y no deja rastro nuevo.
+- **Reemplazo:** un lote nuevo con la misma cooperativa, entidad y período declarado reemplaza al anterior, que queda en bronze con estado `reemplazado`. El nuevo apunta al anterior con `reemplaza_a`, y gana el último recibido. Sin contrato (entidad `sin_clasificar`), la clave suma el nombre del archivo y la hoja.
+- **Período declarado:** sale del contrato (grupo del nombre de archivo o campo del JSON). Si no, del nombre del archivo y, en último caso, de la carpeta. El catálogo de productos no tiene período.
+- **Vistas:**
+  - `bronze_<entidad>_<coop>` muestra las columnas crudas de una cooperativa.
+  - `bronze_<entidad>` une todas las cooperativas con el linaje y la fila empaquetada como JSON (`fila`).
+  - No hay una sola vista ancha porque DuckDB compara nombres de columna sin mayúsculas, y el mismo nombre puede ser texto en una fuente y `struct` en otra (`DESTINO` en COOP-A, `destino` en COOP-C).
+
+**Trade-off.** Bronze no se puede consultar "por columna de negocio" hasta silver. A cambio, nunca pierde un título, una fila de totales ni un valor mal escrito que después sirva como evidencia.
+
+**Cuándo revisarla.** Si el volumen hace que guardar filas de título y totales pese, o si una fuente necesita reemplazos parciales (por ejemplo, una sola hoja corregida).

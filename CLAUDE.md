@@ -52,7 +52,7 @@ Toda fila de bronze en adelante lleva `_batch_id`, `_source_file` y `_source_row
 
 ```text
 src/lake/
-  ingest/      # landing -> bronze: batch registration, hashing, raw reads
+  ingest/      # landing -> bronze: batch registration, hashing, raw reads (readers.py), catalog.py
   contracts/   # Pydantic models for ingestion contracts + YAML loading
   transform/   # bronze -> silver: generic engine that applies a contract
   quality/     # validations, quarantine, quality scores
@@ -61,6 +61,8 @@ src/lake/
   generator/   # `lake generate`: fictitious cooperatives, planted errors (plan.py), answer key
   config.py    # Pydantic loaders for config/ (fail with a clear message if a source is missing)
   cuit.py      # CUIT check digit
+  arrow.py     # typed pyarrow wrappers; the only file with relaxed pyright rules
+  paths.py     # LakePaths: landing, bronze and the catalog (data/lake.duckdb)
   cli.py       # Typer app exposed as `lake`
 sql/
   silver/      # one model per file
@@ -70,7 +72,7 @@ config/
   reference/   # domain values with source: mermas_humedad.yaml, rangos_precios.yaml, granos.yaml
   audit.yaml   # tolerance and severity per audit test
   generator.yaml  # scenario parameters of the generator (supuestos del escenario)
-  contracts/   # one ingestion contract per cooperative (later phase)
+  contracts/   # one ingestion contract per cooperative; only `estado: aprobado` is applied
 data/
   landing/     # committed (fictitious data, regenerate with `lake generate --seed 42 --force`)
   answer_key.csv  # planted errors; ONLY tests and evals read it, never the pipeline
@@ -84,6 +86,7 @@ docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md
 
 - `data/landing/**` is marked `-text` in `.gitattributes`: its bytes (CRLF, Latin-1, BOM) are part of the scenario and must not be normalized.
 - Source rows follow ADR-006: CSV physical line (header = 1), Excel row number, JSON 1-based array position.
+- Bronze (ADR-007): everything as text, nothing renamed; Excel keeps every non-empty row with columns named by letter; JSON keeps structs. A batch is one entity of one file. Catalog tables `batches` and `duplicados_omitidos` and the `bronze_<entidad>` views live in `data/lake.duckdb` (not committed).
 - Never edit files in `data/landing` by hand: change the generator and regenerate. A test checks that the committed data matches seed 42.
 
 ## Stack

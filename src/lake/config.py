@@ -35,7 +35,7 @@ class ConfigError(RuntimeError):
     """A config file is missing, unreadable, or lacks a required field or source."""
 
 
-class _Strict(BaseModel):
+class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
@@ -61,25 +61,25 @@ def normalize_text(value: str) -> str:
 # --- reference/mermas_humedad.yaml ---------------------------------------------------------
 
 
-class NormSource(_Strict):
+class NormSource(StrictModel):
     publisher: NonEmpty
     url: NonEmpty
     retrieved_on: date
     file: NonEmpty
 
 
-class ReceiptTolerance(_Strict):
+class ReceiptTolerance(StrictModel):
     moisture_pct: float = Field(gt=0, lt=100)
     page: Page
     section: NonEmpty
 
 
-class HandlingShrink(_Strict):
+class HandlingShrink(StrictModel):
     pct: float = Field(ge=0, lt=100)
     page: Page
 
 
-class DryingShrinkTable(_Strict):
+class DryingShrinkTable(StrictModel):
     pages: list[Page] = Field(min_length=1)
     rows: list[tuple[float, float]] = Field(min_length=1)
 
@@ -93,7 +93,7 @@ class DryingShrinkTable(_Strict):
         return self
 
 
-class GrainShrink(_Strict):
+class GrainShrink(StrictModel):
     standard: NonEmpty
     version: NonEmpty
     source: NormSource
@@ -116,7 +116,7 @@ class GrainShrink(_Strict):
         return None
 
 
-class MermasConfig(_Strict):
+class MermasConfig(StrictModel):
     schema_version: Literal[1]
     grains: dict[Grain, GrainShrink] = Field(min_length=1)
 
@@ -124,7 +124,7 @@ class MermasConfig(_Strict):
 # --- reference/rangos_precios.yaml ---------------------------------------------------------
 
 
-class PriceSource(_Strict):
+class PriceSource(StrictModel):
     description: NonEmpty
     url: NonEmpty
     publisher: NonEmpty
@@ -132,7 +132,7 @@ class PriceSource(_Strict):
     note: str | None = None
 
 
-class PriceBand(_Strict):
+class PriceBand(StrictModel):
     grano: Grain
     moneda: Currency
     desde: date
@@ -147,7 +147,7 @@ class PriceBand(_Strict):
         return self
 
 
-class PriceReferences(_Strict):
+class PriceReferences(StrictModel):
     metodo: NonEmpty
     unidad: NonEmpty
     fuente: PriceSource
@@ -166,7 +166,7 @@ class PriceReferences(_Strict):
         return self
 
 
-class PlausibleRange(_Strict):
+class PlausibleRange(StrictModel):
     grano: Grain
     moneda: Currency
     observed: tuple[float, float]
@@ -181,13 +181,13 @@ class PlausibleRange(_Strict):
         return self
 
 
-class PlausibleRanges(_Strict):
+class PlausibleRanges(StrictModel):
     method: NonEmpty
     sources: dict[Literal["ars", "usd"], PriceSource] = Field(min_length=1)
     ranges: list[PlausibleRange] = Field(min_length=1)
 
 
-class PreciosConfig(_Strict):
+class PreciosConfig(StrictModel):
     schema_version: Literal[1]
     ilustrativo: Literal[True]
     referencias: PriceReferences
@@ -204,12 +204,12 @@ class PreciosConfig(_Strict):
 # --- reference/granos.yaml -----------------------------------------------------------------
 
 
-class GrainEntry(_Strict):
+class GrainEntry(StrictModel):
     nombre: NonEmpty
     sinonimos: list[NonEmpty] = Field(min_length=1)
 
 
-class GranosConfig(_Strict):
+class GranosConfig(StrictModel):
     schema_version: Literal[1]
     fuente: NonEmpty
     granos: dict[Grain, GrainEntry] = Field(min_length=1)
@@ -237,7 +237,7 @@ class GranosConfig(_Strict):
 # --- audit.yaml ----------------------------------------------------------------------------
 
 
-class _Test(_Strict):
+class _Test(StrictModel):
     nombre: NonEmpty
     severidad: Severity
 
@@ -264,7 +264,7 @@ class Aud08(_Test):
     tolerancia_kg: float = Field(ge=0)
 
 
-class AuditTests(_Strict):
+class AuditTests(StrictModel):
     model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
 
     aud_01: _Test = Field(alias="AUD-01")
@@ -277,7 +277,7 @@ class AuditTests(_Strict):
     aud_08: Aud08 = Field(alias="AUD-08")
 
 
-class AuditConfig(_Strict):
+class AuditConfig(StrictModel):
     schema_version: Literal[1]
     fuente: NonEmpty
     pruebas: AuditTests
@@ -286,7 +286,7 @@ class AuditConfig(_Strict):
 # --- generator.yaml ------------------------------------------------------------------------
 
 
-class CoopParams(_Strict):
+class CoopParams(StrictModel):
     nombre: NonEmpty
     asociados: int = Field(ge=20)
     recepciones_por_mes: int = Field(ge=50)
@@ -295,7 +295,7 @@ class CoopParams(_Strict):
     localidades: list[NonEmpty] = Field(min_length=1)
 
 
-class TruckParams(_Strict):
+class TruckParams(StrictModel):
     carga_kg: tuple[int, int]
     tara_kg: tuple[int, int]
 
@@ -306,20 +306,20 @@ class TruckParams(_Strict):
         return self
 
 
-class MoistureParams(_Strict):
+class MoistureParams(StrictModel):
     media: float
     desvio: float = Field(gt=0)
     min: float
     max: float
 
 
-class LiquidationParams(_Strict):
+class LiquidationParams(StrictModel):
     probabilidad: float = Field(gt=0, le=1)
     fraccion_saldo: tuple[float, float]
     descuento_precio: tuple[float, float]
 
 
-class InputProduct(_Strict):
+class InputProduct(StrictModel):
     codigo: NonEmpty
     descripcion: NonEmpty
     unidad: NonEmpty
@@ -327,7 +327,7 @@ class InputProduct(_Strict):
     cantidad: tuple[int, int]
 
 
-class GeneratorConfig(_Strict):
+class GeneratorConfig(StrictModel):
     schema_version: Literal[1]
     fuente: NonEmpty
     periodos: list[Annotated[str, Field(pattern=r"^\d{4}-\d{2}$")]] = Field(
@@ -391,7 +391,7 @@ def load_yaml[T: BaseModel](path: Path, model: type[T]) -> T:
         raise ConfigError(_format_errors(path, exc)) from None
 
 
-class Settings(_Strict):
+class Settings(StrictModel):
     mermas: MermasConfig
     precios: PreciosConfig
     granos: GranosConfig

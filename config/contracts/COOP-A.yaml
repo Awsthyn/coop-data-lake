@@ -1,0 +1,16 @@
+# Ingestion contract of COOP-A "Laguna Seca Demo" (legacy ERP, one CSV per entity).
+# Written by hand, without the mapping assistant. This phase only uses `archivos`;
+# column mapping is added in D3.
+schema_version: 1
+cooperativa: COOP-A
+nombre: "Cooperativa Agropecuaria Laguna Seca Demo"
+estado: aprobado
+aprobado_por: "autor del proyecto (contrato escrito a mano)"
+aprobado_el: 2026-12-07
+archivos:
+  - {patron: '^ASOC_(?P<periodo>\d{6})\.csv$', entidad: asociados, formato_periodo: "%Y%m"}
+  - {patron: '^RECEP_(?P<periodo>\d{6})\.csv$', entidad: recepciones, formato_periodo: "%Y%m"}
+  - {patron: '^LIQ_(?P<periodo>\d{6})\.csv$', entidad: liquidaciones, formato_periodo: "%Y%m"}
+  - {patron: '^DESP_(?P<periodo>\d{6})\.csv$', entidad: despachos, formato_periodo: "%Y%m"}
+  - {patron: '^FACT_INS_(?P<periodo>\d{6})\.csv$', entidad: ventas_insumos, formato_periodo: "%Y%m"}
+  - {patron: '^STOCK_(?P<periodo>\d{6})\.csv$', entidad: stock_declarado, formato_periodo: "%Y%m"}

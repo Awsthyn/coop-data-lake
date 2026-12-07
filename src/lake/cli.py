@@ -5,9 +5,14 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from rich.console import Console
+from rich.table import Table
 
 from lake.config import ConfigError
 from lake.generator import LandingNotEmptyError, generate
+from lake.ingest import IngestError, ingest_folder
+from lake.ingest import status as lake_status
+from lake.paths import LakePaths
 
 app = typer.Typer(
     help="Lago de datos de auditoría de la Federación Demo de Cooperativas (datos ficticios).",
@@ -54,9 +59,78 @@ def generate_cmd(
 
 
 @app.command()
-def ingest() -> None:
-    """Registra un lote de landing en bronze."""
-    _not_yet("D2")
+def ingest(
+    cooperativa: Annotated[
+        str, typer.Argument(help="Código de la cooperativa, por ejemplo COOP-A.")
+    ],
+    carpeta: Annotated[Path, typer.Argument(help="Carpeta con los archivos del lote.")],
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos.")] = DATA_DIR,
+) -> None:
+    """Registra los archivos de una carpeta como lotes y los copia crudos a bronze."""
+    try:
+        report = ingest_folder(cooperativa, carpeta, LakePaths(data_dir))
+    except (IngestError, ConfigError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(
+        f"{report.cooperativa} {carpeta.as_posix()}: {len(report.nuevos)} lotes nuevos, "
+        f"{len(report.duplicados)} duplicados omitidos, {len(report.ya_ingestados)} ya ingestados, "
+        f"{len(report.reemplazos)} reemplazos, {len(report.errores)} con errores"
+    )
+    for archivo, original in report.duplicados:
+        typer.echo(f"  duplicado, omitido: {archivo} (igual a {original})")
+    for anterior, nuevo in report.reemplazos:
+        typer.echo(f"  reemplazo: {nuevo} reemplaza a {anterior}")
+    for archivo, motivo in report.errores:
+        typer.echo(f"  con errores: {archivo}: {motivo}")
+
+
+@app.command()
+def status(
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos.")] = DATA_DIR,
+) -> None:
+    """Muestra lotes, duplicados, reemplazos y filas en bronze por cooperativa."""
+    coops = lake_status(LakePaths(data_dir))
+    if not coops:
+        typer.echo("Todavía no hay lotes ingestados.")
+        return
+    console = Console()
+    summary = Table(title="Lotes por cooperativa")
+    for header in (
+        "Cooperativa",
+        "Archivos",
+        "Lotes",
+        "Duplicados omitidos",
+        "Reemplazados",
+        "Con errores",
+        "Último período",
+    ):
+        summary.add_column(header, justify="left" if header == "Cooperativa" else "right")
+    for c in coops:
+        summary.add_row(
+            c.cooperativa,
+            str(c.archivos),
+            str(c.lotes),
+            str(c.duplicados_omitidos),
+            str(c.reemplazados),
+            str(c.con_errores),
+            c.ultimo_periodo or "-",
+        )
+    console.print(summary)
+    entities = sorted({e for c in coops for e in c.filas})
+    rows = Table(title="Filas en bronze por entidad (lotes vigentes, filas crudas)")
+    rows.add_column("Entidad")
+    for c in coops:
+        rows.add_column(c.cooperativa, justify="right")
+    for entity in entities:
+        rows.add_row(
+            entity,
+            *(
+                f"{c.filas[entity]:,}".replace(",", ".") if entity in c.filas else "-"
+                for c in coops
+            ),
+        )
+    console.print(rows)
 
 
 @app.command()

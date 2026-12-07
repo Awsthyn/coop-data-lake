@@ -1,0 +1,18 @@
+# Ingestion contract of COOP-B "Los Aromos Demo" (hand-made Excel, one sheet per entity).
+# A re-sent month carries " - CORREGIDA" in the name: same entity and period, so it replaces
+# the previous batch. Column mapping is added in D3.
+schema_version: 1
+cooperativa: COOP-B
+nombre: "Cooperativa Agrícola Los Aromos Demo"
+estado: aprobado
+aprobado_por: "autor del proyecto (contrato escrito a mano)"
+aprobado_el: 2026-12-07
+archivos:
+  - patron: '^Planilla (?P<mes>[A-Za-zñÑáéíóú]+) (?P<anio>\d{4})( - CORREGIDA)?\.xlsx$'
+    hojas:
+      "Padrón": asociados
+      "Recepciones": recepciones
+      "Liquidaciones": liquidaciones
+      "Despachos": despachos
+      "Insumos": ventas_insumos
+      "Stock": stock_declarado

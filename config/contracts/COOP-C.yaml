@@ -1,0 +1,17 @@
+# Ingestion contract of COOP-C "Santa Clara Demo" (modern ERP, nested JSON with an envelope).
+# The period comes from the envelope; the product catalog has no period. Column mapping and
+# flattening are added in D3.
+schema_version: 1
+cooperativa: COOP-C
+nombre: "Cooperativa Agropecuaria Santa Clara Demo"
+estado: aprobado
+aprobado_por: "autor del proyecto (contrato escrito a mano)"
+aprobado_el: 2026-12-07
+archivos:
+  - {patron: '^asociados\.json$', entidad: asociados, arreglo: asociados, periodo_json: periodo.desde}
+  - {patron: '^recepciones\.json$', entidad: recepciones, arreglo: recepciones, periodo_json: periodo.desde}
+  - {patron: '^liquidaciones\.json$', entidad: liquidaciones, arreglo: liquidaciones, periodo_json: periodo.desde}
+  - {patron: '^despachos\.json$', entidad: despachos, arreglo: despachos, periodo_json: periodo.desde}
+  - {patron: '^ventas_insumos\.json$', entidad: ventas_insumos, arreglo: ventas, periodo_json: periodo.desde}
+  - {patron: '^stock\.json$', entidad: stock_declarado, arreglo: stock, periodo_json: periodo.desde}
+  - {patron: '^catalogo_productos\.json$', entidad: catalogo_productos, arreglo: productos}

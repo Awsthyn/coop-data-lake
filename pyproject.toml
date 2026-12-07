@@ -4,10 +4,13 @@ version = "0.1.0"
 description = "Audit data lake prototype for a fictitious federation of agricultural cooperatives"
 requires-python = ">=3.12"
 dependencies = [
+    "duckdb>=2.0.1",
     "openpyxl>=3.1.5",
+    "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.4",
     "typer>=0.29.3",
+    "tzdata>=2026.6",
 ]
 
 [project.scripts]
@@ -19,6 +22,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pyarrow-stubs>=20.0.0.20260819",
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
