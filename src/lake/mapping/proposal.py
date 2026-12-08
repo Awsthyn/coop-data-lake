@@ -58,7 +58,10 @@ class ProposedTransform(BaseModel):
     )
     formatos: list[str] = Field(default=[], description="parse_date: formatos strptime.")
     miles: str = Field(default="", description="parse_number: separador de miles o vacío.")
-    decimal: str = Field(default="", description="parse_number: separador decimal.")
+    decimal: str = Field(
+        default="",
+        description="parse_number: separador decimal, siempre presente y distinto de `miles`.",
+    )
     de: str = Field(default="", description="unit: kg o t.")
     a: str = Field(default="", description="unit: kg o t.")
     valores: list[ProposedValue] = Field(default=[], description="map_values: diccionario.")

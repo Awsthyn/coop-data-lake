@@ -40,6 +40,12 @@ Reglas:
   terminan en AAAA-MM-DD con `parse_date` y formatos strptime. Los números con separadores
   distintos del punto decimal llevan `parse_number`; si el número ya está escrito como 1234.5
   no hace falta. Los pesos del formato común van en kilos: si vienen en toneladas, `unit`.
+- `parse_number` lleva siempre los dos separadores, `miles` y `decimal`, y tienen que ser
+  distintos (`miles` vacío si no hay). Ejemplos: "1.234,5" es miles "." y decimal ",";
+  "1,234.5" es miles "," y decimal "."; "1234,5" es miles vacío y decimal ",". Si una columna
+  no muestra decimales (kilos enteros como "47.110"), el decimal es el que usa la misma
+  cooperativa en sus otras columnas (por ejemplo "12,7" o "412.800,00"): nunca el mismo
+  separador que los miles.
 - Valores categóricos (granos, moneda, tipo de comprobante, códigos de producto): si el origen
   usa códigos propios, proponé `map_values` con el diccionario completo de los valores que ves
   en la muestra hacia el valor del formato común. Los granos ya se reconocen por los sinónimos

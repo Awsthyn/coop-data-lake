@@ -4,6 +4,7 @@ Every test uses the FakeProvider with a scripted answer: no test calls a real LL
 """
 
 import csv
+import json
 import re
 import shutil
 from datetime import date
@@ -38,7 +39,7 @@ from lake.mapping import (
     suggest,
 )
 from lake.mapping.compare import compare_contracts
-from lake.mapping.prompt import transform_catalog
+from lake.mapping.prompt import SYSTEM, transform_catalog
 from lake.mapping.proposal import (
     ProposedColumn,
     ProposedTable,
@@ -195,6 +196,14 @@ def test_malformed_model_output_is_rejected(lake: LakePaths, tmp_path: Path) -> 
 def test_prompt_documents_every_transform() -> None:
     """Protects the prompt/engine contract; rejects a prompt that omits or invents an op."""
     assert [t["op"] for t in transform_catalog()] == list(TRANSFORM_OPS)
+
+
+def test_prompt_asks_for_both_number_separators() -> None:
+    """Protects COOP-A proposals; rejects a prompt that allows `parse_number` without `decimal`."""
+    assert "lleva siempre los dos separadores" in SYSTEM
+    assert '"47.110"' in SYSTEM and "nunca el mismo" in SYSTEM
+    schema = json.dumps(ContractProposal.model_json_schema(), ensure_ascii=False)
+    assert "siempre presente y distinto de `miles`" in schema
 
 
 # --- what the AI receives ------------------------------------------------------------------

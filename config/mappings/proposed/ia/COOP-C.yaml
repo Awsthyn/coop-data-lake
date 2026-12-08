@@ -230,7 +230,9 @@ entidades:
         transformaciones: []
       item:
         json_path: _item
-        transformaciones: []
+        transformaciones:
+        - op: parse_number
+          decimal: .
       producto_codigo:
         json_path: items._item.producto
         transformaciones: []
@@ -293,164 +295,164 @@ revision:
   asociados:
     asociado_id:
       confianza: alta
-      justificacion: El id coincide con el codigo de asociado.
+      justificacion: El campo id mapea directamente al identificador del asociado.
     cuit:
       confianza: alta
-      justificacion: El CUIT coincide exactamente.
+      justificacion: El campo cuit coincide exactamente con el formato requerido.
     nombre:
       confianza: alta
-      justificacion: La razon social mapea al nombre del asociado.
+      justificacion: La razón social corresponde al nombre o denominación del asociado.
     localidad:
       confianza: alta
-      justificacion: Se extrae de la ruta del objeto domicilio.
+      justificacion: Se extrae de la propiedad anidada domicilio.
     provincia:
       confianza: alta
-      justificacion: Se extrae de la ruta del objeto domicilio.
+      justificacion: Se extrae de la propiedad anidada domicilio.
     fecha_alta:
       confianza: alta
-      justificacion: Fecha de alta con formato estandar.
+      justificacion: La fecha de alta viene en formato estándar AAAA-MM-DD.
     fecha_baja:
       confianza: alta
-      justificacion: Fecha de baja con formato estandar.
+      justificacion: La fecha de baja viene en formato estándar o nula.
   despachos:
     numero:
       confianza: alta
-      justificacion: Numero de despacho directo.
+      justificacion: El número de despacho se mapea directamente.
     fecha:
       confianza: alta
-      justificacion: Fecha en formato estandar.
+      justificacion: La fecha de despacho tiene formato estándar.
     ctg:
       confianza: alta
-      justificacion: CTG del despacho directo.
+      justificacion: El campo ctg es directo.
     planta:
       confianza: alta
-      justificacion: Planta directa.
+      justificacion: El código de planta es directo.
     grano:
       confianza: alta
-      justificacion: Mapea el codigo de producto al grano correspondiente.
+      justificacion: El producto se mapea al grano correspondiente usando el catálogo.
     destino:
       confianza: alta
-      justificacion: Destino extraido del objeto anidado.
+      justificacion: El destino se obtiene de la propiedad anidada nombre.
     kg_netos:
       confianza: alta
-      justificacion: Kilos netos como numero.
+      justificacion: Kilos netos como número entero.
   liquidaciones:
     numero:
       confianza: alta
-      justificacion: Numero de liquidacion directo.
+      justificacion: Número de liquidación directo.
     fecha:
       confianza: alta
-      justificacion: Fecha en formato estandar.
+      justificacion: Fecha en formato estándar.
     asociado_id:
       confianza: alta
-      justificacion: Asociado id directo.
+      justificacion: Código del asociado directo.
     grano:
       confianza: alta
-      justificacion: Mapea codigo de producto a grano.
+      justificacion: Mapeo del código de producto a grano.
     campania:
       confianza: alta
-      justificacion: Campania comercial directa.
+      justificacion: Campaña comercial directa.
     kg:
       confianza: alta
-      justificacion: Kilos liquidados.
+      justificacion: Kilos liquidados como número entero.
     precio_tn:
       confianza: alta
-      justificacion: Valor del precio dentro del objeto precio.
+      justificacion: Precio por tonelada extraído de la estructura anidada.
     moneda:
       confianza: alta
-      justificacion: Moneda dentro del objeto precio.
+      justificacion: Moneda extraída de la estructura anidada.
     importe:
       confianza: alta
-      justificacion: Importe total de la liquidacion.
+      justificacion: Importe total de la liquidación.
   recepciones:
     numero:
       confianza: alta
-      justificacion: Identificador interno usado como numero de recepcion.
+      justificacion: El ID interno de recepción se usa como número.
     fecha:
       confianza: alta
-      justificacion: Fecha de recepcion.
+      justificacion: Fecha estándar.
     ctg:
       confianza: alta
       justificacion: CTG directo.
     asociado_id:
       confianza: alta
-      justificacion: Asociado id directo.
+      justificacion: Asociado ID directo.
     planta:
       confianza: alta
       justificacion: Planta directa.
     grano:
       confianza: alta
-      justificacion: Mapea codigo de producto a grano.
+      justificacion: Mapeo de código de producto a grano.
     campania:
       confianza: alta
-      justificacion: Campania comercial.
+      justificacion: Campaña directa.
     kg_brutos:
       confianza: alta
-      justificacion: Peso bruto desde objeto pesaje.
+      justificacion: Peso bruto desde la estructura anidada.
     kg_tara:
       confianza: alta
-      justificacion: Peso tara desde objeto pesaje.
+      justificacion: Peso tara desde la estructura anidada.
     humedad:
       confianza: alta
-      justificacion: Humedad desde objeto analisis.
+      justificacion: Humedad porcentual desde la estructura anidada.
     merma_kg:
       confianza: alta
-      justificacion: Merma desde objeto mermas.
+      justificacion: Merma por secado y manipuleo desde la estructura anidada.
     kg_netos:
       confianza: alta
-      justificacion: Kilos netos finales.
+      justificacion: Neto final en kilos.
   stock_declarado:
     planta:
       confianza: alta
-      justificacion: Planta de acopio.
+      justificacion: Planta directa.
     grano:
       confianza: alta
-      justificacion: Mapea codigo de producto a grano.
+      justificacion: Mapeo de código de producto a grano.
     fecha_cierre:
       confianza: alta
-      justificacion: Fecha de cierre de stock.
+      justificacion: Fecha de cierre estándar.
     kg:
       confianza: alta
-      justificacion: Existencia en kilos.
+      justificacion: Existencia en kilos como entero.
   ventas_insumos:
     tipo_comprobante:
       confianza: alta
-      justificacion: Mapea tipo de factura a letra de comprobante.
+      justificacion: Tipo de comprobante mapeado a letra A o B.
     punto_venta:
       confianza: alta
-      justificacion: Punto de venta del comprobante.
+      justificacion: Punto de venta extraído del comprobante.
     numero:
       confianza: alta
-      justificacion: Numero de factura.
+      justificacion: Número de factura extraído del comprobante.
     fecha:
       confianza: alta
       justificacion: Fecha de la factura.
     asociado_id:
       confianza: alta
-      justificacion: Id del asociado cliente.
+      justificacion: Código del asociado comprador.
     cuit:
       confianza: alta
       justificacion: CUIT del cliente.
     item:
       confianza: alta
-      justificacion: Posicion generada al expandir la lista de items.
+      justificacion: Posición del ítem en la lista expandida.
     producto_codigo:
       confianza: alta
-      justificacion: Codigo del producto dentro del item.
+      justificacion: Código del producto dentro del ítem.
     producto:
       confianza: alta
-      justificacion: No viene la descripcion textual del producto, solo el codigo.
+      justificacion: La descripción detallada se obtiene del catálogo de productos.
       origen: sin_origen
     cantidad:
       confianza: alta
-      justificacion: Cantidad del item.
+      justificacion: Cantidad del ítem.
     unidad:
       confianza: alta
-      justificacion: No viene informada la unidad explicitamente en el renglon.
+      justificacion: La unidad se obtiene del catálogo de productos.
       origen: sin_origen
     precio_unitario:
       confianza: alta
-      justificacion: Precio unitario del item.
+      justificacion: Precio unitario del ítem.
     importe:
       confianza: alta
-      justificacion: Subtotal del renglon como importe.
+      justificacion: Subtotal del ítem como importe.

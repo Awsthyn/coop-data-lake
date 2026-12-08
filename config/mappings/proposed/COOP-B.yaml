@@ -27,7 +27,7 @@ entidades:
         desde: CUIT
         transformaciones:
         - op: extract
-          patron: (?P<valor>\d{11})
+          patron: (?P<valor>\d{2})[- ]*(\d{8})[- ]*(\d)
       nombre:
         desde: Apellido y Nombre / Razón Social
         transformaciones: []
@@ -43,7 +43,11 @@ entidades:
           - '%d/%m/%Y'
       fecha_baja:
         desde: Fecha Baja
-        transformaciones: []
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%dT%H:%M:%S'
+          - '%d/%m/%Y'
   recepciones:
     encabezado_fila: 4
     ignorar_filas: []
@@ -66,7 +70,9 @@ entidades:
         transformaciones: []
       grano:
         desde: Cereal
-        transformaciones: []
+        transformaciones:
+        - op: strip
+        - op: upper
       campania:
         desde: Campaña
         transformaciones: []
@@ -78,7 +84,9 @@ entidades:
         transformaciones: []
       humedad:
         desde: Hum. %
-        transformaciones: []
+        transformaciones:
+        - op: parse_number
+          decimal: .
       merma_kg:
         desde: Merma
         transformaciones: []
@@ -104,7 +112,9 @@ entidades:
         transformaciones: []
       grano:
         desde: Cereal
-        transformaciones: []
+        transformaciones:
+        - op: strip
+        - op: upper
       campania:
         desde: Campaña
         transformaciones: []
@@ -138,7 +148,9 @@ entidades:
         transformaciones: []
       grano:
         desde: Cereal
-        transformaciones: []
+        transformaciones:
+        - op: strip
+        - op: upper
       destino:
         desde: Destino
         transformaciones: []
@@ -165,7 +177,7 @@ entidades:
         desde: Comprobante
         transformaciones:
         - op: extract
-          patron: -(?P<valor>\d+)$
+          patron: -\s*(?P<valor>\d+)$
         - op: parse_number
           decimal: .
       fecha:
@@ -182,10 +194,11 @@ entidades:
         desde: CUIT
         transformaciones:
         - op: extract
-          patron: (?P<valor>\d{2})\D*(?P<val2>\d{8})\D*(?P<val3>\d)
+          patron: (?P<valor>\d{2})[- ]*(\d{8})[- ]*(\d)
       producto:
         desde: Producto
-        transformaciones: []
+        transformaciones:
+        - op: strip
       cantidad:
         desde: Cantidad
         transformaciones: []
@@ -207,7 +220,9 @@ entidades:
         transformaciones: []
       grano:
         desde: Cereal
-        transformaciones: []
+        transformaciones:
+        - op: strip
+        - op: upper
       fecha_cierre:
         desde: Fecha cierre
         transformaciones:
@@ -233,44 +248,44 @@ revision:
   despachos:
     numero:
       confianza: alta
-      justificacion: La columna N° mapea correctamente al número del despacho.
+      justificacion: La columna N° indica el número de despacho.
     fecha:
       confianza: alta
-      justificacion: La columna Fecha contiene fechas válidas en formato DD/MM/YYYY.
+      justificacion: La columna Fecha viene en formato DD/MM/AAAA.
     ctg:
       confianza: alta
-      justificacion: La columna C.T.G. contiene el Código de Trazabilidad de Granos.
+      justificacion: La columna C.T.G. corresponde al CTG de la carta de porte.
     planta:
       confianza: alta
-      justificacion: La columna Planta indica el origen físico del despacho.
+      justificacion: La columna Planta indica la planta de origen.
     grano:
       confianza: alta
       justificacion: La columna Cereal indica el grano despachado.
     destino:
       confianza: alta
-      justificacion: La columna Destino indica la planta o puerto de destino.
+      justificacion: La columna Destino indica el destino del camión.
     kg_netos:
       confianza: alta
       justificacion: La columna Kilos representa los kilos netos despachados.
   ventas_insumos:
     tipo_comprobante:
       confianza: alta
-      justificacion: Se extrae la letra del comprobante del campo factura.
+      justificacion: La letra inicial del comprobante indica el tipo.
     punto_venta:
       confianza: alta
-      justificacion: Se extrae el punto de venta antes del guión.
+      justificacion: El punto de venta se extrae del número de comprobante.
     numero:
       confianza: alta
-      justificacion: Se extrae el número de factura después del guión.
+      justificacion: El número de factura se extrae del comprobante.
     fecha:
       confianza: alta
-      justificacion: La fecha se procesa soportando múltiples formatos.
+      justificacion: La columna Fecha viene en formato de fecha o ISO.
     asociado_id:
       confianza: alta
-      justificacion: El código del socio mapea al ID de asociado.
+      justificacion: La columna N° Socio indica el código de asociado.
     cuit:
-      confianza: media
-      justificacion: Se limpian los guiones y espacios del CUIT.
+      confianza: alta
+      justificacion: La columna CUIT contiene el número de CUIT con posibles guiones y espacios.
     item:
       confianza: baja
       justificacion: la IA no propuso origen para esta columna
@@ -281,71 +296,71 @@ revision:
       origen: sin_origen
     producto:
       confianza: alta
-      justificacion: El producto indica la descripción del insumo.
+      justificacion: La columna Producto describe el insumo vendido.
     cantidad:
       confianza: alta
-      justificacion: La cantidad vendida del insumo.
+      justificacion: La columna Cantidad indica la cantidad vendida.
     unidad:
       confianza: alta
-      justificacion: Unidad de medida de la cantidad.
+      justificacion: La columna Unidad indica la unidad de medida.
     precio_unitario:
       confianza: alta
-      justificacion: Precio unitario del insumo.
+      justificacion: La columna Precio unit. indica el precio por unidad.
     importe:
       confianza: alta
-      justificacion: Importe total del renglón.
+      justificacion: La columna Importe indica el importe del renglón.
   liquidaciones:
     numero:
       confianza: alta
-      justificacion: El número de liquidación mapea correctamente.
+      justificacion: La columna N° Liq. indica el número de liquidación.
     fecha:
       confianza: alta
-      justificacion: Fecha de liquidación.
+      justificacion: La columna Fecha indica la fecha de liquidación.
     asociado_id:
       confianza: alta
-      justificacion: Código del socio.
+      justificacion: La columna N° Socio indica el código del asociado.
     grano:
       confianza: alta
-      justificacion: Grano liquidado.
+      justificacion: La columna Cereal indica el grano liquidado.
     campania:
       confianza: alta
-      justificacion: Campaña comercial.
+      justificacion: La columna Campaña indica la campaña comercial.
     kg:
       confianza: alta
-      justificacion: Kilos liquidados.
+      justificacion: La columna Kilos indica los kilos liquidados.
     precio_tn:
       confianza: alta
-      justificacion: Precio pagado por tonelada.
+      justificacion: La columna Precio $/tn indica el precio por tonelada.
     moneda:
       confianza: baja
       justificacion: la IA no propuso origen para esta columna
       origen: sin_origen
     importe:
       confianza: alta
-      justificacion: Importe total.
+      justificacion: La columna Importe $ indica el importe total.
   asociados:
     asociado_id:
       confianza: alta
-      justificacion: Número de socio como ID de asociado.
+      justificacion: La columna N° Socio contiene el código del asociado.
     cuit:
       confianza: alta
-      justificacion: CUIT del asociado sin guiones.
+      justificacion: La columna CUIT contiene el número de CUIT.
     nombre:
       confianza: alta
-      justificacion: Nombre o razón social del asociado.
+      justificacion: Contiene el nombre o razón social del asociado.
     localidad:
       confianza: alta
-      justificacion: Localidad del domicilio.
+      justificacion: Contiene la localidad del domicilio.
     provincia:
       confianza: baja
       justificacion: la IA no propuso origen para esta columna
       origen: sin_origen
     fecha_alta:
       confianza: alta
-      justificacion: Fecha de alta parseada.
+      justificacion: Contiene la fecha de alta del asociado.
     fecha_baja:
       confianza: alta
-      justificacion: Fecha de baja si corresponde.
+      justificacion: Contiene la fecha de baja si corresponde.
   recepciones:
     numero:
       confianza: baja
@@ -353,47 +368,47 @@ revision:
       origen: sin_origen
     fecha:
       confianza: alta
-      justificacion: Fecha de recepción con fill_down para filas continuas.
+      justificacion: La fecha se repite hacia abajo en las filas siguientes.
     ctg:
       confianza: alta
-      justificacion: CTG de la carta de porte.
+      justificacion: La columna C.T.G. contiene el código de la carta de porte.
     asociado_id:
       confianza: alta
-      justificacion: Número de socio.
+      justificacion: La columna N° Socio identifica al productor.
     planta:
       confianza: alta
-      justificacion: Planta de acopio.
+      justificacion: La columna Planta indica la planta de acopio.
     grano:
       confianza: alta
-      justificacion: Grano recibido.
+      justificacion: La columna Cereal indica el grano recibido.
     campania:
       confianza: alta
-      justificacion: Campaña comercial.
+      justificacion: La columna Campaña indica la campaña comercial.
     kg_brutos:
       confianza: alta
-      justificacion: Peso bruto en kilos.
+      justificacion: La columna Bruto indica el peso bruto.
     kg_tara:
       confianza: alta
-      justificacion: Peso de tara en kilos.
+      justificacion: La columna Tara indica el peso de la tara.
     humedad:
       confianza: alta
-      justificacion: Porcentaje de humedad.
+      justificacion: La columna Hum. % indica el porcentaje de humedad.
     merma_kg:
       confianza: alta
-      justificacion: Merma aplicada en kilos.
+      justificacion: La columna Merma indica los kilos de merma.
     kg_netos:
       confianza: alta
-      justificacion: Kilos netos acreditados.
+      justificacion: La columna Neto Final indica los kilos netos acreditados.
   stock_declarado:
     planta:
       confianza: alta
-      justificacion: Planta de acopio.
+      justificacion: La columna Planta indica la planta de acopio.
     grano:
       confianza: alta
-      justificacion: Grano declarado.
+      justificacion: La columna Cereal indica el grano en existencia.
     fecha_cierre:
       confianza: alta
-      justificacion: Fecha de cierre de existencia.
+      justificacion: La columna Fecha cierre indica la fecha de existencia.
     kg:
       confianza: alta
-      justificacion: Existencia en kilos.
+      justificacion: La columna Existencia (kg) indica los kilos en stock.

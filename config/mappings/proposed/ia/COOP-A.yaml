@@ -1,0 +1,489 @@
+# Propuesta original de la IA para COOP-A, sin cambios. No editar: sirve para registrar
+# en docs/mappings-log.md qué cambió una persona antes de aprobar.
+schema_version: 1
+cooperativa: COOP-A
+nombre: Cooperativa Agropecuaria Laguna Seca Demo
+estado: propuesto
+archivos:
+- patron: ^ASOC_(?P<periodo>\d{6})( - CORREGIDA)?\.csv$
+  entidad: asociados
+  formato_periodo: '%Y%m'
+- patron: ^DESP_(?P<periodo>\d{6})( - CORREGIDA)?\.csv$
+  entidad: despachos
+  formato_periodo: '%Y%m'
+- patron: ^FACT_INS_(?P<periodo>\d{6})( - CORREGIDA)?\.csv$
+  entidad: ventas_insumos
+  formato_periodo: '%Y%m'
+- patron: ^LIQ_(?P<periodo>\d{6})( - CORREGIDA)?\.csv$
+  entidad: liquidaciones
+  formato_periodo: '%Y%m'
+- patron: ^RECEP_(?P<periodo>\d{6})( - CORREGIDA)?\.csv$
+  entidad: recepciones
+  formato_periodo: '%Y%m'
+- patron: ^STOCK_(?P<periodo>\d{6})( - CORREGIDA)?\.csv$
+  entidad: stock_declarado
+  formato_periodo: '%Y%m'
+entidades:
+  asociados:
+    ignorar_filas: []
+    columnas:
+      asociado_id:
+        desde: COD_SOC
+        transformaciones:
+        - op: strip
+      cuit:
+        desde: CUIT
+        transformaciones:
+        - op: strip
+      nombre:
+        desde: APE_NOM
+        transformaciones:
+        - op: strip
+      localidad:
+        desde: LOCALIDAD
+        transformaciones:
+        - op: strip
+      provincia:
+        desde: PCIA
+        transformaciones:
+        - op: strip
+      fecha_alta:
+        desde: F_ALTA
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+      fecha_baja:
+        desde: F_BAJA
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+  recepciones:
+    ignorar_filas: []
+    columnas:
+      numero:
+        desde: NRO_REC
+        transformaciones:
+        - op: strip
+      fecha:
+        desde: FEC
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+      ctg:
+        desde: NRO_CTG
+        transformaciones:
+        - op: strip
+      asociado_id:
+        desde: COD_SOC
+        transformaciones:
+        - op: strip
+      planta:
+        desde: PLTA
+        transformaciones:
+        - op: strip
+      grano:
+        desde: GRANO
+        transformaciones:
+        - op: map_values
+          valores:
+            SJ: soja
+            MZ: maiz
+            TR: trigo
+      campania:
+        desde: CAMP
+        transformaciones:
+        - op: strip
+      kg_brutos:
+        desde: KGS_BRUT
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      kg_tara:
+        desde: KGS_TARA
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      humedad:
+        desde: HUM
+        transformaciones:
+        - op: parse_number
+          decimal: ','
+      merma_kg:
+        desde: MERMA_KG
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      kg_netos:
+        desde: KGS_NETO
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+  liquidaciones:
+    ignorar_filas: []
+    columnas:
+      numero:
+        desde: NRO_LIQ
+        transformaciones:
+        - op: strip
+      fecha:
+        desde: FEC_LIQ
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+      asociado_id:
+        desde: COD_SOC
+        transformaciones:
+        - op: strip
+      grano:
+        desde: GRANO
+        transformaciones:
+        - op: map_values
+          valores:
+            SJ: soja
+            MZ: maiz
+            TR: trigo
+      campania:
+        desde: CAMP
+        transformaciones:
+        - op: strip
+      kg:
+        desde: KGS
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      precio_tn:
+        desde: PRECIO_TN
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      moneda:
+        desde: MON
+        transformaciones:
+        - op: map_values
+          valores:
+            $: ARS
+            US$: USD
+      importe:
+        desde: IMPORTE
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+  despachos:
+    ignorar_filas: []
+    columnas:
+      numero:
+        desde: NRO_DESP
+        transformaciones:
+        - op: strip
+      fecha:
+        desde: FEC
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+      ctg:
+        desde: NRO_CTG
+        transformaciones:
+        - op: strip
+      planta:
+        desde: PLTA
+        transformaciones:
+        - op: strip
+      grano:
+        desde: GRANO
+        transformaciones:
+        - op: map_values
+          valores:
+            SJ: soja
+            MZ: maiz
+            TR: trigo
+      destino:
+        desde: DESTINO
+        transformaciones:
+        - op: strip
+      kg_netos:
+        desde: KGS_NETO
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+  ventas_insumos:
+    ignorar_filas: []
+    columnas:
+      tipo_comprobante:
+        desde: TIPO
+        transformaciones:
+        - op: strip
+        - op: map_values
+          valores:
+            FA: A
+            FB: B
+      punto_venta:
+        desde: PTO_VTA
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      numero:
+        desde: NRO_CPTE
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      fecha:
+        desde: FEC
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+      asociado_id:
+        desde: COD_SOC
+        transformaciones:
+        - op: strip
+      cuit:
+        desde: CUIT
+        transformaciones:
+        - op: strip
+      producto_codigo:
+        desde: COD_ART
+        transformaciones:
+        - op: strip
+      producto:
+        desde: DESC_ART
+        transformaciones:
+        - op: strip
+      cantidad:
+        desde: CANT
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      unidad:
+        desde: UNID
+        transformaciones:
+        - op: strip
+        - op: upper
+      precio_unitario:
+        desde: P_UNIT
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+      importe:
+        desde: IMPORTE
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+  stock_declarado:
+    ignorar_filas: []
+    columnas:
+      planta:
+        desde: PLTA
+        transformaciones:
+        - op: strip
+      grano:
+        desde: GRANO
+        transformaciones:
+        - op: map_values
+          valores:
+            SJ: soja
+            MZ: maiz
+            TR: trigo
+      fecha_cierre:
+        desde: FEC_CIERRE
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d/%m/%Y'
+      kg:
+        desde: KGS
+        transformaciones:
+        - op: parse_number
+          miles: .
+          decimal: ','
+propuesta:
+  generado_por: gemini/gemini-3.5-flash-lite
+  generado_el: '2026-12-08'
+  filas_muestra: 20
+  tablas:
+    ASOC_AAAAMM.csv: asociados
+    DESP_AAAAMM.csv: despachos
+    FACT_INS_AAAAMM.csv: ventas_insumos
+    LIQ_AAAAMM.csv: liquidaciones
+    RECEP_AAAAMM.csv: recepciones
+    STOCK_AAAAMM.csv: stock_declarado
+  advertencias: []
+revision:
+  asociados:
+    asociado_id:
+      confianza: alta
+      justificacion: El código de socio se corresponde directamente con el identificador del asociado.
+    cuit:
+      confianza: alta
+      justificacion: La columna CUIT contiene el número fiscal sin guiones.
+    nombre:
+      confianza: alta
+      justificacion: Apellidos y nombres corresponden al nombre o razón social.
+    localidad:
+      confianza: alta
+      justificacion: Localidad del domicilio.
+    provincia:
+      confianza: alta
+      justificacion: Provincia del domicilio.
+    fecha_alta:
+      confianza: alta
+      justificacion: Fecha de alta con formato DD/MM/AAAA.
+    fecha_baja:
+      confianza: alta
+      justificacion: Fecha de baja vacía o con formato de fecha.
+  despachos:
+    numero:
+      confianza: alta
+      justificacion: Número de despacho de salida.
+    fecha:
+      confianza: alta
+      justificacion: Fecha del despacho con formato DD/MM/AAAA.
+    ctg:
+      confianza: alta
+      justificacion: Número de CTG del despacho.
+    planta:
+      confianza: alta
+      justificacion: Planta de origen.
+    grano:
+      confianza: alta
+      justificacion: Código abreviado de grano mapeado a los nombres estándar.
+    destino:
+      confianza: alta
+      justificacion: Destino del camión.
+    kg_netos:
+      confianza: alta
+      justificacion: Kilos netos despachados expresados con separador de miles.
+  ventas_insumos:
+    tipo_comprobante:
+      confianza: alta
+      justificacion: Letra del comprobante de venta.
+    punto_venta:
+      confianza: alta
+      justificacion: Punto de venta numérico.
+    numero:
+      confianza: alta
+      justificacion: Número de comprobante.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de factura con formato DD/MM/AAAA.
+    asociado_id:
+      confianza: alta
+      justificacion: Código del asociado comprador.
+    cuit:
+      confianza: alta
+      justificacion: CUIT informado en la factura.
+    item:
+      confianza: alta
+      justificacion: La fuente manda un renglón por fila.
+      origen: sin_origen
+    producto_codigo:
+      confianza: alta
+      justificacion: Código del artículo o insumo.
+    producto:
+      confianza: alta
+      justificacion: Descripción del artículo.
+    cantidad:
+      confianza: alta
+      justificacion: Cantidad vendida.
+    unidad:
+      confianza: alta
+      justificacion: Unidad de medida de la cantidad.
+    precio_unitario:
+      confianza: alta
+      justificacion: Precio unitario con separadores de miles y decimal.
+    importe:
+      confianza: alta
+      justificacion: Importe total del renglón con separadores.
+  liquidaciones:
+    numero:
+      confianza: alta
+      justificacion: Número de liquidación.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de liquidación con formato DD/MM/AAAA.
+    asociado_id:
+      confianza: alta
+      justificacion: Código del asociado.
+    grano:
+      confianza: alta
+      justificacion: Grano liquidado.
+    campania:
+      confianza: alta
+      justificacion: Campaña comercial.
+    kg:
+      confianza: alta
+      justificacion: Kilos liquidados.
+    precio_tn:
+      confianza: alta
+      justificacion: Precio por tonelada con formato de miles y decimal.
+    moneda:
+      confianza: alta
+      justificacion: Símbolo de moneda mapeado a código estándar.
+    importe:
+      confianza: alta
+      justificacion: Importe total con separadores.
+  recepciones:
+    numero:
+      confianza: alta
+      justificacion: Número interno de recepción.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de recepción con formato DD/MM/AAAA.
+    ctg:
+      confianza: alta
+      justificacion: Número de CTG.
+    asociado_id:
+      confianza: alta
+      justificacion: Código del asociado.
+    planta:
+      confianza: alta
+      justificacion: Planta de acopio.
+    grano:
+      confianza: alta
+      justificacion: Grano recibido.
+    campania:
+      confianza: alta
+      justificacion: Campaña comercial.
+    kg_brutos:
+      confianza: alta
+      justificacion: Kilos brutos con separador de miles.
+    kg_tara:
+      confianza: alta
+      justificacion: Kilos de tara con separador de miles.
+    humedad:
+      confianza: alta
+      justificacion: Humedad expresada en porcentaje.
+    merma_kg:
+      confianza: alta
+      justificacion: Merma en kilos.
+    kg_netos:
+      confianza: alta
+      justificacion: Kilos netos con separador de miles.
+  stock_declarado:
+    planta:
+      confianza: alta
+      justificacion: Planta de acopio.
+    grano:
+      confianza: alta
+      justificacion: Grano del stock.
+    fecha_cierre:
+      confianza: alta
+      justificacion: Fecha de cierre con formato DD/MM/AAAA.
+    kg:
+      confianza: alta
+      justificacion: Existencia en kilos.

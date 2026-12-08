@@ -14,16 +14,24 @@ Medidas:
 
 | Cooperativa | Columnas | Transformaciones | Valores categóricos |
 |---|---|---|---|
-| COOP-B | 100,0 % (52/52) | 87,2 % (41/47) | no aplica |
+| COOP-A | 100,0 % (52/52) | 98,0 % (50/51) | 66,7 % (14/21) |
+| COOP-B | 100,0 % (52/52) | 89,4 % (42/47) | no aplica |
 | COOP-C | 92,3 % (48/52) | 100,0 % (46/46) | 100,0 % (13/13) |
-| COOP-A | propuesta rechazada | - | - |
 
-COOP-A: ProposalRejectedError: la propuesta no es un contrato válido: entidades.recepciones.columnas.kg_brutos.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.recepciones.columnas.kg_tara.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.recepciones.columnas.merma_kg.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.recepciones.columnas.kg_netos.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.liquidaciones.columnas.kg.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.despachos.columnas.kg_netos.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.ventas_insumos.columnas.cantidad.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators; entidades.stock_declarado.columnas.kg.transformaciones.0.parse_number: Value error, `miles` and `decimal` must be different separators
+## Diferencias en COOP-A
+
+- ventas_insumos.producto_codigo: transformaciones con otro resultado
+- ventas_insumos.producto_codigo: valor '1006' mal mapeado
+- ventas_insumos.producto_codigo: valor '1005' mal mapeado
+- ventas_insumos.producto_codigo: valor '1002' mal mapeado
+- ventas_insumos.producto_codigo: valor '1004' mal mapeado
+- ventas_insumos.producto_codigo: valor '1003' mal mapeado
+- ventas_insumos.producto_codigo: valor '1007' mal mapeado
+- ventas_insumos.producto_codigo: valor '1001' mal mapeado
 
 ## Diferencias en COOP-B
 
 - asociados.cuit: transformaciones con otro resultado
-- asociados.fecha_baja: transformaciones con otro resultado
 - recepciones.fecha: transformaciones con otro resultado
 - despachos.fecha: transformaciones con otro resultado
 - ventas_insumos.cuit: transformaciones con otro resultado
