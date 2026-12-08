@@ -1,0 +1,456 @@
+# Propuesta original de la IA para COOP-C, sin cambios. No editar: sirve para registrar
+# en docs/mappings-log.md qué cambió una persona antes de aprobar.
+schema_version: 1
+cooperativa: COOP-C
+nombre: Cooperativa Agropecuaria Santa Clara Demo
+estado: propuesto
+archivos:
+- patron: ^asociados( - CORREGIDA)?\.json$
+  entidad: asociados
+  arreglo: asociados
+- patron: ^despachos( - CORREGIDA)?\.json$
+  entidad: despachos
+  arreglo: despachos
+- patron: ^liquidaciones( - CORREGIDA)?\.json$
+  entidad: liquidaciones
+  arreglo: liquidaciones
+- patron: ^recepciones( - CORREGIDA)?\.json$
+  entidad: recepciones
+  arreglo: recepciones
+- patron: ^stock( - CORREGIDA)?\.json$
+  entidad: stock_declarado
+  arreglo: stock
+- patron: ^ventas_insumos( - CORREGIDA)?\.json$
+  entidad: ventas_insumos
+  arreglo: ventas
+entidades:
+  asociados:
+    ignorar_filas: []
+    columnas:
+      asociado_id:
+        json_path: id
+        transformaciones: []
+      cuit:
+        json_path: cuit
+        transformaciones: []
+      nombre:
+        json_path: razon_social
+        transformaciones: []
+      localidad:
+        json_path: domicilio.localidad
+        transformaciones: []
+      provincia:
+        json_path: domicilio.provincia
+        transformaciones: []
+      fecha_alta:
+        json_path: fecha_alta
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+      fecha_baja:
+        json_path: fecha_baja
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+  recepciones:
+    ignorar_filas: []
+    columnas:
+      numero:
+        json_path: id
+        transformaciones: []
+      fecha:
+        json_path: fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+      ctg:
+        json_path: ctg
+        transformaciones: []
+      asociado_id:
+        json_path: asociado_id
+        transformaciones: []
+      planta:
+        json_path: planta
+        transformaciones: []
+      grano:
+        json_path: producto
+        transformaciones:
+        - op: map_values
+          valores:
+            GR-01: soja
+            GR-02: maiz
+            GR-03: trigo
+            GR-04: girasol
+            GR-05: sorgo
+      campania:
+        json_path: campania
+        transformaciones: []
+      kg_brutos:
+        json_path: pesaje.bruto_kg
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      kg_tara:
+        json_path: pesaje.tara_kg
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      humedad:
+        json_path: analisis.humedad_pct
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      merma_kg:
+        json_path: mermas.secado_manipuleo_kg
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      kg_netos:
+        json_path: neto_final_kg
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  liquidaciones:
+    ignorar_filas: []
+    columnas:
+      numero:
+        json_path: numero
+        transformaciones: []
+      fecha:
+        json_path: fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+      asociado_id:
+        json_path: asociado_id
+        transformaciones: []
+      grano:
+        json_path: producto
+        transformaciones:
+        - op: map_values
+          valores:
+            GR-01: soja
+            GR-02: maiz
+            GR-03: trigo
+            GR-04: girasol
+            GR-05: sorgo
+      campania:
+        json_path: campania
+        transformaciones: []
+      kg:
+        json_path: kilos
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      precio_tn:
+        json_path: precio.valor
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      moneda:
+        json_path: precio.moneda
+        transformaciones: []
+      importe:
+        json_path: importe_total
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  despachos:
+    ignorar_filas: []
+    columnas:
+      numero:
+        json_path: numero
+        transformaciones: []
+      fecha:
+        json_path: fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+      ctg:
+        json_path: ctg
+        transformaciones: []
+      planta:
+        json_path: planta
+        transformaciones: []
+      grano:
+        json_path: producto
+        transformaciones:
+        - op: map_values
+          valores:
+            GR-01: soja
+            GR-02: maiz
+            GR-03: trigo
+            GR-04: girasol
+            GR-05: sorgo
+      destino:
+        json_path: destino.nombre
+        transformaciones: []
+      kg_netos:
+        json_path: kilos_netos
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  ventas_insumos:
+    expandir: items
+    ignorar_filas: []
+    columnas:
+      tipo_comprobante:
+        json_path: comprobante.tipo
+        transformaciones:
+        - op: map_values
+          valores:
+            FACTURA_A: A
+            FACTURA_B: B
+      punto_venta:
+        json_path: comprobante.punto_venta
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      numero:
+        json_path: comprobante.numero
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      fecha:
+        json_path: fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+      asociado_id:
+        json_path: cliente.asociado_id
+        transformaciones: []
+      cuit:
+        json_path: cliente.cuit
+        transformaciones: []
+      item:
+        json_path: _item
+        transformaciones: []
+      producto_codigo:
+        json_path: items._item.producto
+        transformaciones: []
+      cantidad:
+        json_path: items._item.cantidad
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      precio_unitario:
+        json_path: items._item.precio_unitario
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      importe:
+        json_path: items._item.subtotal
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  stock_declarado:
+    ignorar_filas: []
+    columnas:
+      planta:
+        json_path: planta
+        transformaciones: []
+      grano:
+        json_path: producto
+        transformaciones:
+        - op: map_values
+          valores:
+            GR-01: soja
+            GR-02: maiz
+            GR-03: trigo
+            GR-04: girasol
+            GR-05: sorgo
+      fecha_cierre:
+        json_path: fecha_cierre
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%Y-%m-%d'
+      kg:
+        json_path: existencia_kg
+        transformaciones:
+        - op: parse_number
+          decimal: .
+propuesta:
+  generado_por: gemini/gemini-3.5-flash-lite
+  generado_el: '2026-12-08'
+  filas_muestra: 20
+  tablas:
+    asociados.json: asociados
+    catalogo_productos.json: ninguna
+    despachos.json: despachos
+    liquidaciones.json: liquidaciones
+    recepciones.json: recepciones
+    stock.json: stock_declarado
+    ventas_insumos.json: ventas_insumos
+  advertencias: []
+revision:
+  asociados:
+    asociado_id:
+      confianza: alta
+      justificacion: El id coincide con el codigo de asociado.
+    cuit:
+      confianza: alta
+      justificacion: El CUIT coincide exactamente.
+    nombre:
+      confianza: alta
+      justificacion: La razon social mapea al nombre del asociado.
+    localidad:
+      confianza: alta
+      justificacion: Se extrae de la ruta del objeto domicilio.
+    provincia:
+      confianza: alta
+      justificacion: Se extrae de la ruta del objeto domicilio.
+    fecha_alta:
+      confianza: alta
+      justificacion: Fecha de alta con formato estandar.
+    fecha_baja:
+      confianza: alta
+      justificacion: Fecha de baja con formato estandar.
+  despachos:
+    numero:
+      confianza: alta
+      justificacion: Numero de despacho directo.
+    fecha:
+      confianza: alta
+      justificacion: Fecha en formato estandar.
+    ctg:
+      confianza: alta
+      justificacion: CTG del despacho directo.
+    planta:
+      confianza: alta
+      justificacion: Planta directa.
+    grano:
+      confianza: alta
+      justificacion: Mapea el codigo de producto al grano correspondiente.
+    destino:
+      confianza: alta
+      justificacion: Destino extraido del objeto anidado.
+    kg_netos:
+      confianza: alta
+      justificacion: Kilos netos como numero.
+  liquidaciones:
+    numero:
+      confianza: alta
+      justificacion: Numero de liquidacion directo.
+    fecha:
+      confianza: alta
+      justificacion: Fecha en formato estandar.
+    asociado_id:
+      confianza: alta
+      justificacion: Asociado id directo.
+    grano:
+      confianza: alta
+      justificacion: Mapea codigo de producto a grano.
+    campania:
+      confianza: alta
+      justificacion: Campania comercial directa.
+    kg:
+      confianza: alta
+      justificacion: Kilos liquidados.
+    precio_tn:
+      confianza: alta
+      justificacion: Valor del precio dentro del objeto precio.
+    moneda:
+      confianza: alta
+      justificacion: Moneda dentro del objeto precio.
+    importe:
+      confianza: alta
+      justificacion: Importe total de la liquidacion.
+  recepciones:
+    numero:
+      confianza: alta
+      justificacion: Identificador interno usado como numero de recepcion.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de recepcion.
+    ctg:
+      confianza: alta
+      justificacion: CTG directo.
+    asociado_id:
+      confianza: alta
+      justificacion: Asociado id directo.
+    planta:
+      confianza: alta
+      justificacion: Planta directa.
+    grano:
+      confianza: alta
+      justificacion: Mapea codigo de producto a grano.
+    campania:
+      confianza: alta
+      justificacion: Campania comercial.
+    kg_brutos:
+      confianza: alta
+      justificacion: Peso bruto desde objeto pesaje.
+    kg_tara:
+      confianza: alta
+      justificacion: Peso tara desde objeto pesaje.
+    humedad:
+      confianza: alta
+      justificacion: Humedad desde objeto analisis.
+    merma_kg:
+      confianza: alta
+      justificacion: Merma desde objeto mermas.
+    kg_netos:
+      confianza: alta
+      justificacion: Kilos netos finales.
+  stock_declarado:
+    planta:
+      confianza: alta
+      justificacion: Planta de acopio.
+    grano:
+      confianza: alta
+      justificacion: Mapea codigo de producto a grano.
+    fecha_cierre:
+      confianza: alta
+      justificacion: Fecha de cierre de stock.
+    kg:
+      confianza: alta
+      justificacion: Existencia en kilos.
+  ventas_insumos:
+    tipo_comprobante:
+      confianza: alta
+      justificacion: Mapea tipo de factura a letra de comprobante.
+    punto_venta:
+      confianza: alta
+      justificacion: Punto de venta del comprobante.
+    numero:
+      confianza: alta
+      justificacion: Numero de factura.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de la factura.
+    asociado_id:
+      confianza: alta
+      justificacion: Id del asociado cliente.
+    cuit:
+      confianza: alta
+      justificacion: CUIT del cliente.
+    item:
+      confianza: alta
+      justificacion: Posicion generada al expandir la lista de items.
+    producto_codigo:
+      confianza: alta
+      justificacion: Codigo del producto dentro del item.
+    producto:
+      confianza: alta
+      justificacion: No viene la descripcion textual del producto, solo el codigo.
+      origen: sin_origen
+    cantidad:
+      confianza: alta
+      justificacion: Cantidad del item.
+    unidad:
+      confianza: alta
+      justificacion: No viene informada la unidad explicitamente en el renglon.
+      origen: sin_origen
+    precio_unitario:
+      confianza: alta
+      justificacion: Precio unitario del item.
+    importe:
+      confianza: alta
+      justificacion: Subtotal del renglon como importe.

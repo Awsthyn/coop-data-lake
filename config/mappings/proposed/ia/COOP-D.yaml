@@ -1,0 +1,437 @@
+# Propuesta original de la IA para COOP-D, sin cambios. No editar: sirve para registrar
+# en docs/mappings-log.md qué cambió una persona antes de aprobar.
+schema_version: 1
+cooperativa: COOP-D
+nombre: Cooperativa Agrícola Ganadera El Ombú Demo
+estado: propuesto
+archivos:
+- patron: ^existencias_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
+  entidad: stock_declarado
+  formato_periodo: '%Y-%m'
+- patron: ^facturacion_insumos_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
+  entidad: ventas_insumos
+  formato_periodo: '%Y-%m'
+- patron: ^ingresos_cereal_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
+  entidad: recepciones
+  formato_periodo: '%Y-%m'
+- patron: ^liquidaciones_productores_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
+  entidad: liquidaciones
+  formato_periodo: '%Y-%m'
+- patron: ^productores_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
+  entidad: asociados
+  formato_periodo: '%Y-%m'
+- patron: ^salidas_cereal_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
+  entidad: despachos
+  formato_periodo: '%Y-%m'
+entidades:
+  asociados:
+    ignorar_filas: []
+    columnas:
+      asociado_id:
+        desde: Código
+        transformaciones: []
+      cuit:
+        desde: CUIT
+        transformaciones: []
+      nombre:
+        desde: Productor
+        transformaciones: []
+      localidad:
+        desde: Localidad
+        transformaciones: []
+      provincia:
+        desde: Provincia
+        transformaciones: []
+      fecha_alta:
+        desde: Ingreso
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+      fecha_baja:
+        desde: Egreso
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+  recepciones:
+    ignorar_filas: []
+    columnas:
+      numero:
+        desde: Ticket
+        transformaciones: []
+      fecha:
+        desde: Fecha Ingreso
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+      ctg:
+        desde: Carta de Porte (CTG)
+        transformaciones: []
+      asociado_id:
+        desde: Código Productor
+        transformaciones: []
+      planta:
+        desde: Planta
+        transformaciones: []
+      grano:
+        desde: Cereal
+        transformaciones: []
+      campania:
+        desde: Campaña
+        transformaciones:
+        - op: map_values
+          valores:
+            2025-2026: 2025/26
+      kg_brutos:
+        desde: Peso Bruto
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      kg_tara:
+        desde: Tara
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      humedad:
+        desde: Humedad
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      merma_kg:
+        desde: Merma Secado
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      kg_netos:
+        desde: Peso Neto
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  liquidaciones:
+    ignorar_filas: []
+    columnas:
+      numero:
+        desde: Liquidación
+        transformaciones: []
+      fecha:
+        desde: Fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+      asociado_id:
+        desde: Código Productor
+        transformaciones: []
+      grano:
+        desde: Cereal
+        transformaciones: []
+      campania:
+        desde: Campaña
+        transformaciones:
+        - op: map_values
+          valores:
+            2025-2026: 2025/26
+      kg:
+        desde: Kilos
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      precio_tn:
+        desde: Precio por Tonelada
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      moneda:
+        desde: Moneda
+        transformaciones: []
+      importe:
+        desde: Total
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  despachos:
+    ignorar_filas: []
+    columnas:
+      numero:
+        desde: Remito
+        transformaciones: []
+      fecha:
+        desde: Fecha Salida
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+      ctg:
+        desde: Carta de Porte (CTG)
+        transformaciones: []
+      planta:
+        desde: Planta
+        transformaciones: []
+      grano:
+        desde: Cereal
+        transformaciones: []
+      destino:
+        desde: Destino
+        transformaciones: []
+      kg_netos:
+        desde: Peso Neto
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  ventas_insumos:
+    ignorar_filas: []
+    columnas:
+      tipo_comprobante:
+        desde: Tipo
+        transformaciones:
+        - op: map_values
+          valores:
+            Factura A: A
+            Factura B: B
+        - op: extract
+          patron: Factura (?P<valor>[A-B])
+      punto_venta:
+        desde: Punto de Venta
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      numero:
+        desde: Número
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      fecha:
+        desde: Fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+      asociado_id:
+        desde: Código Productor
+        transformaciones: []
+      cuit:
+        desde: CUIT
+        transformaciones: []
+      producto:
+        desde: Producto
+        transformaciones: []
+      cantidad:
+        desde: Cantidad
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      unidad:
+        desde: Unidad
+        transformaciones: []
+      precio_unitario:
+        desde: Precio Unitario
+        transformaciones:
+        - op: parse_number
+          decimal: .
+      importe:
+        desde: Total
+        transformaciones:
+        - op: parse_number
+          decimal: .
+  stock_declarado:
+    ignorar_filas: []
+    columnas:
+      planta:
+        desde: Planta
+        transformaciones: []
+      grano:
+        desde: Cereal
+        transformaciones: []
+      fecha_cierre:
+        desde: Fecha
+        transformaciones:
+        - op: parse_date
+          formatos:
+          - '%d-%m-%Y'
+      kg:
+        desde: Toneladas
+        transformaciones:
+        - op: parse_number
+          decimal: .
+        - op: unit
+          de: t
+          a: kg
+propuesta:
+  generado_por: gemini/gemini-3.5-flash-lite
+  generado_el: '2026-12-08'
+  filas_muestra: 20
+  tablas:
+    existencias_AAAA-MM.csv: stock_declarado
+    facturacion_insumos_AAAA-MM.csv: ventas_insumos
+    ingresos_cereal_AAAA-MM.csv: recepciones
+    liquidaciones_productores_AAAA-MM.csv: liquidaciones
+    productores_AAAA-MM.csv: asociados
+    salidas_cereal_AAAA-MM.csv: despachos
+  advertencias: []
+revision:
+  stock_declarado:
+    planta:
+      confianza: alta
+      justificacion: El nombre de la columna coincide exactamente con la entidad.
+    grano:
+      confianza: alta
+      justificacion: Cereal mapea directamente al grano del formato común.
+    fecha_cierre:
+      confianza: alta
+      justificacion: La fecha de existencia requiere parseo al formato común.
+    kg:
+      confianza: alta
+      justificacion: Las existencias vienen en toneladas y deben convertirse a kilos.
+  ventas_insumos:
+    tipo_comprobante:
+      confianza: alta
+      justificacion: Tipo de comprobante se mapea a la letra correspondiente.
+    punto_venta:
+      confianza: alta
+      justificacion: Punto de venta es numérico.
+    numero:
+      confianza: alta
+      justificacion: Número de factura es numérico.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de la factura.
+    asociado_id:
+      confianza: alta
+      justificacion: Código del productor corresponde al asociado_id.
+    cuit:
+      confianza: alta
+      justificacion: CUIT de la factura.
+    item:
+      confianza: baja
+      justificacion: la IA no propuso origen para esta columna
+      origen: sin_origen
+    producto_codigo:
+      confianza: alta
+      justificacion: No viene código de producto en la fuente.
+      origen: sin_origen
+    producto:
+      confianza: alta
+      justificacion: Descripción del producto.
+    cantidad:
+      confianza: alta
+      justificacion: Cantidad vendida.
+    unidad:
+      confianza: alta
+      justificacion: Unidad de medida.
+    precio_unitario:
+      confianza: alta
+      justificacion: Precio unitario.
+    importe:
+      confianza: alta
+      justificacion: Importe total del renglón.
+  recepciones:
+    numero:
+      confianza: alta
+      justificacion: Número de ticket interno de recepción.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de ingreso del camión.
+    ctg:
+      confianza: alta
+      justificacion: Código de Trazabilidad de Granos.
+    asociado_id:
+      confianza: alta
+      justificacion: Código del productor asociado.
+    planta:
+      confianza: alta
+      justificacion: Planta de acopio receptora.
+    grano:
+      confianza: alta
+      justificacion: Grano recibido.
+    campania:
+      confianza: alta
+      justificacion: Campaña comercial adaptada al formato común.
+    kg_brutos:
+      confianza: alta
+      justificacion: Peso bruto en kilos.
+    kg_tara:
+      confianza: alta
+      justificacion: Tara en kilos.
+    humedad:
+      confianza: alta
+      justificacion: Humedad porcentual.
+    merma_kg:
+      confianza: alta
+      justificacion: Merma por secado en kilos.
+    kg_netos:
+      confianza: alta
+      justificacion: Kilos netos acreditados.
+  liquidaciones:
+    numero:
+      confianza: alta
+      justificacion: Número de liquidación.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de la liquidación.
+    asociado_id:
+      confianza: alta
+      justificacion: Código del asociado.
+    grano:
+      confianza: alta
+      justificacion: Grano liquidado.
+    campania:
+      confianza: alta
+      justificacion: Campaña comercial.
+    kg:
+      confianza: alta
+      justificacion: Kilos liquidados.
+    precio_tn:
+      confianza: alta
+      justificacion: Precio por tonelada.
+    moneda:
+      confianza: alta
+      justificacion: Moneda de la transacción.
+    importe:
+      confianza: alta
+      justificacion: Importe total.
+  asociados:
+    asociado_id:
+      confianza: alta
+      justificacion: Código del asociado.
+    cuit:
+      confianza: alta
+      justificacion: CUIT del asociado.
+    nombre:
+      confianza: alta
+      justificacion: Nombre o razón social del productor.
+    localidad:
+      confianza: alta
+      justificacion: Localidad del domicilio.
+    provincia:
+      confianza: alta
+      justificacion: Provincia del domicilio.
+    fecha_alta:
+      confianza: alta
+      justificacion: Fecha de ingreso como asociado.
+    fecha_baja:
+      confianza: alta
+      justificacion: Fecha de egreso o baja.
+  despachos:
+    numero:
+      confianza: alta
+      justificacion: Número de remito del despacho.
+    fecha:
+      confianza: alta
+      justificacion: Fecha de salida del despacho.
+    ctg:
+      confianza: alta
+      justificacion: CTG de la carta de porte.
+    planta:
+      confianza: alta
+      justificacion: Planta de origen.
+    grano:
+      confianza: alta
+      justificacion: Grano despachado.
+    destino:
+      confianza: alta
+      justificacion: Destino del camión.
+    kg_netos:
+      confianza: alta
+      justificacion: Kilos netos despachados.
