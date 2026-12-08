@@ -408,16 +408,12 @@ def _print_dry_run(report: DryRunReport) -> None:
         side = Table(title=f"Ejemplo: {example.entidad}, {where}, fila {example.fila}")
         for header in ("Columna original", "Valor original", "Columna común", "Valor transformado"):
             side.add_column(header)
-        original = list(example.original.items())
-        transformed = list(example.transformada.items())
-        for i in range(max(len(original), len(transformed))):
-            left = original[i] if i < len(original) else ("", "")
-            right = transformed[i] if i < len(transformed) else ("", "")
+        for line in example.columnas:
             side.add_row(
-                left[0],
-                _cell(left[1]) if left[0] else "",
-                right[0],
-                _cell(right[1]) if right[0] else "",
+                line.origen or "-",
+                _cell(line.valor_original) if line.origen else "",
+                line.comun or "(no se usa)",
+                _cell(line.valor_transformado) if line.comun else "",
             )
         console.print(side)
 

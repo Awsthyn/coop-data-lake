@@ -19,6 +19,7 @@ from lake.contracts import (
     UNCLASSIFIED,
     CanonicalEntity,
     Contract,
+    EntityMapping,
 )
 from lake.ingest import catalog
 from lake.mapping.proposal import (
@@ -32,11 +33,14 @@ from lake.mapping.suggest import MappingError
 from lake.paths import LakePaths
 from lake.quality.schema import CanonicalSchema, References
 from lake.transform import (
+    ITEM_KEY,
     LINEAGE,
     MappingMismatchError,
+    SourceRow,
     check_contract,
     classify,
     current_batches,
+    raw_value,
     read_records,
     read_source_rows,
     transform_batch,
@@ -58,6 +62,16 @@ class EntityDryRun:
 
 
 @dataclass
+class ExampleColumn:
+    """One line of an example: a common column next to the source text it was built from."""
+
+    comun: str | None  # None: a source column the contract does not read
+    origen: str | None  # None: a common column not read from the file; "a + b" for concat
+    valor_original: object
+    valor_transformado: object
+
+
+@dataclass
 class Example:
     entidad: str
     archivo: str
@@ -65,6 +79,7 @@ class Example:
     fila: int
     original: dict[str, object]
     transformada: dict[str, object]
+    columnas: list[ExampleColumn] = field(default_factory=lambda: [])
 
 
 @dataclass
@@ -139,22 +154,72 @@ def dry_run(
         summary.cuarentena.update(str(q["motivo_codigo"]) for q in result.quarantine)
         pool = candidates.setdefault(entity, [])
         if len(pool) < examples and result.valid:
-            originals = {r.number: r.values for r in read_source_rows(batch, records, mapping).rows}
-            for row in result.valid[: examples - len(pool)]:
-                number = int(str(row["_source_row"]))
+            sources = read_source_rows(batch, records, mapping).rows
+            for source, row in _paired(sources, result.valid)[: examples - len(pool)]:
                 pool.append(
                     Example(
                         entity,
                         batch.archivo,
                         batch.hoja,
-                        number,
-                        originals.get(number, {}),
+                        source.number,
+                        source.values,
                         {k: v for k, v in row.items() if k not in LINEAGE_NAMES},
+                        _example_columns(mapping, source, row),
                     )
                 )
     return DryRunReport(
         contract.cooperativa, entities, sorted(set(unmatched)), _spread(candidates, examples)
     )
+
+
+def _paired(
+    sources: list[SourceRow], valid: list[dict[str, object]]
+) -> list[tuple[SourceRow, dict[str, object]]]:
+    """Each valid row with the source row it came from.
+
+    An expanded JSON list gives several source rows with the same number, in order; when
+    one of them went to quarantine the order no longer tells which is which, so that
+    source row is not used as an example.
+    """
+    by_number: dict[int, list[SourceRow]] = {}
+    for source in sources:
+        by_number.setdefault(source.number, []).append(source)
+    valid_per_number = Counter(int(str(row["_source_row"])) for row in valid)
+    taken: Counter[int] = Counter()
+    pairs: list[tuple[SourceRow, dict[str, object]]] = []
+    for row in valid:
+        number = int(str(row["_source_row"]))
+        candidates = by_number.get(number, [])
+        if len(candidates) != valid_per_number[number]:
+            continue
+        pairs.append((candidates[taken[number]], row))
+        taken[number] += 1
+    return pairs
+
+
+def _example_columns(
+    mapping: EntityMapping, source: SourceRow, row: dict[str, object]
+) -> list[ExampleColumn]:
+    """Common columns in output order, each next to its source; then unused source columns."""
+    lines: list[ExampleColumn] = []
+    read: set[str] = set()
+    for name, value in row.items():
+        if name in LINEAGE_NAMES:
+            continue
+        column = mapping.columnas.get(name)
+        if column is None:
+            lines.append(ExampleColumn(name, None, None, value))
+            continue
+        read.update(column.sources)
+        read.update(s.split(".")[0] for s in column.sources)  # JSON path roots
+        lines.append(
+            ExampleColumn(name, " + ".join(column.sources), raw_value(column, source.values), value)
+        )
+    for key, value in source.values.items():
+        if key in read or key == ITEM_KEY or isinstance(value, dict | list):
+            continue
+        lines.append(ExampleColumn(None, key, value, None))
+    return lines
 
 
 def _spread(candidates: dict[str, list[Example]], limit: int) -> list[Example]:

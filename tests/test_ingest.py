@@ -10,7 +10,7 @@ from typer.testing import CliRunner
 
 from lake import arrow
 from lake.cli import app
-from lake.contracts import Contract, load_contract
+from lake.contracts import CANONICAL_ENTITIES, Contract, load_contract
 from lake.generator.model import AnswerRow
 from lake.ingest import IngestReport, ingest_folder, status
 from lake.ingest.readers import detect_delimiter
@@ -18,6 +18,7 @@ from lake.paths import LakePaths
 
 COOPS = ("COOP-A", "COOP-B", "COOP-C", "COOP-D")
 PERIODS = ("2026-04", "2026-05")
+NO_CONTRACT = "COOP-D"  # ingested as before `lake map-approve COOP-D`
 
 
 def _query(
@@ -41,13 +42,17 @@ def _bronze_rows(paths: LakePaths) -> int:
 def lake(
     generated: tuple[Path, list[AnswerRow]], tmp_path_factory: pytest.TempPathFactory
 ) -> LakePaths:
-    """The generated landing, copied aside and fully ingested (both months, four coops)."""
+    """The generated landing, copied aside and fully ingested (both months, four coops).
+
+    COOP-D is ingested without its contract, so it plays the cooperative that has none.
+    """
     source, _ = generated
     paths = LakePaths(tmp_path_factory.mktemp("lake"))
     shutil.copytree(source / "landing", paths.landing)
     for coop in COOPS:
         for period in PERIODS:
-            ingest_folder(coop, paths.landing / coop / period, paths)
+            folder = paths.landing / coop / period
+            ingest_folder(coop, folder, paths, use_contract=coop != NO_CONTRACT)
     return paths
 
 
@@ -203,6 +208,20 @@ def test_coop_without_contract_lands_unclassified(lake: LakePaths) -> None:
     """Protects ADR-004 (no contract, no mapping); rejects guessing COOP-D's entities."""
     entities = _query(lake, "SELECT DISTINCT entidad FROM batches WHERE cooperativa = 'COOP-D'")
     assert entities == [("sin_clasificar",)]
+
+
+def test_approved_contract_classifies_coop_d(
+    generated: tuple[Path, list[AnswerRow]], tmp_path: Path
+) -> None:
+    """Protects map-approve's effect; rejects COOP-D unclassified despite its approved contract."""
+    source, _ = generated
+    paths = _small_lake(tmp_path)
+    for period in PERIODS:
+        folder = paths.landing / "COOP-D" / period
+        shutil.copytree(source / "landing" / "COOP-D" / period, folder)
+        ingest_folder("COOP-D", folder, paths)
+    entities = _query(paths, "SELECT DISTINCT entidad FROM batches ORDER BY 1")
+    assert [e for (e,) in entities] == sorted(CANONICAL_ENTITIES)
 
 
 def test_unreadable_file_is_registered_with_errors(tmp_path: Path) -> None:

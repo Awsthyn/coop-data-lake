@@ -1,11 +1,13 @@
-# Contrato de ingesta PROPUESTO por el asistente de mapeo (IA) para COOP-D.
-# No se aplica: revisalo, editalo si hace falta, probalo con `lake map-dry-run COOP-D`
-# y aprobalo con `lake map-approve COOP-D --by "Nombre"`.
-# `revision` tiene la confianza y la justificación de la IA para cada columna común.
+# Contrato de ingesta de COOP-D, propuesto por el asistente de mapeo
+# (gemini/gemini-3.5-flash-lite, 2026-12-08) y aprobado por Agustín Wagner el
+# 2026-12-08. Los cambios hechos a mano están en docs/mappings-log.md.
 schema_version: 1
 cooperativa: COOP-D
 nombre: Cooperativa Agrícola Ganadera El Ombú Demo
-estado: propuesto
+estado: aprobado
+aprobado_por: Agustín Wagner
+aprobado_el: '2026-12-08'
+version: 1
 archivos:
 - patron: ^existencias_(?P<periodo>\d{4}-\d{2})( - CORREGIDA)?\.csv$
   entidad: stock_declarado
@@ -192,8 +194,6 @@ entidades:
           valores:
             Factura A: A
             Factura B: B
-        - op: extract
-          patron: Factura (?P<valor>[A-B])
       punto_venta:
         desde: Punto de Venta
         transformaciones:
@@ -260,180 +260,3 @@ entidades:
         - op: unit
           de: t
           a: kg
-propuesta:
-  generado_por: gemini/gemini-3.5-flash-lite
-  generado_el: '2026-12-08'
-  filas_muestra: 20
-  tablas:
-    existencias_AAAA-MM.csv: stock_declarado
-    facturacion_insumos_AAAA-MM.csv: ventas_insumos
-    ingresos_cereal_AAAA-MM.csv: recepciones
-    liquidaciones_productores_AAAA-MM.csv: liquidaciones
-    productores_AAAA-MM.csv: asociados
-    salidas_cereal_AAAA-MM.csv: despachos
-  advertencias: []
-revision:
-  stock_declarado:
-    planta:
-      confianza: alta
-      justificacion: El nombre de la columna coincide exactamente con la entidad.
-    grano:
-      confianza: alta
-      justificacion: Cereal mapea directamente al grano del formato común.
-    fecha_cierre:
-      confianza: alta
-      justificacion: La fecha de existencia requiere parseo al formato común.
-    kg:
-      confianza: alta
-      justificacion: Las existencias vienen en toneladas y deben convertirse a kilos.
-  ventas_insumos:
-    tipo_comprobante:
-      confianza: alta
-      justificacion: Tipo de comprobante se mapea a la letra correspondiente.
-    punto_venta:
-      confianza: alta
-      justificacion: Punto de venta es numérico.
-    numero:
-      confianza: alta
-      justificacion: Número de factura es numérico.
-    fecha:
-      confianza: alta
-      justificacion: Fecha de la factura.
-    asociado_id:
-      confianza: alta
-      justificacion: Código del productor corresponde al asociado_id.
-    cuit:
-      confianza: alta
-      justificacion: CUIT de la factura.
-    item:
-      confianza: baja
-      justificacion: la IA no propuso origen para esta columna
-      origen: sin_origen
-    producto_codigo:
-      confianza: alta
-      justificacion: No viene código de producto en la fuente.
-      origen: sin_origen
-    producto:
-      confianza: alta
-      justificacion: Descripción del producto.
-    cantidad:
-      confianza: alta
-      justificacion: Cantidad vendida.
-    unidad:
-      confianza: alta
-      justificacion: Unidad de medida.
-    precio_unitario:
-      confianza: alta
-      justificacion: Precio unitario.
-    importe:
-      confianza: alta
-      justificacion: Importe total del renglón.
-  recepciones:
-    numero:
-      confianza: alta
-      justificacion: Número de ticket interno de recepción.
-    fecha:
-      confianza: alta
-      justificacion: Fecha de ingreso del camión.
-    ctg:
-      confianza: alta
-      justificacion: Código de Trazabilidad de Granos.
-    asociado_id:
-      confianza: alta
-      justificacion: Código del productor asociado.
-    planta:
-      confianza: alta
-      justificacion: Planta de acopio receptora.
-    grano:
-      confianza: alta
-      justificacion: Grano recibido.
-    campania:
-      confianza: alta
-      justificacion: Campaña comercial adaptada al formato común.
-    kg_brutos:
-      confianza: alta
-      justificacion: Peso bruto en kilos.
-    kg_tara:
-      confianza: alta
-      justificacion: Tara en kilos.
-    humedad:
-      confianza: alta
-      justificacion: Humedad porcentual.
-    merma_kg:
-      confianza: alta
-      justificacion: Merma por secado en kilos.
-    kg_netos:
-      confianza: alta
-      justificacion: Kilos netos acreditados.
-  liquidaciones:
-    numero:
-      confianza: alta
-      justificacion: Número de liquidación.
-    fecha:
-      confianza: alta
-      justificacion: Fecha de la liquidación.
-    asociado_id:
-      confianza: alta
-      justificacion: Código del asociado.
-    grano:
-      confianza: alta
-      justificacion: Grano liquidado.
-    campania:
-      confianza: alta
-      justificacion: Campaña comercial.
-    kg:
-      confianza: alta
-      justificacion: Kilos liquidados.
-    precio_tn:
-      confianza: alta
-      justificacion: Precio por tonelada.
-    moneda:
-      confianza: alta
-      justificacion: Moneda de la transacción.
-    importe:
-      confianza: alta
-      justificacion: Importe total.
-  asociados:
-    asociado_id:
-      confianza: alta
-      justificacion: Código del asociado.
-    cuit:
-      confianza: alta
-      justificacion: CUIT del asociado.
-    nombre:
-      confianza: alta
-      justificacion: Nombre o razón social del productor.
-    localidad:
-      confianza: alta
-      justificacion: Localidad del domicilio.
-    provincia:
-      confianza: alta
-      justificacion: Provincia del domicilio.
-    fecha_alta:
-      confianza: alta
-      justificacion: Fecha de ingreso como asociado.
-    fecha_baja:
-      confianza: alta
-      justificacion: Fecha de egreso o baja.
-  despachos:
-    numero:
-      confianza: alta
-      justificacion: Número de remito del despacho.
-    fecha:
-      confianza: alta
-      justificacion: Fecha de salida del despacho.
-    ctg:
-      confianza: alta
-      justificacion: CTG de la carta de porte.
-    planta:
-      confianza: alta
-      justificacion: Planta de origen.
-    grano:
-      confianza: alta
-      justificacion: Grano despachado.
-    destino:
-      confianza: alta
-      justificacion: Destino del camión.
-    kg_netos:
-      confianza: alta
-      justificacion: Kilos netos despachados.

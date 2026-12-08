@@ -12,7 +12,7 @@ from typer.testing import CliRunner
 from lake import arrow
 from lake.cli import app
 from lake.config import ConfigError, load_quality
-from lake.contracts import CANONICAL_ENTITIES, ParseNumber, Unit, load_contract
+from lake.contracts import CANONICAL_ENTITIES, CONTRACTS_DIR, ParseNumber, Unit, load_contract
 from lake.generator.model import AnswerRow
 from lake.ingest import ingest_folder
 from lake.paths import LakePaths
@@ -29,7 +29,7 @@ from lake.quality.scores import timeliness
 from lake.transform import check_contract
 from lake.transform.ops import apply, parse_date, parse_number
 
-CONTRACTED = ("COOP-A", "COOP-B", "COOP-C")
+CONTRACTED = ("COOP-A", "COOP-B", "COOP-C", "COOP-D")  # COOP-D: approved with map-approve
 # Reception dates of the demo (supuesto del escenario): COOP-B sends late, and re-sends April
 # corrected together with May.
 RECEIVED = {
@@ -42,11 +42,12 @@ PERIODS = ("2026-04", "2026-05")
 JARGON = ("cuarentena", "silver", "bronze", "parquet", "lote", "contrato", "batch", "_source")
 
 
-def _ingest(paths: LakePaths, coops: tuple[str, ...]) -> None:
+def _ingest(paths: LakePaths, coops: tuple[str, ...], use_contract: bool = True) -> None:
     for coop in coops:
         for period, day in zip(PERIODS, RECEIVED[coop], strict=True):
             when = datetime.combine(date.fromisoformat(day), datetime.min.time(), UTC)
-            ingest_folder(coop, paths.landing / coop / period, paths, received=when)
+            folder = paths.landing / coop / period
+            ingest_folder(coop, folder, paths, use_contract=use_contract, received=when)
 
 
 def _lake(source: Path, target: Path, coops: tuple[str, ...]) -> LakePaths:
@@ -101,16 +102,15 @@ def test_every_planted_quality_error_is_quarantined_with_its_reason(
     _, answers = generated
     quality = [a for a in answers if a.tipo == "calidad"]
     expected = [a for a in quality if a.cooperativa in CONTRACTED]
-    pending = [a for a in quality if a.cooperativa not in CONTRACTED]
+    assert len(expected) == len(quality)  # every cooperative has an approved contract
     reasons = {_place(r): str(r["motivo_codigo"]) for r in _quarantine(paths)}
     detected = [a for a in expected if reasons.get(_answer_place(a)) == a.codigo]
     rate = len(detected) / len(expected)
     with capsys.disabled():
         print(
-            f"\nErrores de calidad detectados con el motivo esperado (COOP-A, B y C): "
+            f"\nErrores de calidad detectados con el motivo esperado (COOP-A, B, C y D): "
             f"{len(detected)}/{len(expected)} = {100 * rate:.1f} %"
         )
-        print(f"COOP-D (sin contrato aprobado, queda para D4): {len(pending)} errores pendientes")
     missed = [a for a in expected if a not in detected]
     assert rate == 1.0, missed
 
@@ -177,9 +177,20 @@ def test_only_current_batches_reach_silver(built: tuple[LakePaths, BuildOutcome]
     assert "COOP-B/2026-05/Planilla Abril 2026 - CORREGIDA.xlsx" in files
 
 
-def test_coop_without_contract_stays_in_bronze(built: tuple[LakePaths, BuildOutcome]) -> None:
+def test_coop_without_contract_stays_in_bronze(
+    generated: tuple[Path, list[AnswerRow]], tmp_path: Path
+) -> None:
     """Protects ADR-004; rejects COOP-D data in silver without an approved contract."""
-    paths, outcome = built
+    source, _ = generated
+    paths = LakePaths(tmp_path / "data")
+    shutil.copytree(source / "landing" / "COOP-D", paths.landing / "COOP-D")
+    _ingest(paths, ("COOP-D",), use_contract=False)
+    contracts = tmp_path / "mappings"  # the repository's contracts, before COOP-D's approval
+    contracts.mkdir()
+    for path in CONTRACTS_DIR.glob("*.yaml"):
+        if path.stem != "COOP-D":
+            shutil.copy(path, contracts / path.name)
+    outcome = build(paths, contracts_dir=contracts)
     assert outcome.report.sin_contrato == {"COOP-D": 12}
     assert "COOP-D" not in {r["cooperativa_id"] for r in _silver(paths)}
 
@@ -200,7 +211,7 @@ def test_build_is_idempotent(built: tuple[LakePaths, BuildOutcome]) -> None:
     assert sum(len(r.valid) for r in second.report.results) == sum(
         len(r.valid) for r in first.report.results
     )
-    assert len(_quarantine(paths)) == 16
+    assert len(_quarantine(paths)) == 21  # 16 planted in COOP-A/B/C, 5 in COOP-D
 
 
 def test_catalog_views(built: tuple[LakePaths, BuildOutcome]) -> None:
@@ -215,7 +226,8 @@ def test_catalog_views(built: tuple[LakePaths, BuildOutcome]) -> None:
         (scores,) = con.execute("SELECT count(*) FROM quality_scores").fetchone() or (0,)
     finally:
         con.close()
-    assert int(str(count)) > 8000 and int(str(quarantined)) == 14 and int(str(scores)) == 35
+    # 14 planted reception errors in COOP-A/B/C plus 5 in COOP-D; one score per current batch
+    assert int(str(count)) > 8000 and int(str(quarantined)) == 19 and int(str(scores)) == 47
 
 
 # --- a format change -----------------------------------------------------------------------
@@ -316,7 +328,7 @@ def test_repository_contracts_match_the_common_format() -> None:
         contract = load_contract(coop)
         assert contract is not None and contract.version is not None
         check_contract(contract, schemas)
-    assert load_contract("COOP-D") is None
+        assert contract.aprobado_por and contract.aprobado_el is not None
 
 
 # --- transformations and types -------------------------------------------------------------

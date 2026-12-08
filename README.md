@@ -34,7 +34,7 @@ uv run lake quality-report COOP-B     # reports/calidad_COOP-B_2026-05.md y .xls
 
 ### Asistente de mapeo (cooperativa nueva)
 
-COOP-D llega sin contrato: sus lotes quedan en bronze sin clasificar. El asistente propone un contrato con IA, una persona lo prueba y lo aprueba (ADR-004 y ADR-009):
+COOP-D llegó sin contrato: sus lotes quedaban en bronze sin clasificar. El asistente propuso un contrato con IA y una persona lo probó, lo corrigió y lo aprobó (ADR-004 y ADR-009); el contrato está en [config/mappings/COOP-D.yaml](config/mappings/COOP-D.yaml) y el cambio hecho a mano, en [docs/mappings-log.md](docs/mappings-log.md). Para una cooperativa nueva, el recorrido es:
 
 ```bash
 uv run lake map-suggest COOP-D        # IA: escribe config/mappings/proposed/COOP-D.yaml (no se aplica)

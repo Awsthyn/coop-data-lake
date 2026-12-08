@@ -13,7 +13,7 @@ Dos lotes mensuales (abril y mayo de 2026, cosecha gruesa) para cuatro cooperati
 | COOP-C Santa Clara Demo | JSON anidado con un sobre (`cooperativa`, `periodo`, `cantidad`), fechas ISO, granos e insumos por código con catálogo aparte, facturas con varios ítems | `asociados.json`, `recepciones.json`, `liquidaciones.json`, `despachos.json`, `ventas_insumos.json` y `stock.json` (más `catalogo_productos.json` en el primer lote) |
 | COOP-D El Ombú Demo | CSV con `,`, UTF-8 con BOM, `dd-mm-aaaa`, punto decimal, encabezados largos, nombres de archivo que no coinciden con las entidades y **stock en toneladas** | `productores_`, `ingresos_cereal_`, `liquidaciones_productores_`, `salidas_cereal_`, `facturacion_insumos_` y `existencias_` + `AAAA-MM.csv` |
 
-COOP-D no tiene contrato de ingesta: es la que se incorpora con el asistente de mapeo.
+COOP-D llegó sin contrato de ingesta: se incorporó con el asistente de mapeo. Su contrato lo propuso la IA y lo aprobó una persona (ver [mappings-log.md](mappings-log.md)).
 
 ## Cómo se arma cada dato
 

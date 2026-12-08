@@ -133,7 +133,9 @@ def _without(answer: ContractProposal, entity: str, column: str) -> ContractProp
 def _ingest_all(paths: LakePaths, coops: tuple[str, ...]) -> None:
     for coop in coops:
         for period in ("2026-04", "2026-05"):
-            ingest_folder(coop, paths.landing / coop / period, paths)
+            # COOP-D is ingested as before its contract was approved: the assistant's input.
+            use_contract = coop != "COOP-D"
+            ingest_folder(coop, paths.landing / coop / period, paths, use_contract=use_contract)
 
 
 @pytest.fixture(scope="module")
@@ -308,6 +310,55 @@ def test_dry_run_writes_nothing(lake: LakePaths, tmp_path: Path) -> None:
     assert report.obligatorias_sin_origen == {}
     assert len(report.ejemplos) == 5
     assert all(e.original and e.transformada for e in report.ejemplos)
+
+
+def test_dry_run_example_pairs_columns_by_contract(lake: LakePaths, tmp_path: Path) -> None:
+    """Protects dry-run examples; rejects a source column shown next to the wrong common one."""
+    where = _proposal_dir(tmp_path)
+    _suggest(lake, where, coop_d_answer())
+    contract = load_proposal("COOP-D", where).contract()
+    report = dry_run(lake, contract, load_schemas(), default_references(), examples=30)
+    assert {e.entidad for e in report.ejemplos} == set(contract.entidades)
+    for example in report.ejemplos:
+        mapping = contract.entidades[example.entidad]  # pyright: ignore[reportArgumentType]
+        shown = [line.origen for line in example.columnas if line.origen]
+        assert sorted(shown) == sorted(example.original)  # every source column, once
+        for line in example.columnas:
+            if line.comun is None or line.origen is None:
+                continue
+            assert line.origen == mapping.columnas[line.comun].desde
+            assert line.valor_original == (example.original[line.origen] or None)  # blank: None
+            assert line.valor_transformado == example.transformada[line.comun]
+    fecha = next(
+        line
+        for e in report.ejemplos
+        if e.entidad == "recepciones"
+        for line in e.columnas
+        if line.comun == "fecha"
+    )
+    assert fecha.origen == "Fecha Ingreso"
+
+
+def test_dry_run_example_keeps_each_expanded_item(
+    generated: tuple[Path, list[AnswerRow]], tmp_path: Path
+) -> None:
+    """Protects examples of expanded JSON lists; rejects showing another item's source values."""
+    source, _ = generated
+    paths = LakePaths(tmp_path / "lake")
+    shutil.copytree(source / "landing" / "COOP-C", paths.landing / "COOP-C")
+    _ingest_all(paths, ("COOP-C",))
+    contract = load_contract("COOP-C")
+    assert contract is not None
+    report = dry_run(paths, contract, load_schemas(), default_references(), examples=30)
+    sales = [e for e in report.ejemplos if e.entidad == "ventas_insumos"]
+    rows = [e.fila for e in sales]
+    assert len(rows) > len(set(rows))  # a record with several items is among the examples
+    for example in sales:
+        lines = {line.comun: line for line in example.columnas if line.comun}
+        assert str(lines["item"].valor_original) == str(lines["item"].valor_transformado)
+        for name in ("cantidad", "importe"):
+            line = lines[name]
+            assert float(str(line.valor_original)) == float(str(line.valor_transformado))
 
 
 # --- approval ------------------------------------------------------------------------------
