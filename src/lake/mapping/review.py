@@ -48,6 +48,16 @@ from lake.transform import (
 
 EXAMPLES = 5
 MAPPINGS_LOG = Path("docs/mappings-log.md")
+AI_ARCHIVE = Path("historial") / "ia"  # under the contracts folder: approved AI originals
+
+
+def archived_ai_proposal(
+    cooperativa: str, version: int, contracts_dir: Path = CONTRACTS_DIR
+) -> Path:
+    """Where `map-approve` keeps the AI's untouched proposal behind an approved version."""
+    return contracts_dir / AI_ARCHIVE / f"{cooperativa}.v{version}.yaml"
+
+
 LINEAGE_NAMES = {name for name, _ in LINEAGE} | {"cooperativa_id", "periodo_declarado"}
 
 
@@ -247,6 +257,7 @@ class ApproveResult:
     contract: Contract
     cambios: list[str] | None  # None: the AI's original was not there to compare
     report: DryRunReport
+    propuesta_ia: Path | None = None  # the AI's original, archived next to the contracts
 
 
 def hand_changes(original: Contract, reviewed: Contract) -> list[str]:
@@ -331,8 +342,12 @@ def approve(
     )
     _append_log(log_path, approved, proposal, report, changes)
     where.proposal(cooperativa).unlink()
-    original_path.unlink(missing_ok=True)
-    return ApproveResult(target, approved, changes, report)
+    if original_path.exists():
+        archive = archived_ai_proposal(cooperativa, version, contracts_dir)
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        original_path.replace(archive)
+    archived = archived_ai_proposal(cooperativa, version, contracts_dir)
+    return ApproveResult(target, approved, changes, report, archived if archived.exists() else None)
 
 
 def _approved_header(proposal: ProposalFile, approver: str, today: date) -> str:

@@ -11,6 +11,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.4",
+    "streamlit>=1.68.0",
     "typer>=0.29.3",
     "tzdata>=2026.6",
 ]
@@ -34,6 +35,7 @@ dev = [
 
 [tool.ruff]
 line-length = 100
+src = [".", "src", "app"]
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -41,7 +43,8 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "PTH", "C4", "PL"]
 ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0915", "PLR0912", "PLR0911"]
 
 [tool.pyright]
-include = ["src", "tests", "evals"]
+include = ["src", "tests", "evals", "app"]
+extraPaths = ["src", "app"]  # the dashboard pages import app/comun.py as Streamlit runs them
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 venvPath = "."

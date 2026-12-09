@@ -4,7 +4,7 @@
 
 Lago de datos de auditoría para una federación de cooperativas agropecuarias: recibe los datos que mandan cooperativas con sistemas distintos, los guarda tal cual llegaron, los normaliza a un formato común, valida su calidad y corre pruebas de auditoría que generan hallazgos con evidencia hasta el archivo y la fila de origen.
 
-Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad, el informe de calidad para cada cooperativa, el asistente de mapeo con IA, los modelos gold, las ocho pruebas de auditoría con sus hallazgos y el informe de auditoría. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
+Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad, el informe de calidad para cada cooperativa, el asistente de mapeo con IA, los modelos gold, las ocho pruebas de auditoría con sus hallazgos, el informe de auditoría y el tablero. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
 
 ```bash
 uv sync
@@ -15,7 +15,7 @@ uv run pytest
 
 ### Demo de punta a punta
 
-Las fechas de recepción son un **supuesto del escenario**: COOP-B manda tarde y reenvía abril corregido junto con mayo.
+Las fechas de recepción son un **supuesto del escenario** (también están en `config/demo.yaml`, que usa el tablero): COOP-B manda tarde y reenvía abril corregido junto con mayo.
 
 ```bash
 uv run lake ingest COOP-A data/landing/COOP-A/2026-04 --recibido-el 2026-05-07
@@ -62,6 +62,24 @@ uv run python -m evals.audit_eval     # hallazgos contra el answer key: sección
 - Cada hallazgo lleva un id estable (hash de la prueba y de sus filas de origen), un estado (`abierto` la primera vez; se conserva entre corridas) y el linaje de **todas** las filas que lo explican.
 - Tolerancias, severidades, tabla de mermas y precios de referencia se leen de `config/`; ninguno está escrito en el SQL. Ninguna prueba lee filas en cuarentena.
 - La evaluación (sin IA, corre en CI) exige recall 100 % y cero falsos positivos sobre los 24 errores de auditoría plantados. Resultado actual en [evals/RESULTS.md](evals/RESULTS.md).
+
+### Tablero
+
+```bash
+uv run streamlit run app/Inicio.py
+```
+
+Si todavía no existe `data/gold`, el tablero arma el lago al arrancar (ingesta los envíos de `config/demo.yaml`, `lake build` y `lake audit`). Páginas:
+
+1. **Resumen:** cooperativas, último lote, puntaje de calidad y hallazgos abiertos por severidad, con semáforo.
+2. **Cooperativa:** las cinco dimensiones de calidad, los lotes recibidos (con duplicados omitidos y reemplazos), las filas en cuarentena con su motivo y la descarga del reporte de calidad.
+3. **Hallazgos:** tabla filtrable con descarga a Excel; el detalle de cada uno con su pedido a la cooperativa y la evidencia como llegó (desde bronze), con archivo y fila.
+4. **Stock:** conciliación por planta y grano, con las diferencias fuera de tolerancia resaltadas.
+5. **Recorrido de un dato:** de un registro de gold a la fila original del archivo de landing, pasando por silver y bronze.
+6. **Incorporar una cooperativa:** la propuesta de la IA para COOP-D al lado del contrato aprobado y lo que se corrigió a mano (solo lectura).
+7. **Cómo funciona:** las capas en lenguaje simple y los links al catálogo de pruebas y a los resultados de las evaluaciones.
+
+Para Streamlit Community Cloud: archivo principal `app/Inicio.py`, Python 3.12. `requirements.txt` sale de `uv.lock` (`uv export --no-hashes --format requirements-txt --no-dev --locked -o requirements.txt`) y CI verifica que esté al día. El tablero no usa IA ni necesita claves.
 
 ## Summary (English)
 

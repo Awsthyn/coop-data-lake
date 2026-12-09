@@ -14,7 +14,7 @@ import pytest
 from google.genai import errors as genai_errors
 
 from lake import arrow
-from lake.config import ConfigError
+from lake.config import ConfigError, load_yaml
 from lake.contracts import TRANSFORM_OPS, load_contract
 from lake.generator.model import AnswerRow
 from lake.ingest import catalog, ingest_folder
@@ -41,11 +41,13 @@ from lake.mapping import (
 from lake.mapping.compare import compare_contracts
 from lake.mapping.prompt import SYSTEM, transform_catalog
 from lake.mapping.proposal import (
+    ProposalFile,
     ProposedColumn,
     ProposedTable,
     ProposedTransform,
     ProposedValue,
 )
+from lake.mapping.review import archived_ai_proposal, hand_changes
 from lake.mapping.sources import file_family
 from lake.paths import LakePaths
 from lake.pipeline import build
@@ -519,3 +521,42 @@ def test_gemini_errors_map_to_quota_and_transient() -> None:
     assert isinstance(map_gemini_error(quota), QuotaExceededError)
     assert isinstance(map_gemini_error(unavailable), TransientLLMError)
     assert map_gemini_error(ValueError("x")) is None
+
+
+# --- the AI's original kept after approval -------------------------------------------------
+
+
+def test_approve_archives_the_ai_original(
+    generated: tuple[Path, list[AnswerRow]], tmp_path: Path
+) -> None:
+    """Protects the record of what the AI proposed; rejects deleting it when a person approves."""
+    source, _ = generated
+    paths = LakePaths(tmp_path / "data")
+    shutil.copytree(source / "landing" / "COOP-D", paths.landing / "COOP-D")
+    _ingest_all(paths, ("COOP-D",))
+    where = _proposal_dir(tmp_path)
+    contracts = tmp_path / "approved"
+    log = tmp_path / "mappings-log.md"
+    schemas, refs = load_schemas(), default_references()
+    for version in (1, 2):
+        _suggest(paths, where, coop_d_answer())
+        original = where.ai_original("COOP-D").read_text(encoding="utf-8")
+        result = approve(
+            "COOP-D", "Revisora Demo", paths, schemas, refs, where, TODAY, contracts, log
+        )
+        archived = archived_ai_proposal("COOP-D", version, contracts)
+        assert result.propuesta_ia == archived
+        assert archived.read_text(encoding="utf-8") == original
+        assert not where.ai_original("COOP-D").exists()
+    assert load_contract("COOP-D", contracts) is not None  # the archive is not read as a contract
+
+
+def test_archived_coop_d_proposal_explains_the_logged_hand_changes() -> None:
+    """Protects the COOP-D demo page; rejects an archived AI proposal that is not the one logged."""
+    original = load_yaml(archived_ai_proposal("COOP-D", 1), ProposalFile).contract()
+    approved = load_contract("COOP-D")
+    assert approved is not None
+    changes = hand_changes(original, approved)
+    logged = Path("docs/mappings-log.md").read_text(encoding="utf-8")
+    assert len(changes) == 2
+    assert all(change in logged for change in changes)

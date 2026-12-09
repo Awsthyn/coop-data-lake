@@ -1,0 +1,15 @@
+# When each cooperative sent each month's files, used to build the demo lake from data/landing
+# (the dashboard does it on first start; the README lists the same `lake ingest` commands).
+# Every date is a "supuesto del escenario": COOP-B sends late and resends April corrected
+# together with May. Timeliness in the quality scores is measured from these dates.
+schema_version: 1
+fuente: "supuesto del escenario"
+envios:
+  - {cooperativa: COOP-A, carpeta: "2026-04", recibido_el: 2026-05-07}
+  - {cooperativa: COOP-A, carpeta: "2026-05", recibido_el: 2026-06-08}
+  - {cooperativa: COOP-B, carpeta: "2026-04", recibido_el: 2026-05-14}
+  - {cooperativa: COOP-B, carpeta: "2026-05", recibido_el: 2026-06-12}
+  - {cooperativa: COOP-C, carpeta: "2026-04", recibido_el: 2026-05-04}
+  - {cooperativa: COOP-C, carpeta: "2026-05", recibido_el: 2026-06-03}
+  - {cooperativa: COOP-D, carpeta: "2026-04", recibido_el: 2026-05-11}
+  - {cooperativa: COOP-D, carpeta: "2026-05", recibido_el: 2026-06-10}

@@ -20,6 +20,14 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
+      - name: requirements.txt matches uv.lock (Streamlit Community Cloud)
+        run: |
+          uv export --no-hashes --format requirements-txt --no-dev --locked -o requirements.txt
+          git diff --exit-code requirements.txt || {
+            echo "requirements.txt is out of date: run the uv export command at its top and commit it"
+            exit 1
+          }
+
       - name: Lint
         run: uv run ruff check .
 

@@ -262,3 +262,23 @@ En las empresas (prefijo 30), los ocho dígitos son un número de secuencia y no
 **Trade-off.** Las pruebas en SQL son fáciles de leer y de auditar, pero el texto de las descripciones queda armado en SQL. Guardar el linaje completo hace pesado un hallazgo de stock (cientos de filas); el informe lo resume por archivo y la lista completa queda en `gold/hallazgos.parquet`. Un hallazgo que desaparece en una corrida (porque se corrigió el dato) no queda registrado como cerrado: solo se conserva el estado de los que siguen.
 
 **Cuándo revisarla.** Si un equipo de auditoría necesita historial de estados, si las referencias de precio pasan a ser diarias o si una prueba nueva necesita datos que no están en silver.
+
+## ADR-011 · Tablero Streamlit y despliegue de la demo
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-08
+
+**Contexto.** La demo pública tiene que mostrar el lago sin que nadie corra comandos: en Streamlit Community Cloud solo está lo que se commitea (landing, config y código), no bronze, silver ni gold. Las páginas tienen que mostrar la evidencia hasta la fila de origen y la incorporación de COOP-D, cuya propuesta original de la IA se borraba al aprobarla.
+
+**Decisión.**
+
+- **El tablero arma su lago.** Si no existe `data/gold/hallazgos.parquet`, `app/Inicio.py` ingesta los envíos de `config/demo.yaml` (las mismas fechas de recepción que el README, supuesto del escenario), corre `lake build` y `lake audit` una sola vez por proceso (`st.cache_resource`). Si el catálogo ya tiene lotes, no reingesta: solo reconstruye silver y gold.
+- **Datos fuera de Streamlit.** `lake.dashboard.data` arma lo que muestra cada página (resumen, lotes, cuarentena, hallazgos, evidencia, stock y recorrido de un dato) con registros simples, y `lake.dashboard.fmt` da el formato argentino (1.234.567,8 y dd/mm/aaaa). Las páginas en `app/paginas/` solo dibujan. Así se prueba la lógica sin un navegador, y `streamlit.testing` (AppTest) recorre las siete páginas en los tests.
+- **Evidencia desde bronze.** Las filas de un hallazgo se muestran como las mandó la cooperativa: la fila de bronze (en Excel, cada letra con el nombre del encabezado de la planilla) y, en *Recorrido de un dato*, la línea original del CSV, la fila de la planilla o el registro del JSON, leídos de landing.
+- **Stock sin recalcular la tolerancia.** La página de stock marca las filas que son hallazgos de AUD-08 (mismo linaje); la tolerancia la decide solo la prueba.
+- **La propuesta de la IA se archiva.** `lake map-approve` ya no borra la propuesta original: la mueve a `config/mappings/historial/ia/<COOP>.v<N>.yaml`. La de COOP-D v1 se recuperó del historial de git. La página *Incorporar una cooperativa* la muestra al lado del contrato aprobado y de `docs/mappings-log.md`, solo lectura.
+- **Despliegue.** `requirements.txt` se genera con `uv export --no-hashes --format requirements-txt --no-dev --locked` (sin las herramientas de desarrollo) y CI falla si no coincide con `uv.lock`. El tablero no usa IA ni claves de API.
+
+**Trade-off.** El primer arranque en la nube tarda unos segundos mientras arma el lago, y el lago se rearma cada vez que la plataforma reinicia el contenedor. Los gráficos usan el formato de números de Vega-Lite en los ejes; las tablas y las métricas usan el formato argentino.
+
+**Cuándo revisarla.** Si el lago crece al punto de que armarlo al arrancar deja de ser razonable (entonces se publica gold ya armado) o si la demo necesita cambiar estados de hallazgos (hoy es de solo lectura).

@@ -60,6 +60,7 @@ src/lake/
   llm/         # LLM providers: generate_structured with Gemini and a fake; retries, quota, data/llm_calls.csv
   mapping/     # mapping assistant: bronze samples, prompt, proposals, dry-run, approval, eval measures
   generator/   # `lake generate`: fictitious cooperatives, planted errors (plan.py), answer key
+  dashboard/   # data.py (what each page shows), fmt.py (Argentine formats), demo.py (builds the demo lake)
   config.py    # Pydantic loaders for config/ (fail with a clear message if a source is missing)
   cuit.py      # CUIT check digit
   arrow.py     # typed pyarrow wrappers; the only file with relaxed pyright rules
@@ -77,8 +78,10 @@ config/
   quality.yaml # quality score weights, timeliness and the `lake check` threshold
   audit.yaml   # tolerance and severity per audit test
   generator.yaml  # scenario parameters of the generator (supuestos del escenario)
+  demo.yaml    # reception date of each shipment, used to build the demo lake (supuesto del escenario)
   mappings/    # one ingestion contract per cooperative; only `estado: aprobado` is applied
     proposed/  # AI proposals (`estado: propuesto`, never applied); proposed/ia/ keeps the untouched originals
+    historial/ia/  # the AI's original behind each approved version (<COOP>.vN.yaml), never applied
 data/
   landing/     # committed (fictitious data, regenerate with `lake generate --seed 42 --force`)
   answer_key.csv  # planted errors; ONLY tests and evals read it, never the pipeline
@@ -86,7 +89,7 @@ data/
   silver/      # NOT committed
   gold/        # NOT committed
 reports/       # NOT committed: quality reports for the cooperatives
-app/           # Streamlit dashboard
+app/           # Streamlit dashboard: Inicio.py (entry, banner, builds the lake), comun.py, paginas/
 tests/
 evals/         # one section each in RESULTS.md: mapping_eval.py (real API, by hand, not in CI); audit_eval.py (answer key, runs in CI)
 docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md, mappings-log.md
@@ -98,6 +101,7 @@ docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md, mappings-log
 - Silver (ADR-008): one file per entity with every cooperative, `cooperativa_id`, `periodo_declarado` and lineage (`_batch_id`, `_source_file`, `_source_sheet`, `_source_row`). A row that fails the common format goes to `silver/quarantine/<entidad>.parquet` with a reason code from `quality/reasons.py`. The CUIT check digit is NOT a quality rule (it is AUD-06).
 - Never edit files in `data/landing` by hand: change the generator and regenerate. A test checks that the committed data matches seed 42.
 - Mapping assistant (ADR-009): `lake map-suggest` sends only headers and the first 20 rows of each source table; the answer is validated as the engine's `Contract` (an op outside the closed list rejects it) and written to `config/mappings/proposed/`. `lake map-dry-run` writes nothing. `lake map-approve --by` refuses while a required column has no source, then moves the contract to `config/mappings/` and logs hand changes in `docs/mappings-log.md`. `lake build` classifies `sin_clasificar` batches with the approved contract's file rules.
+- Dashboard (ADR-011): `app/Inicio.py` builds the lake if `data/gold/hallazgos.parquet` is missing (ingest of `config/demo.yaml`, build, audit). Pages only draw what `lake.dashboard.data` returns; numbers go through `lake.dashboard.fmt`. `LAKE_DATA_DIR` points it at another lake (tests use AppTest on a temporary one). `requirements.txt` is `uv export --no-hashes --format requirements-txt --no-dev --locked` and CI checks it.
 - Audit (ADR-010): `lake audit` runs in an in-memory DuckDB over `silver_<entidad>` views (never quarantine) plus tables loaded from config (`audit_param`, `ref_merma`, `ref_recibo`, `ref_precio`, `ref_grano`, `ref_cuit` from lake.cuit). It writes the gold models and `gold/hallazgos.parquet`; a finding's `id` hashes the test code and its sorted source rows (file, sheet, row) and its `estado` survives re-runs. `evals/audit_eval.py` must keep recall 100 % and zero false positives.
 
 ## Stack
