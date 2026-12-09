@@ -1,0 +1,63 @@
+# Onboarding tracker: where each cooperative stands on its way into the lake. The states and
+# who does each step are in docs/onboarding/PROCEDIMIENTO.md. The Resumen page shows this table.
+#
+# Where each date comes from:
+#   contactada, pedido_enviado: supuesto del escenario (no hubo contacto real: las cooperativas
+#     son ficticias).
+#   datos_recibidos: the first shipment of the cooperative in config/demo.yaml.
+#   contrato_aprobado: `aprobado_el` of its contract in config/mappings/ (COOP-A, B and C were
+#     written by hand; COOP-D was proposed by the AI and approved, see docs/mappings-log.md).
+#   en_lago: the day its data reached silver and gold with that contract (same day).
+#   auditada: the visit to the cooperative; none has happened.
+# tests/test_onboarding.py checks datos_recibidos and contrato_aprobado against those files.
+schema_version: 1
+fuente: "supuesto del escenario (fechas de contacto y pedido); el resto, de config/demo.yaml y config/mappings/"
+cooperativas:
+  - cooperativa: COOP-A
+    estado: en_lago
+    fechas:
+      contactada: 2026-04-13
+      pedido_enviado: 2026-04-15
+      datos_recibidos: 2026-05-07
+      contrato_aprobado: 2026-12-07
+      en_lago: 2026-12-07
+    proximos_pasos:
+      - "Devolver el reporte de calidad de mayo (lake quality-report COOP-A)."
+      - "Avisar que el reenvío idéntico de ASOC_202604.csv no hacía falta: ya estaba recibido."
+      - "Preparar la visita con los hallazgos abiertos y docs/onboarding/CHECKLIST-VISITA.md."
+  - cooperativa: COOP-B
+    estado: en_lago
+    fechas:
+      contactada: 2026-04-13
+      pedido_enviado: 2026-04-16
+      datos_recibidos: 2026-05-14
+      contrato_aprobado: 2026-12-07
+      en_lago: 2026-12-07
+    proximos_pasos:
+      - "Devolver el reporte de calidad de mayo: su puntaje está bajo el umbral porque los envíos llegaron tarde."
+      - "Acordar una fecha de envío mensual que puedan cumplir."
+      - "Preparar la visita con los hallazgos abiertos y docs/onboarding/CHECKLIST-VISITA.md."
+  - cooperativa: COOP-C
+    estado: en_lago
+    fechas:
+      contactada: 2026-04-14
+      pedido_enviado: 2026-04-16
+      datos_recibidos: 2026-05-04
+      contrato_aprobado: 2026-12-07
+      en_lago: 2026-12-07
+    proximos_pasos:
+      - "Devolver el reporte de calidad de mayo (lake quality-report COOP-C)."
+      - "Pedir que manden el catálogo de productos cada vez que cambie (llegó solo con abril)."
+      - "Preparar la visita con los hallazgos abiertos y docs/onboarding/CHECKLIST-VISITA.md."
+  - cooperativa: COOP-D
+    estado: en_lago
+    fechas:
+      contactada: 2026-04-20
+      pedido_enviado: 2026-04-22
+      datos_recibidos: 2026-05-11
+      contrato_aprobado: 2026-12-08
+      en_lago: 2026-12-08
+    proximos_pasos:
+      - "Confirmar con la cooperativa que el archivo de existencias viene siempre en toneladas (el contrato lo pasa a kilos)."
+      - "Confirmar los tipos de comprobante de insumos: es lo que se corrigió a mano en la propuesta de la IA."
+      - "Devolver el primer reporte de calidad (lake quality-report COOP-D) y preparar la visita."

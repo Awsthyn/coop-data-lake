@@ -66,6 +66,11 @@ def overview() -> list[data.CoopOverview]:
     return data.overview(PATHS, quality())
 
 
+@st.cache_data
+def onboarding() -> list[data.OnboardingRow]:
+    return data.onboarding()
+
+
 def coops() -> list[str]:
     return [o.cooperativa for o in overview()]
 

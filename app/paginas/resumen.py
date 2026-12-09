@@ -2,9 +2,20 @@
 
 import streamlit as st
 
-from comun import LIGHTS, SEVERITY_COLORS, SEVERITY_LABELS, bar_chart, overview, quality, table
+from comun import (
+    LIGHTS,
+    REPO_URL,
+    SEVERITY_COLORS,
+    SEVERITY_LABELS,
+    bar_chart,
+    onboarding,
+    overview,
+    quality,
+    table,
+)
 from lake.audit import SEVERITIES
 from lake.dashboard import fmt
+from lake.onboarding import STATES
 
 st.title("Resumen del lago")
 rows = overview()
@@ -79,3 +90,24 @@ bar_chart(
     y_label="Puntaje de calidad (%)",
 )
 st.caption(f"Umbral de calidad: {fmt.percent(umbral, 0)}.")
+
+st.subheader("Seguimiento de la incorporación")
+tracked = onboarding()
+table(
+    [
+        {
+            "Cooperativa": o.cooperativa,
+            "Estado": f"{o.estado} ({o.paso} de {len(STATES)})",
+            **{label: fmt.day(when) for label, when in o.fechas.items()},
+        }
+        for o in tracked
+    ]
+)
+steps = "\n".join(f"- **{o.cooperativa}:** " + " ".join(o.proximos_pasos) for o in tracked)
+st.markdown(f"**Próximos pasos**\n\n{steps}")
+st.caption(
+    "Tabla cargada a mano en config/onboarding.yaml. Las fechas de contacto y de pedido son "
+    "un supuesto del escenario; las de recepción y de contrato salen de los envíos y de los "
+    "contratos aprobados. Los pasos y quién hace cada uno están en "
+    f"[el procedimiento de incorporación]({REPO_URL}/docs/onboarding/PROCEDIMIENTO.md)."
+)

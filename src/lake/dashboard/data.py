@@ -9,7 +9,7 @@ import io
 import json
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, cast
@@ -20,9 +20,10 @@ from openpyxl.styles import Font
 from openpyxl.utils import get_column_letter
 
 from lake.audit import FINDINGS_FILE, SEVERITIES, SourceRef, read_findings
-from lake.config import QualityConfig
+from lake.config import CONFIG_DIR, QualityConfig
 from lake.contracts import CANONICAL_ENTITIES, CONTRACTS_DIR, CanonicalEntity, load_contract
 from lake.ingest.readers import cell_text, find_path
+from lake.onboarding import STATE_LABELS, STATES, load_onboarding
 from lake.paths import LakePaths
 from lake.quality.scores import CoopScore, read_scores, summarize
 
@@ -269,6 +270,35 @@ def overview(
             )
         )
     return result
+
+
+@dataclass
+class OnboardingRow:
+    cooperativa: str
+    nombre: str
+    estado: str  # label, e.g. "En el lago"
+    paso: int  # 1-based position of the state in the procedure
+    fechas: dict[str, date | None]  # state label -> date, in procedure order
+    proximos_pasos: list[str]
+
+
+def onboarding(
+    config_dir: Path = CONFIG_DIR, contracts_dir: Path = CONTRACTS_DIR
+) -> list[OnboardingRow]:
+    """The onboarding tracker of config/onboarding.yaml, one row per cooperative."""
+    tracked = load_onboarding(config_dir).cooperativas
+    names = coop_names([t.cooperativa for t in tracked], contracts_dir)
+    return [
+        OnboardingRow(
+            cooperativa=t.cooperativa,
+            nombre=names[t.cooperativa],
+            estado=STATE_LABELS[t.estado],
+            paso=STATES.index(t.estado) + 1,
+            fechas={STATE_LABELS[s]: t.fechas.of(s) for s in STATES},
+            proximos_pasos=list(t.proximos_pasos),
+        )
+        for t in tracked
+    ]
 
 
 # --- quality (page 2) ------------------------------------------------------------------------
