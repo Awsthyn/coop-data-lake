@@ -4,6 +4,8 @@
 
 Lago de datos de auditoría para una federación de cooperativas agropecuarias: recibe los datos que mandan cooperativas con sistemas distintos, los guarda tal cual llegaron, los normaliza a un formato común, valida su calidad y corre pruebas de auditoría que generan hallazgos con evidencia hasta el archivo y la fila de origen.
 
+**Demo en vivo:** [coop-data-lake.streamlit.app](https://coop-data-lake.streamlit.app/) (datos ficticios; la primera visita puede tardar unos segundos mientras arma el lago).
+
 Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad, el informe de calidad para cada cooperativa, el asistente de mapeo con IA, los modelos gold, las ocho pruebas de auditoría con sus hallazgos, el informe de auditoría y el tablero. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
 
 ```bash
@@ -69,6 +71,8 @@ uv run python -m evals.audit_eval     # hallazgos contra el answer key: sección
 uv run streamlit run app/Inicio.py
 ```
 
+Publicado en [coop-data-lake.streamlit.app](https://coop-data-lake.streamlit.app/).
+
 Si todavía no existe `data/gold`, el tablero arma el lago al arrancar (ingesta los envíos de `config/demo.yaml`, `lake build` y `lake audit`). Páginas:
 
 1. **Resumen:** cooperativas, último lote, puntaje de calidad y hallazgos abiertos por severidad, con semáforo.
@@ -83,4 +87,4 @@ Para Streamlit Community Cloud: archivo principal `app/Inicio.py`, Python 3.12. 
 
 ## Summary (English)
 
-Portfolio prototype of an audit data lake for a **fictitious** federation of Argentine agricultural cooperatives. It ingests files from cooperatives that use different systems, keeps them as received, normalizes them into a common format, validates data quality (an AI mapping assistant proposes ingestion contracts for new cooperatives, which a person must approve) and runs documented audit tests that produce findings traceable to the source file and row. All organizations and data are fictitious. Stack: Python, DuckDB, Parquet, Streamlit.
+Portfolio prototype of an audit data lake for a **fictitious** federation of Argentine agricultural cooperatives. It ingests files from cooperatives that use different systems, keeps them as received, normalizes them into a common format, validates data quality (an AI mapping assistant proposes ingestion contracts for new cooperatives, which a person must approve) and runs documented audit tests that produce findings traceable to the source file and row. All organizations and data are fictitious. Stack: Python, DuckDB, Parquet, Streamlit. Live demo: [coop-data-lake.streamlit.app](https://coop-data-lake.streamlit.app/).
