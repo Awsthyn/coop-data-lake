@@ -68,7 +68,6 @@ def test_numbers_use_argentine_format() -> None:
     assert fmt.percent(0.8917) == "89,2 %"
     assert fmt.points(-2.96) == "-3,0 %"
     assert (fmt.number(None), fmt.kg(None), fmt.day(None)) == ("-", "-", "-")
-    assert fmt.ars_short(110616962.4) == "$ 110,6 millones"
     assert (fmt.value(24576), fmt.value(Decimal("12.7000")), fmt.value(date(2026, 4, 1))) == (
         "24.576", "12,70", "01/04/2026",
     )  # fmt: skip

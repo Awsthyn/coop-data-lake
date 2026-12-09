@@ -71,16 +71,6 @@ def score(ratio: object) -> str:
     return f"{number(math.floor(1000 * amount + 1e-9) / 10, 1)} %"
 
 
-def ars_short(value: object) -> str:
-    """Large amounts for a metric tile: 110616123 -> '$ 110,6 millones'."""
-    amount = _float(value)
-    if amount is None:
-        return MISSING
-    if abs(amount) >= 1_000_000:
-        return f"$ {number(amount / 1_000_000, 1)} millones"
-    return ars(amount)
-
-
 def value(item: object) -> str:
     """Any value of a silver or gold row, for display: numbers and dates in Argentine format."""
     if item is None:
