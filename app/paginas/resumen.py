@@ -16,7 +16,11 @@ c1.metric("Cooperativas en el lago", fmt.number(len(rows)))
 c2.metric("Lotes recibidos", fmt.number(sum(o.lotes for o in rows)))
 c3.metric("Hallazgos abiertos", fmt.number(open_total))
 c4.metric("Kilos involucrados", fmt.kg(sum(o.kg for o in rows)))
-c5.metric("Monto involucrado", fmt.ars_short(sum(o.monto for o in rows)))
+c5.metric(
+    "Monto involucrado",
+    fmt.ars_compact(sum(o.monto for o in rows)),
+    help="M = millones de pesos.",
+)
 
 st.subheader("Una fila por cooperativa")
 table(

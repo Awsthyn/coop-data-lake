@@ -95,3 +95,13 @@ def value(item: object) -> str:
     if isinstance(item, date):
         return moment(item)
     return str(item)
+
+
+def ars_compact(value: object) -> str:
+    """Amounts for a narrow metric tile: 110616123 -> '$ 110,6 M' (M = millones)."""
+    amount = _float(value)
+    if amount is None:
+        return MISSING
+    if abs(amount) >= 1_000_000:
+        return f"$ {number(amount / 1_000_000, 1)} M"
+    return ars(amount)

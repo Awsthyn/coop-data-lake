@@ -248,3 +248,11 @@ def test_app_builds_the_lake_and_every_page_renders(
         assert [t.value for t in app.title] == [title]
         assert next(i.value for i in app.info) == BANNER
     sys.modules.pop("comun", None)
+
+
+def test_metric_amounts_fit_a_narrow_tile() -> None:
+    """Protects the summary's amount tile; rejects a long '$ 110,6 millones' that gets cut."""
+    assert fmt.ars_compact(110616962.4) == "$ 110,6 M"
+    assert fmt.ars_compact(-2500000) == "$ -2,5 M"
+    assert fmt.ars_compact(557933) == "$ 557.933"
+    assert fmt.ars_compact(None) == "-"
