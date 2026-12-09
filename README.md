@@ -85,6 +85,14 @@ Si todavía no existe `data/gold`, el tablero arma el lago al arrancar (ingesta 
 
 Para Streamlit Community Cloud: archivo principal `app/Inicio.py`, Python 3.12. `requirements.txt` sale de `uv.lock` (`uv export --no-hashes --format requirements-txt --no-dev --locked -o requirements.txt`) y CI verifica que esté al día. El tablero no usa IA ni necesita claves.
 
+### Power BI
+
+```bash
+uv run lake export-bi
+```
+
+Escribe en `exports/powerbi/` los modelos gold (`quality_scores`, `hallazgos`, `stock_conciliacion`, `posicion_asociado`), una tabla `cooperativas` y el linaje de cada fila de gold, como CSV que Power BI Desktop en español abre sin configurar nada (UTF-8 con BOM, punto y coma, coma decimal). Pasos para conectarlos, relaciones y medidas DAX sugeridas en [docs/powerbi/README.md](docs/powerbi/README.md).
+
 ## Summary (English)
 
 Portfolio prototype of an audit data lake for a **fictitious** federation of Argentine agricultural cooperatives. It ingests files from cooperatives that use different systems, keeps them as received, normalizes them into a common format, validates data quality (an AI mapping assistant proposes ingestion contracts for new cooperatives, which a person must approve) and runs documented audit tests that produce findings traceable to the source file and row. All organizations and data are fictitious. Stack: Python, DuckDB, Parquet, Streamlit. Live demo: [coop-data-lake.streamlit.app](https://coop-data-lake.streamlit.app/).

@@ -19,6 +19,7 @@ from lake.audit import (
     run_audit,
     write_audit_report,
 )
+from lake.bi import EXPORT_DIR, ExportError, export_powerbi
 from lake.config import ConfigError, load_quality
 from lake.contracts import CONTRACTS_DIR, CanonicalEntity
 from lake.generator import LandingNotEmptyError, generate
@@ -348,6 +349,22 @@ def audit(
     console.print(by_test)
     states = Counter(f.estado for f in run.findings)
     typer.echo("Estados: " + ", ".join(f"{s}: {n}" for s, n in sorted(states.items())))
+
+
+@app.command("export-bi")
+def export_bi(
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos.")] = DATA_DIR,
+    salida: Annotated[Path, typer.Option(help="Carpeta de los CSV.")] = EXPORT_DIR,
+) -> None:
+    """Escribe gold como CSV para Power BI en español (UTF-8 con BOM, ';' y coma decimal)."""
+    try:
+        files = export_powerbi(LakePaths(data_dir), salida)
+    except ExportError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    for exported in files:
+        typer.echo(f"{exported.path.as_posix()}: {_thousands(exported.filas)} filas")
+    typer.echo("Pasos para conectarlos en Power BI: docs/powerbi/README.md")
 
 
 @app.command("audit-report")

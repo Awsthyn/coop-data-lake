@@ -36,5 +36,8 @@ Thumbs.db
 # Quality reports written by `lake quality-report`
 reports/
 
+# CSV for Power BI written by `lake export-bi`
+exports/
+
 # LLM call telemetry written by `lake map-suggest` and the evals
 data/llm_calls.csv
