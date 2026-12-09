@@ -31,3 +31,6 @@ jobs:
 
       - name: Tests
         run: uv run pytest
+
+      - name: Audit eval (answer key, no AI)
+        run: uv run python -m evals.audit_eval --check

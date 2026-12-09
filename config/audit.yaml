@@ -23,6 +23,9 @@ pruebas:
     severidad: media
     # Band = weekly reference (config/reference/rangos_precios.yaml) +/- banda_pct %.
     banda_pct: 10
+    # Currency assumed when a liquidation does not state one (COOP-B's sheet has no currency
+    # column). Supuesto del escenario: the report says so next to each finding it affects.
+    moneda_por_omision: ARS
   AUD-05:
     nombre: "Operación con asociado fuera del padrón o dado de baja"
     severidad: alta

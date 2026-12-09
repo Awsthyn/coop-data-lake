@@ -253,6 +253,7 @@ class Aud03(_Test):
 
 class Aud04(_Test):
     banda_pct: float = Field(gt=0, lt=100)
+    moneda_por_omision: Currency  # currency of a liquidation that does not state one
 
 
 class Aud07(_Test):

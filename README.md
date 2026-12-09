@@ -4,7 +4,7 @@
 
 Lago de datos de auditoría para una federación de cooperativas agropecuarias: recibe los datos que mandan cooperativas con sistemas distintos, los guarda tal cual llegaron, los normaliza a un formato común, valida su calidad y corre pruebas de auditoría que generan hallazgos con evidencia hasta el archivo y la fila de origen.
 
-Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad, el informe de calidad para cada cooperativa y el asistente de mapeo con IA. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
+Estado: en construcción. Ya están el generador de datos ficticios, la ingesta a bronze, la normalización a silver con cuarentena, los puntajes de calidad, el informe de calidad para cada cooperativa, el asistente de mapeo con IA, los modelos gold, las ocho pruebas de auditoría con sus hallazgos y el informe de auditoría. Ver [docs/discovery.md](docs/discovery.md), [docs/PRUEBAS-DE-AUDITORIA.md](docs/PRUEBAS-DE-AUDITORIA.md), [docs/DECISIONS.md](docs/DECISIONS.md) y [docs/DATOS-FICTICIOS.md](docs/DATOS-FICTICIOS.md).
 
 ```bash
 uv sync
@@ -46,7 +46,22 @@ uv run lake build                     # ahora COOP-D entra a silver
 - La IA recibe solo los encabezados y 20 filas ficticias de cada tabla, nunca el archivo completo. Cada llamada queda en `data/llm_calls.csv`.
 - `map-suggest` usa Gemini y necesita `GEMINI_API_KEY` en el entorno o en `.env` (ver `.env.example`). Sin clave, `map-dry-run` y `map-approve` funcionan con las propuestas guardadas en `config/mappings/proposed/`.
 - Al aprobar, el contrato pasa a `config/mappings/` con quién lo aprobó, cuándo y su versión, y los cambios hechos a mano quedan en [docs/mappings-log.md](docs/mappings-log.md).
-- `uv run python -m evals.mapping_eval` compara las propuestas de la IA para COOP-A, B y C con sus contratos hechos a mano y escribe `evals/RESULTS.md`. Usa la API real: no corre en los tests ni en CI.
+- `uv run python -m evals.mapping_eval` compara las propuestas de la IA para COOP-A, B y C con sus contratos hechos a mano y escribe su sección de `evals/RESULTS.md`. Usa la API real: no corre en los tests ni en CI.
+
+### Auditoría (gold y hallazgos)
+
+Con silver armado, las ocho pruebas del [catálogo](docs/PRUEBAS-DE-AUDITORIA.md) corren en SQL sobre los registros bien formados (ADR-010):
+
+```bash
+uv run lake audit                     # gold/ + gold/hallazgos.parquet, resumen por cooperativa y severidad
+uv run lake audit-report COOP-A       # reports/auditoria_COOP-A_2026-05.md
+uv run python -m evals.audit_eval     # hallazgos contra el answer key: sección de evals/RESULTS.md
+```
+
+- Modelos gold en `sql/gold/`: conciliación de stock por planta, grano y período (el cierre de un período es el inicio del siguiente), posición de cada asociado por grano y campaña, y merma recalculada con la tabla de la norma para cada recepción.
+- Cada hallazgo lleva un id estable (hash de la prueba y de sus filas de origen), un estado (`abierto` la primera vez; se conserva entre corridas) y el linaje de **todas** las filas que lo explican.
+- Tolerancias, severidades, tabla de mermas y precios de referencia se leen de `config/`; ninguno está escrito en el SQL. Ninguna prueba lee filas en cuarentena.
+- La evaluación (sin IA, corre en CI) exige recall 100 % y cero falsos positivos sobre los 24 errores de auditoría plantados. Resultado actual en [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Summary (English)
 

@@ -239,3 +239,26 @@ En las empresas (prefijo 30), los ocho dígitos son un número de secuencia y no
 **Trade-off.** Veinte filas pueden no mostrar todos los valores de una columna categórica: un código que aparece recién en la fila 300 queda fuera del diccionario propuesto y pasa sin traducir, así que el dry-run lo muestra como fila en cuarentena (por ejemplo, `grano_desconocido`). Para JSON, la propuesta no toma el período del sobre del archivo: lo toma del nombre o de la carpeta.
 
 **Cuándo revisarla.** Si la evaluación muestra que hace falta más muestra, o si una cooperativa manda tablas que no se pueden reconocer por el nombre del archivo.
+
+## ADR-010 · Gold, pruebas de auditoría y hallazgos
+
+- **Estado:** aceptada
+- **Fecha:** 2026-12-08
+
+**Contexto.** Las ocho pruebas de [PRUEBAS-DE-AUDITORIA.md](PRUEBAS-DE-AUDITORIA.md) tienen que correr sobre silver, leer tolerancias y tablas de `config/` sin escribirlas en el SQL, conservar el linaje de todas las filas que explican cada hallazgo y producir hallazgos que se puedan seguir entre corridas.
+
+**Decisión.**
+
+- **Un SQL por modelo y por prueba.** `sql/gold/` tiene `stock_conciliacion`, `posicion_asociado` y `merma_recalculada`, cada uno con un comentario arriba que explica qué calcula. `sql/audit/AUD-0X.sql` devuelve siempre las mismas columnas: `codigo_prueba`, `cooperativa_id`, `periodo`, `severidad`, `descripcion` (en español, con los valores concretos), `monto_ars`, `kg_involucrados` y `linaje`. `sql/macros.sql` solo formatea números, fechas y CUIT, y define el id del hallazgo.
+- **Sin valores de dominio en el SQL.** `lake audit` corre en un DuckDB en memoria y carga tablas desde `config/`: `audit_param` (tolerancias y severidades de `audit.yaml`), `ref_merma` y `ref_recibo` (tabla de mermas, tolerancia de recibo y merma de manipuleo de cada norma), `ref_precio` (referencias semanales, ilustrativas) y `ref_grano`. El dígito verificador de cada CUIT lo calcula `lake.cuit` y se carga como `ref_cuit`: el algoritmo vive en un solo lugar.
+- **Solo silver.** Las pruebas leen vistas `silver_<entidad>`; la cuarentena no se lee nunca. Cada fila lleva `_linaje` (entidad, lote, archivo, hoja y fila) y cada hallazgo y cada modelo gold agregado guarda la **lista** de linajes de todas sus filas: las dos recepciones del CTG repetido, todas las recepciones y liquidaciones de un asociado, o los dos stocks, las recepciones y los despachos de una conciliación. Un hallazgo sin filas de origen detiene la corrida.
+- **Stock encadenado.** El stock inicial de un período es el declarado al cierre del anterior (`LAG` sobre la fecha de cierre); los movimientos se cuentan entre los dos cierres. El primer stock declarado de cada planta y grano solo abre la cadena.
+- **Id estable.** `id = 'H-' + 16 hex de sha256(código de prueba + filas de origen ordenadas)`, con archivo, hoja y fila, sin el id de lote: reingestar los mismos archivos da los mismos ids. `estado` es `abierto` la primera vez y, en corridas siguientes, conserva el que tenía el mismo id en `gold/hallazgos.parquet`.
+- **Moneda faltante.** COOP-B no informa la moneda de sus liquidaciones. AUD-04 las compara en `AUD-04.moneda_por_omision` (ARS, supuesto del escenario) y la descripción del hallazgo lo dice.
+- **AUD-06.** El formato común no tiene CUIT en `liquidaciones`, así que la prueba mira el padrón y las facturas de insumos.
+- **Informe.** `lake audit-report <COOP>` es determinístico (sin IA): alcance, cooperativa, resumen por severidad y prueba, y por hallazgo observación, evidencia (archivo y filas), impacto, riesgo y pedido a la cooperativa. Cubre los períodos hasta el indicado. Los textos de riesgo y pedido salen de `lake/audit/catalog.py`, resumidos del catálogo.
+- **Medición.** `evals/audit_eval.py` compara los hallazgos con el answer key: un error plantado está detectado si su fila está en el linaje de un hallazgo de la misma prueba. Umbral: recall 100 % y cero falsos positivos. No usa IA, así que corre en CI (`--check`) y como test.
+
+**Trade-off.** Las pruebas en SQL son fáciles de leer y de auditar, pero el texto de las descripciones queda armado en SQL. Guardar el linaje completo hace pesado un hallazgo de stock (cientos de filas); el informe lo resume por archivo y la lista completa queda en `gold/hallazgos.parquet`. Un hallazgo que desaparece en una corrida (porque se corrigió el dato) no queda registrado como cerrado: solo se conserva el estado de los que siguen.
+
+**Cuándo revisarla.** Si un equipo de auditoría necesita historial de estados, si las referencias de precio pasan a ser diarias o si una prueba nueva necesita datos que no están en silver.

@@ -119,7 +119,7 @@ Resumen:
 - **Riesgo que cubre:** asociados o clientes registrados con un CUIT que no puede existir. Impide emitir comprobantes válidos a ese contribuyente y puede ocultar una identidad mal cargada o inventada.
 - **Lógica:** a cada CUIT con formato correcto (11 dígitos, después de quitar guiones y espacios en la normalización) se le recalcula el dígito verificador con el algoritmo de módulo 11 que publica ARCA (*a verificar contra la fuente oficial antes de implementarlo*). Si el dígito calculado no coincide con el último dígito, es un hallazgo.
   - **Frontera con calidad del dato:** un CUIT con letras o con una cantidad de dígitos distinta de 11 es un problema de **calidad** y va a cuarentena. Un CUIT de 11 dígitos con el verificador incorrecto está bien formado pero no es válido: es un **hallazgo**.
-- **Datos que usa:** `asociados` (CUIT), `liquidaciones` y `ventas_insumos` (CUIT del asociado o cliente).
+- **Datos que usa:** `asociados` (CUIT) y `ventas_insumos` (CUIT del asociado o cliente). El formato común no trae CUIT en `liquidaciones` (ADR-010).
 - **Umbral o tolerancia:** ninguno.
 - **Severidad:** media.
 - **Falsos positivos posibles:**

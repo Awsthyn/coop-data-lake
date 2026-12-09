@@ -42,6 +42,31 @@ def write_answer_key(path: Path, answers: list[AnswerRow]) -> None:
     write_text(path, buffer.getvalue(), "utf-8")
 
 
+def read_answer_key(path: Path) -> list[AnswerRow]:
+    """The planted errors of data/answer_key.csv. Only tests and evals read it."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    answers: list[AnswerRow] = []
+    for row in rows:
+        tipo = row["tipo"]
+        if tipo not in ("calidad", "auditoria"):
+            raise ValueError(f"{path.as_posix()}: tipo desconocido {tipo!r}")
+        answers.append(
+            AnswerRow(
+                row["cooperativa"],
+                row["periodo"],
+                row["archivo"],
+                row["hoja"],
+                int(row["fila_origen"]),
+                row["entidad"],
+                tipo,
+                row["codigo"],
+                row["detalle"],
+            )
+        )
+    return answers
+
+
 @dataclass(frozen=True)
 class GenerateResult:
     files: list[Path]  # relative to data_dir

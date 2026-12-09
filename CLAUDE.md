@@ -56,7 +56,7 @@ src/lake/
   contracts/   # Pydantic models for ingestion contracts (closed list of transforms)
   transform/   # bronze -> silver: generic engine that applies a contract (ops.py)
   quality/     # common format (schema.py), quarantine reasons, scores, report
-  audit/       # runs sql/audit, builds findings with stable ids
+  audit/       # engine.py runs sql/gold and sql/audit with config tables; report.py; catalog.py texts
   llm/         # LLM providers: generate_structured with Gemini and a fake; retries, quota, data/llm_calls.csv
   mapping/     # mapping assistant: bronze samples, prompt, proposals, dry-run, approval, eval measures
   generator/   # `lake generate`: fictitious cooperatives, planted errors (plan.py), answer key
@@ -69,7 +69,8 @@ src/lake/
 sql/
   silver/      # one model per file
   gold/        # one model per file, with a header comment explaining what it computes
-  audit/       # AUD-01.sql ... AUD-08.sql
+  audit/       # AUD-01.sql ... AUD-08.sql, all with the same output columns and a `linaje` list
+  macros.sql   # text formatting and finding_id (no domain values)
 config/
   reference/   # domain values with source: mermas_humedad.yaml, rangos_precios.yaml, granos.yaml, ctg.yaml
   canonical/   # common format: one schema per entity (types, required, rules)
@@ -87,7 +88,7 @@ data/
 reports/       # NOT committed: quality reports for the cooperatives
 app/           # Streamlit dashboard
 tests/
-evals/         # mapping_eval.py: AI proposals vs hand contracts -> RESULTS.md (real API, run by hand, not in CI)
+evals/         # one section each in RESULTS.md: mapping_eval.py (real API, by hand, not in CI); audit_eval.py (answer key, runs in CI)
 docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md, mappings-log.md
 ```
 
@@ -97,6 +98,7 @@ docs/          # discovery, catalog, decisions, DATOS-FICTICIOS.md, mappings-log
 - Silver (ADR-008): one file per entity with every cooperative, `cooperativa_id`, `periodo_declarado` and lineage (`_batch_id`, `_source_file`, `_source_sheet`, `_source_row`). A row that fails the common format goes to `silver/quarantine/<entidad>.parquet` with a reason code from `quality/reasons.py`. The CUIT check digit is NOT a quality rule (it is AUD-06).
 - Never edit files in `data/landing` by hand: change the generator and regenerate. A test checks that the committed data matches seed 42.
 - Mapping assistant (ADR-009): `lake map-suggest` sends only headers and the first 20 rows of each source table; the answer is validated as the engine's `Contract` (an op outside the closed list rejects it) and written to `config/mappings/proposed/`. `lake map-dry-run` writes nothing. `lake map-approve --by` refuses while a required column has no source, then moves the contract to `config/mappings/` and logs hand changes in `docs/mappings-log.md`. `lake build` classifies `sin_clasificar` batches with the approved contract's file rules.
+- Audit (ADR-010): `lake audit` runs in an in-memory DuckDB over `silver_<entidad>` views (never quarantine) plus tables loaded from config (`audit_param`, `ref_merma`, `ref_recibo`, `ref_precio`, `ref_grano`, `ref_cuit` from lake.cuit). It writes the gold models and `gold/hallazgos.parquet`; a finding's `id` hashes the test code and its sorted source rows (file, sheet, row) and its `estado` survives re-runs. `evals/audit_eval.py` must keep recall 100 % and zero false positives.
 
 ## Stack
 

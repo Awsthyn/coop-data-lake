@@ -9,7 +9,7 @@ It ingests the committed landing files of the three cooperatives into a temporar
 the same `suggest` as `lake map-suggest` for each one (writing the proposals to
 config/mappings/proposed/, which are committed so the public demo works without an API key),
 compares each proposal field by field with the hand-written contract (lake.mapping.compare)
-and writes evals/RESULTS.md.
+and writes its section of evals/RESULTS.md.
 """
 
 import sys
@@ -17,6 +17,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+from evals.results import RESULTS, write_section
 from lake.config import ConfigError
 from lake.contracts import load_contract
 from lake.ingest import ingest_folder
@@ -30,7 +31,6 @@ from lake.quality.schema import default_references, load_schemas
 
 COOPERATIVES = ("COOP-A", "COOP-B", "COOP-C")
 LANDING = Path("data/landing")
-RESULTS = Path("evals/RESULTS.md")
 LLM_CALLS = Path("data/llm_calls.csv")
 MAX_DIFFERENCES = 40
 
@@ -73,7 +73,7 @@ def evaluate(provider: LLMProvider, today: date) -> tuple[list[Comparison], dict
 
 def render(comparisons: list[Comparison], failures: dict[str, str], model: str, today: date) -> str:
     lines = [
-        "# Evaluación del asistente de mapeo",
+        "## Asistente de mapeo (IA)",
         "",
         f"- Fecha: {today.isoformat()}",
         f"- Modelo: {model}",
@@ -106,7 +106,7 @@ def render(comparisons: list[Comparison], failures: dict[str, str], model: str, 
         lines.append("")
         lines.append(f"{coop}: {message}")
     for c in comparisons:
-        lines += ["", f"## Diferencias en {c.cooperativa}", ""]
+        lines += ["", f"### Diferencias en {c.cooperativa}", ""]
         if not c.diferencias:
             lines.append("Ninguna.")
         lines += [f"- {d}" for d in c.diferencias[:MAX_DIFFERENCES]]
@@ -123,9 +123,8 @@ def main() -> int:
         return 1
     today = date.today()
     comparisons, failures = evaluate(provider, today)
-    RESULTS.write_text(
-        render(comparisons, failures, f"{provider.name}/{provider.model}", today),
-        encoding="utf-8",
+    write_section(
+        "mapeo", render(comparisons, failures, f"{provider.name}/{provider.model}", today)
     )
     print(f"Resultados: {RESULTS.as_posix()}")
     return 0

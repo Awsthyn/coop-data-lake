@@ -8,8 +8,27 @@ from typer.testing import CliRunner
 from lake.cli import app
 
 runner = CliRunner()
-COMMANDS = ["generate", "ingest", "build", "check", "audit", "map-suggest", "map-approve"]
-IMPLEMENTED = {"generate", "ingest", "build", "check", "map-suggest", "map-approve"}  # D4: mapping
+COMMANDS = [
+    "generate",
+    "ingest",
+    "build",
+    "check",
+    "audit",
+    "audit-report",
+    "map-suggest",
+    "map-approve",
+]
+# D4: mapping; D5: audit
+IMPLEMENTED = {
+    "generate",
+    "ingest",
+    "build",
+    "check",
+    "audit",
+    "audit-report",
+    "map-suggest",
+    "map-approve",
+}
 
 
 def test_help_lists_every_subcommand() -> None:

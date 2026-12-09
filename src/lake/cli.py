@@ -11,6 +11,14 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from lake.audit import (
+    AUDIT_CODES,
+    SEVERITIES,
+    AuditError,
+    AuditReportError,
+    run_audit,
+    write_audit_report,
+)
 from lake.config import ConfigError, load_quality
 from lake.contracts import CONTRACTS_DIR, CanonicalEntity
 from lake.generator import LandingNotEmptyError, generate
@@ -46,11 +54,6 @@ app = typer.Typer(
 DATA_DIR = Path("data")
 REPORTS_DIR = Path("reports")
 LLM_CALLS_FILE = "llm_calls.csv"
-
-
-def _not_yet(phase: str) -> None:
-    typer.echo(f"Todavía no implementado (fase {phase}).", err=True)
-    raise typer.Exit(code=1)
 
 
 @app.command("generate")
@@ -303,9 +306,75 @@ def quality_report(
 
 
 @app.command()
-def audit() -> None:
-    """Corre las pruebas de auditoría y escribe los hallazgos."""
-    _not_yet("D5")
+def audit(
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos.")] = DATA_DIR,
+) -> None:
+    """Corre las pruebas de auditoría sobre silver y escribe gold/hallazgos.parquet."""
+    try:
+        run = run_audit(LakePaths(data_dir))
+    except (AuditError, ConfigError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    models = ", ".join(f"{m} ({_thousands(n)} filas)" for m, n in run.gold.items())
+    typer.echo(f"gold: {models}")
+    typer.echo(f"hallazgos: {len(run.findings)} en {run.path.as_posix()}")
+    console = Console()
+    coops = sorted({f.cooperativa_id for f in run.findings})
+    by_severity = Table(title="Hallazgos por cooperativa y severidad")
+    for header in ("Cooperativa", *(s.capitalize() for s in SEVERITIES), "Total"):
+        by_severity.add_column(header, justify="left" if header == "Cooperativa" else "right")
+    for coop in coops:
+        mine = [f for f in run.findings if f.cooperativa_id == coop]
+        by_severity.add_row(
+            coop, *(str(sum(1 for f in mine if f.severidad == s)) for s in SEVERITIES),
+            str(len(mine)),
+        )  # fmt: skip
+    by_severity.add_row(
+        "Total", *(str(sum(1 for f in run.findings if f.severidad == s)) for s in SEVERITIES),
+        str(len(run.findings)),
+    )  # fmt: skip
+    console.print(by_severity)
+    by_test = Table(title="Hallazgos por prueba")
+    by_test.add_column("Prueba")
+    for coop in coops:
+        by_test.add_column(coop, justify="right")
+    for code in AUDIT_CODES:
+        found = [f for f in run.findings if f.codigo_prueba == code]
+        name = found[0].prueba if found else ""
+        by_test.add_row(
+            f"{code} {name}".strip(),
+            *(str(sum(1 for f in found if f.cooperativa_id == c)) for c in coops),
+        )
+    console.print(by_test)
+    states = Counter(f.estado for f in run.findings)
+    typer.echo("Estados: " + ", ".join(f"{s}: {n}" for s, n in sorted(states.items())))
+
+
+@app.command("audit-report")
+def audit_report(
+    cooperativa: Annotated[
+        str, typer.Argument(help="Código de la cooperativa, por ejemplo COOP-A.")
+    ],
+    periodo: Annotated[
+        str | None,
+        typer.Option(help="Último período AAAA-MM del informe. Por omisión, el último informado."),
+    ] = None,
+    data_dir: Annotated[Path, typer.Option(help="Carpeta de datos.")] = DATA_DIR,
+    salida: Annotated[Path, typer.Option(help="Carpeta de los informes.")] = REPORTS_DIR,
+) -> None:
+    """Escribe el informe de auditoría de la cooperativa (Markdown, sin IA)."""
+    try:
+        result = write_audit_report(LakePaths(data_dir), cooperativa, salida, periodo, date.today())
+    except (AuditError, AuditReportError, ConfigError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    by_severity = Counter(f.severidad for f in result.hallazgos)
+    summary = ", ".join(f"{by_severity[s]} {s}" for s in SEVERITIES if by_severity[s])
+    typer.echo(
+        f"Informe de auditoría de {cooperativa} ({month_label(result.periodo)}): "
+        f"{len(result.hallazgos)} hallazgos" + (f" ({summary})" if summary else "")
+    )
+    typer.echo(f"  {result.markdown.as_posix()}")
 
 
 Coop = Annotated[str, typer.Argument(help="Código de la cooperativa, por ejemplo COOP-D.")]
